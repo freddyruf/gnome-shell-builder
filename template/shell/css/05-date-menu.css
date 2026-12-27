@@ -1,0 +1,128 @@
+/* Date/Time Menu */
+#calendarArea {
+  padding: 4px; }
+
+.datemenu-popover {
+  border-radius: 30px; }
+
+.datemenu-calendar-column {
+  spacing: 6px; }
+  .datemenu-calendar-column:ltr {
+    margin-left: 6px; }
+  .datemenu-calendar-column:rtl {
+    margin-right: 6px; }
+  .datemenu-calendar-column .datemenu-displays-box {
+    spacing: 6px; }
+
+.datemenu-today-button {
+  padding: 9px; }
+  .datemenu-today-button .day-label {
+    font-weight: bold; }
+
+.calendar {
+  margin-top: 0;
+  padding: 0; }
+  .calendar .calendar-month-header .calendar-change-month-back StIcon,
+  .calendar .calendar-month-header .calendar-change-month-forward StIcon {
+    icon-size: 1.091em; }
+  .calendar .calendar-month-header .calendar-month-label {
+    color: var(--shell-text) !important;
+    padding: 8px 0;
+    width: 10em;
+    border-radius: 999px;
+    text-align: center; }
+  .calendar .calendar-month-header .pager-button {
+    height: 2.6em;
+    width: 2.6em;
+    padding: 0; }
+  .calendar .calendar-day {
+    border-radius: 999px;
+    height: 3em;
+    width: 3em;
+    margin: 2px;
+    padding: 0;
+    font-weight: bold;
+    text-align: center; }
+    .calendar .calendar-day.calendar-weekend {
+      color: var(--shell-text-faint); }
+    .calendar .calendar-day.calendar-other-month {
+      color: st-transparentize(var(--shell-text), 0.5);
+      font-weight: normal; }
+      .calendar .calendar-day.calendar-other-month.calendar-weekend {
+        color: st-transparentize(var(--shell-text), 0.5); }
+    .calendar .calendar-day.calendar-today {
+      color: var(--shell-on-accent) !important; }
+      .calendar .calendar-day.calendar-today.calendar-day-with-events {
+        background-image: url("resource:///org/gnome/shell/theme/calendar-today.svg") !important; }
+    .calendar .calendar-day.calendar-day-with-events {
+      background-image: url("resource:///org/gnome/shell/theme/calendar-today-light.svg");
+      background-size: contain; }
+  .calendar .calendar-day-heading {
+    font-weight: bold;
+    text-align: center;
+    margin: 4px;
+    padding: 3px 6px;
+    border-radius: 8px; }
+  .calendar .calendar-week-number {
+    font-weight: bold;
+    font-feature-settings: "tnum";
+    text-align: center;
+    margin: 6px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background-color: light-dark(rgba(123, 123, 123, 0.2), rgba(155, 155, 157, 0.2));
+    color: var(--shell-text-faint); }
+
+.events-button .events-box .events-title {
+  color: var(--shell-text-dimmed);
+  padding-bottom: 6px; }
+
+.events-button .events-box .events-list {
+  spacing: 6px; }
+  .events-button .events-box .events-list .event-box {
+    spacing: 6px;
+    border-radius: 8px; }
+    .events-button .events-box .events-list .event-box .event-time {
+      color: var(--shell-text-dimmed); }
+  .events-button .events-box .events-list .event-placeholder {
+    color: var(--shell-text-dimmed);
+    font-style: italic; }
+
+.world-clocks-button .world-clocks-header {
+  color: var(--shell-text-dimmed); }
+  .world-clocks-button .world-clocks-header.no-world-clocks {
+    color: var(--shell-text); }
+
+.world-clocks-button .world-clocks-grid {
+  spacing-rows: 6px;
+  spacing-columns: 12px; }
+  .world-clocks-button .world-clocks-grid .world-clocks-time {
+    font-weight: bold; }
+    .world-clocks-button .world-clocks-grid .world-clocks-time:ltr {
+      text-align: right; }
+    .world-clocks-button .world-clocks-grid .world-clocks-time:rtl {
+      text-align: left; }
+  .world-clocks-button .world-clocks-grid .world-clocks-timezone {
+    color: var(--shell-text-dimmed); }
+
+.weather-button .weather-box {
+  spacing: 6px; }
+  .weather-button .weather-box .weather-header-box {
+    spacing: 6px; }
+    .weather-button .weather-box .weather-header-box .weather-header {
+      color: var(--shell-text-dimmed); }
+      .weather-button .weather-box .weather-header-box .weather-header.no-location {
+        color: var(--shell-text); }
+      .weather-button .weather-box .weather-header-box .weather-header.location {
+        font-weight: normal; }
+  .weather-button .weather-box .weather-grid {
+    spacing-rows: 6px;
+    spacing-columns: 12px; }
+    .weather-button .weather-box .weather-grid .weather-forecast-time {
+      padding-top: 6px;
+      padding-bottom: 6px; }
+    .weather-button .weather-box .weather-grid .weather-forecast-icon {
+      icon-size: 2.182em;
+      margin-bottom: 4px; }
+    .weather-button .weather-box .weather-grid .weather-forecast-temp {
+      font-weight: bold; }

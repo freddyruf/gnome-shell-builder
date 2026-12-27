@@ -1,0 +1,16 @@
+{
+  "name": "frentani",
+  "owner": {
+    "name": "freddyruf"
+  },
+  "metadata": {
+    "description": "Tools to redesign the GNOME desktop."
+  },
+  "plugins": [
+    {
+      "name": "gnome-shell-builder",
+      "source": "./",
+      "description": "Turns a GNOME desktop drawn in Figma into an installable Ubuntu session."
+    }
+  ]
+}

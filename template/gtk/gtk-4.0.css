@@ -1,0 +1,2 @@
+/* Extra rules for GTK 4 and libadwaita apps. The colours of design/tokens.json are already applied:
+   write here what is not a colour, and use the tokens as variables, for example var(--app-window). */

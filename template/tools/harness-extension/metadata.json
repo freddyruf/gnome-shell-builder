@@ -1,0 +1,8 @@
+{
+  "uuid": "harness@gnome-shell-builder",
+  "name": "Harness",
+  "description": "Test only: lets tools/desktop.py drive the Shell. Never shipped.",
+  "shell-version": ["50"],
+  "session-modes": ["user", "ubuntu", "unlock-dialog", "gdm", "initial-setup"],
+  "url": "https://github.com/freddyruf/gnome-shell-builder"
+}

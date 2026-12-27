@@ -1,0 +1,53 @@
+/* OSD */
+.osd-window {
+  text-align: center;
+  font-weight: bold;
+  spacing: 12px;
+  padding: 12px 18px;
+  margin-bottom: 4em; }
+  .osd-window > * {
+    spacing: 8px; }
+  .osd-window StIcon {
+    icon-size: 32px; }
+  .osd-window StLabel:ltr {
+    margin-right: 6px; }
+  .osd-window StLabel:rtl {
+    margin-left: 6px; }
+  .osd-window .level {
+    margin-bottom: 4px;
+    min-width: 160px;
+    -barlevel-height: 6px;
+    -barlevel-background-color: light-dark(rgba(255, 255, 255, 0.3), st-transparentize(var(--shell-text), 0.9));
+    -barlevel-active-background-color: var(--shell-on-accent);
+    -barlevel-overdrive-color: var(--shell-overdrive);
+    -barlevel-overdrive-separator-width: 3px; }
+    .osd-window .level:first-child {
+      margin-bottom: 0; }
+    .osd-window .level:ltr {
+      margin-right: 6px; }
+    .osd-window .level:rtl {
+      margin-left: 6px; }
+
+.osd-monitor-label, .osd-break-countdown-label {
+  background-color: var(--shell-accent);
+  color: var(--shell-on-accent);
+  border-radius: 16px;
+  font-size: 3em;
+  font-weight: bold;
+  font-feature-settings: "tnum";
+  margin: 12px;
+  padding: 12px;
+  text-align: center;
+  min-width: 1.5em; }
+
+/* Pad OSD */
+.pad-osd-window {
+  padding: 32px;
+  background-color: rgba(0, 0, 0, 0.8); }
+  .pad-osd-window .pad-osd-title-box {
+    spacing: 12px; }
+  .pad-osd-window .pad-osd-title-menu-box {
+    spacing: 6px; }
+
+.combo-box-label {
+  width: 15em; }

@@ -1,0 +1,19 @@
+{
+  "name": "gnome-shell-builder",
+  "version": "0.1.0",
+  "description": "Turns a GNOME desktop drawn in Figma into an installable Ubuntu session.",
+  "author": {
+    "name": "freddyruf",
+    "url": "https://github.com/freddyruf"
+  },
+  "homepage": "https://github.com/freddyruf/gnome-shell-builder",
+  "repository": "https://github.com/freddyruf/gnome-shell-builder",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "gnome-shell",
+    "ubuntu",
+    "figma",
+    "theme",
+    "desktop"
+  ]
+}

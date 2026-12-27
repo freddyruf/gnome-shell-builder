@@ -1,0 +1,8 @@
+#!/bin/sh
+# The overlay is set only here: anywhere else it would change the Ubuntu session too.
+if [ -n "$DESIGN_BUILD" ]; then
+    export G_RESOURCE_OVERLAYS="/org/gnome/shell=$DESIGN_BUILD/overlay"
+    export GNOME_SHELL_SLOWDOWN_FACTOR="${GNOME_SHELL_SLOWDOWN_FACTOR:-@ANIMATION@}"
+    exec gnome-shell --mode=@ID@ "$@"
+fi
+exec gnome-shell --mode=ubuntu "$@"

@@ -1,0 +1,146 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
+  <img src="images/logo-light.svg" width="96" alt="GNOME Shell Builder logo: a slightly tilted square">
+</picture>
+
+# GNOME Shell Builder
+
+**Redraw Ubuntu in Figma. Get back a desktop you can install.**
+
+![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04-e95420) ![GNOME Shell 50](https://img.shields.io/badge/GNOME_Shell-50-4a86cf) ![Licence GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-1d1d1b)
+
+[Figma template](https://www.figma.com/design/VMaZqrMGUSRbVwFIKhNO9Y) · [Code template](template) · [Skill for Claude](skills/gnome-shell-builder/SKILL.md) · [An example](https://github.com/freddyruf/The-Frentani-GNOME)
+
+</div>
+
+![The quick settings menu of Ubuntu on the left, and the same menu with other colours, corners and wallpaper on the right](images/before-after.png)
+
+<p align="center"><sub>Left: Ubuntu. Right: the code template after changing 41 colours, some corners and the wallpaper. Edited by hand, photographed by the test tools.</sub></p>
+
+Changing the look of GNOME usually means reading the Shell's source, guessing which of its style rules draws the thing in front of you, and logging out to see if you were right. Here you start from a drawing of the whole desktop, change it with the mouse, and hand it to Claude together with a project that already builds, tests and packages a session.
+
+## Three parts
+
+| | What it is | What you do with it |
+|---|---|---|
+| **1. Figma template** | Ubuntu 26.04 redrawn: the Shell, every page of Settings and 33 apps | Duplicate it and change what you want |
+| **2. Code template** | A project that builds a second desktop session, identical to Ubuntu until you edit it | Copy the folder; it holds your desktop |
+| **3. Skill** | Instructions and scripts for Claude Code | Give it the first two: it applies the drawing to the project and makes the `.deb` |
+
+The three use the same names. The colour `shell/menu` in Figma is `shell/menu` in `design/tokens.json` and `var(--shell-menu)` in the style sheets, so a change in the drawing leads to one place in the code.
+
+## Quick start
+
+You need Ubuntu 26.04 with GNOME Shell 50, a Figma account and [Claude Code](https://code.claude.com/docs).
+
+**1. Duplicate the drawing.** Open the [Figma template](https://www.figma.com/design/VMaZqrMGUSRbVwFIKhNO9Y), then *Duplicate to your drafts* from the menu next to the file name. Change the variables in `Foundations` first: one edit there recolours every screen.
+
+**2. Copy the project.**
+
+```bash
+git clone https://github.com/freddyruf/gnome-shell-builder
+cp -r gnome-shell-builder/template my-desktop
+sudo apt install python3-pil python3-pytest bubblewrap mutter-dev-bin libgio-2.0-dev-bin dconf-cli
+```
+
+`python3 tools/preview.py`, run inside `my-desktop`, opens the desktop in a window.
+
+**3. Install the skill and connect Figma.** In a terminal:
+
+```bash
+claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp
+```
+
+Then in Claude Code, opened in `my-desktop`:
+
+```text
+/plugin marketplace add freddyruf/gnome-shell-builder
+/plugin install gnome-shell-builder@frentani
+/mcp
+```
+
+Sign in to Figma from `/mcp`, then ask:
+
+> Build the desktop I drew in https://www.figma.com/design/… and make the package.
+
+The package adds an entry to the login screen. Ubuntu's own session stays where it was, and [`install.md`](template/docs/install.md) explains how to go back or remove yours.
+
+## The drawing
+
+![A board with eighteen screens of the Figma template: desktop, calendar, app grid, login, Files, Settings, Calendar, Clocks, Disks, on-screen keyboard and others](images/template.png)
+
+| | |
+|---|---|
+| Screens | 462, plus 64 dark versions |
+| Shell | 74 surfaces: desktop, overview, app grid, quick settings and their menus, calendar, notifications, volume display, dialogs, screenshots, on-screen keyboard, lock and login |
+| Settings | 132 screens on 25 pages |
+| Apps | 256 screens of 33 apps, among them Files, Text Editor, Terminal, Resources, Disks, Calendar and Software Updater |
+| Components | 110, with 535 variants: a button edited once changes everywhere |
+| Icons | 421 |
+| Colours | 169 variables, light and dark |
+
+The screens were read from the running programs, widget by widget, and then compared with their screenshots. In 449 of the 468 pictures compared, at most 2 % of the area looks different (the median is 0.4 %). Both pictures are slightly blurred before the comparison, because Figma and Ubuntu never put a letter on exactly the same pixels.
+
+![The Files window: Figma on the left, Ubuntu in the middle, the pixels that differ in red on the right](images/comparison.png)
+
+<p align="center"><sub>Figma, Ubuntu, and what differs in red.</sub></p>
+
+[`figma/`](figma) has the tools that made it and the list of what is missing or approximate.
+
+## The project
+
+```text
+my-desktop/
+├── project.toml          name, id, what is in the top bar
+├── design/tokens.json    colours, with the names used in Figma
+├── shell/css, js         the look and the behaviour of the Shell
+├── gtk/                  the look of the apps
+├── icons, fonts, assets
+├── session/              wallpaper, dock, fonts and other settings
+├── tests/
+└── tools/                build, preview, screenshots, comparison, package
+```
+
+The tests run the real GNOME Shell where nobody sees it: no window, an empty home folder, invented Wi-Fi, battery and speakers. They move the mouse, open 74 surfaces in light and dark and take a picture of each, while you keep working in your own session.
+
+```bash
+python3 tools/shoot.py quick-settings    # two pictures in shots/
+python3 -m pytest                        # everything, about 7 minutes
+python3 tools/package.py                 # the .deb, without administrator rights
+```
+
+If an Ubuntu update breaks one of your changes to the Shell's code, the session starts with Ubuntu's look and says why in a notification.
+
+## The skill
+
+It asks Figma only for what differs from the original, instead of looking at 462 screens. It writes the list of changes in `design/CHANGES.md`, picks the simplest place for each one, builds, and compares the photographs with the drawing. What GNOME cannot do is reported as not possible.
+
+It does not install the package, and it leaves your running session alone.
+
+## Status
+
+This is version 0.1.
+
+- The parts have been tested one by one: 88 tests of the code template and 11 of the skill's code recipes. **The skill has not yet been used on a whole project, from a finished drawing to an installed desktop.** If you try, [tell me how it went](https://github.com/freddyruf/gnome-shell-builder/issues).
+- The contents of the package and the scripts that start the session are checked by the tests. A real installation followed by a real login has not been tried. Keep Ubuntu's session: it is the way back.
+- Only Ubuntu 26.04 with GNOME Shell 50 is supported.
+- Figma limits how often Claude can read a file, and on free accounts the limit was 20 calls a month in December 2026. Check [the current numbers](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/) before you start.
+- The layout inside an app belongs to the app. You can change its colours, corners, spacing and icons, not where its buttons are.
+
+## An example
+
+[![The Frentani GNOME: orange wallpaper, wooden top bar, control centre with small levers, dock with drawn icons](images/the-frentani-gnome.jpg)](https://github.com/freddyruf/The-Frentani-GNOME)
+
+[The Frentani GNOME](https://github.com/freddyruf/The-Frentani-GNOME) came first: a desktop with its own panels, dock and apps, drawn in Figma and then built. The test tools and most of the traps listed in the skill come from that work.
+
+## Contributing
+
+Corrections to the drawing, support for a new GNOME version and reports of a build that went wrong are all useful: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+[GPL-3.0-or-later](LICENSE), because the style sheets come from Ubuntu's Yaru theme. Icons, wallpaper and fonts in the drawing have their own licences, listed in [CREDITS.md](CREDITS.md).
+
+This is an independent project. It is not affiliated with or endorsed by Canonical, the GNOME Foundation, Mozilla, Figma or Anthropic.

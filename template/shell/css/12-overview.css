@@ -1,0 +1,529 @@
+/* OVERVIEW */
+.secondary-monitor-workspaces {
+  spacing: 12px; }
+
+#overviewGroup {
+  background-color: var(--shell-overview); }
+
+/* Window Picker */
+.window-picker {
+  spacing: 6px; }
+
+.window-close, .screenshot-ui-close-button {
+  background-color: var(--shell-window-button);
+  color: var(--shell-dark-text);
+  border-radius: 999px;
+  box-shadow: 0 2px 4px 0 light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2));
+  padding: 3px;
+  height: 32px;
+  width: 32px;
+  transition-duration: 100ms;
+  border: 2px solid transparent; }
+  .window-close StIcon, .screenshot-ui-close-button StIcon {
+    icon-size: 24px; }
+  .window-close:hover, .screenshot-ui-close-button:hover {
+    background-color: var(--shell-window-button-hover); }
+  .window-close:active, .screenshot-ui-close-button:active {
+    background-color: var(--shell-window-button-pressed); }
+
+.workspace-background {
+  border-radius: 30px;
+  background-color: rgba(3, 2, 1, 0);
+  box-shadow: 0 4px 16px 4px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)); }
+
+.search-entry {
+  border-radius: 999px;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  width: 24em; }
+  .search-entry .search-entry-icon {
+    icon-size: 1.091em;
+    margin-top: 2px;
+    padding: 0 4px; }
+
+/* Search */
+#searchResults {
+  margin: 0 4px; }
+
+#searchResultsContent {
+  max-width: 1044px; }
+
+.search-section {
+  spacing: 18px; }
+  .search-section .search-section-separator {
+    height: 8px;
+    background-color: transparent; }
+
+.search-section-content {
+  background-color: var(--shell-search-card);
+  color: var(--shell-dark-text);
+  border-radius: 24px;
+  padding: 12px;
+  margin: 0 12px;
+  border: 2px solid transparent; }
+
+.list-search-result, .search-provider-icon {
+  color: var(--shell-dark-text);
+  background-color: var(--shell-search-card);
+  background-color: transparent;
+  border-radius: 13.2px; }
+  .list-search-result:focus, .search-provider-icon:focus {
+    color: var(--shell-dark-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), rgba(55, 55, 55, 0.25), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), rgba(55, 55, 55, 0.25), 5%)); }
+    .list-search-result:focus:hover, .search-provider-icon:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-search-card), 7%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-search-card), 7%), 5%)); }
+  .list-search-result:hover, .search-provider-icon:hover {
+    color: var(--shell-dark-text);
+    background-color: var(--shell-dark-item-hover); }
+  .list-search-result:active, .search-provider-icon:active {
+    color: var(--shell-dark-text);
+    background-color: st-lighten(var(--shell-search-card), 9%); }
+    .list-search-result:active:hover, .search-provider-icon:active:hover {
+      background-color: st-lighten(st-lighten(var(--shell-search-card), 9%), 7%); }
+    .list-search-result:active:focus, .search-provider-icon:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-search-card), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-search-card), 9%), 5%)); }
+  .list-search-result:highlighted, .search-provider-icon:highlighted, .list-search-result:selected, .search-provider-icon:selected, .list-search-result:checked, .search-provider-icon:checked {
+    color: var(--shell-dark-text);
+    background-color: var(--shell-dark-item-on); }
+    .list-search-result:highlighted:hover, .search-provider-icon:highlighted:hover, .list-search-result:selected:hover, .search-provider-icon:selected:hover, .list-search-result:checked:hover, .search-provider-icon:checked:hover {
+      background-color: st-lighten(st-lighten(var(--shell-search-card), 8%), 7%); }
+    .list-search-result:highlighted:active, .search-provider-icon:highlighted:active, .list-search-result:selected:active, .search-provider-icon:selected:active, .list-search-result:checked:active, .search-provider-icon:checked:active {
+      background-color: st-lighten(st-lighten(var(--shell-search-card), 8%), 9%); }
+  .list-search-result:insensitive, .search-provider-icon:insensitive {
+    color: var(--shell-dark-text-disabled);
+    background-color: var(--shell-search-card); }
+  .list-search-result:drop, .search-provider-icon:drop {
+    background-color: var(--shell-accent-tint);
+    box-shadow: inset 0 0 0 2px st-transparentize(var(--shell-accent), 0.2); }
+
+.search-statusbox {
+  spacing: 24px; }
+
+.search-statustext {
+  color: st-transparentize(var(--shell-dark-text), 0.2); }
+
+.grid-search-results {
+  spacing: 30px; }
+
+.search-provider-icon:ltr {
+  margin-right: 4px; }
+
+.search-provider-icon:rtl {
+  margin-left: 4px; }
+
+.search-provider-icon .list-search-provider-content {
+  spacing: 12px; }
+  .search-provider-icon .list-search-provider-content .list-search-provider-details {
+    width: 120px;
+    color: var(--shell-dark-text); }
+
+.list-search-results {
+  spacing: 6px; }
+
+.list-search-result .list-search-result-content {
+  spacing: 6px; }
+
+.list-search-result .list-search-result-title {
+  spacing: 12px; }
+
+.list-search-result .list-search-result-description {
+  color: #a5a5a5; }
+
+/* Dash */
+#dash {
+  padding-left: 6px;
+  padding-right: 6px; }
+  #dash .dash-background {
+    background-color: var(--shell-search-card);
+    border-radius: 28px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 10px;
+    padding-right: 10px; }
+  #dash .dash-item-container .placeholder {
+    background-image: none;
+    background-size: contain;
+    height: 32px; }
+  #dash .dash-item-container .empty-dash-drop-target {
+    width: 32px;
+    height: 32px; }
+  #dash .dash-item-container .show-apps,
+  #dash .dash-item-container .overview-tile,
+  #dash .dash-item-container .grid-search-result {
+    margin: 0 2px;
+    padding-bottom: 12px; }
+    #dash .dash-item-container .show-apps .overview-icon,
+    #dash .dash-item-container .overview-tile .overview-icon,
+    #dash .dash-item-container .grid-search-result .overview-icon {
+      color: var(--shell-dark-text);
+      background-color: var(--shell-search-card); }
+    #dash .dash-item-container .show-apps:focus .overview-icon,
+    #dash .dash-item-container .overview-tile:focus .overview-icon,
+    #dash .dash-item-container .grid-search-result:focus .overview-icon {
+      color: var(--shell-dark-text);
+      box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+      background-color: light-dark(st-mix(var(--shell-accent), rgba(55, 55, 55, 0.25), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), rgba(55, 55, 55, 0.25), 5%)); }
+      #dash .dash-item-container .show-apps:focus .overview-icon:hover,
+      #dash .dash-item-container .overview-tile:focus .overview-icon:hover,
+      #dash .dash-item-container .grid-search-result:focus .overview-icon:hover {
+        background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-search-card), 7%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-search-card), 7%), 5%)); }
+    #dash .dash-item-container .show-apps:hover .overview-icon,
+    #dash .dash-item-container .overview-tile:hover .overview-icon,
+    #dash .dash-item-container .grid-search-result:hover .overview-icon {
+      color: var(--shell-dark-text);
+      background-color: var(--shell-dark-item-hover); }
+    #dash .dash-item-container .show-apps:active .overview-icon,
+    #dash .dash-item-container .overview-tile:active .overview-icon,
+    #dash .dash-item-container .grid-search-result:active .overview-icon {
+      color: var(--shell-dark-text);
+      background-color: st-lighten(var(--shell-search-card), 9%); }
+      #dash .dash-item-container .show-apps:active .overview-icon:hover,
+      #dash .dash-item-container .overview-tile:active .overview-icon:hover,
+      #dash .dash-item-container .grid-search-result:active .overview-icon:hover {
+        background-color: st-lighten(st-lighten(var(--shell-search-card), 9%), 7%); }
+      #dash .dash-item-container .show-apps:active .overview-icon:focus,
+      #dash .dash-item-container .overview-tile:active .overview-icon:focus,
+      #dash .dash-item-container .grid-search-result:active .overview-icon:focus {
+        background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-search-card), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-search-card), 9%), 5%)); }
+    #dash .dash-item-container .show-apps:checked .overview-icon,
+    #dash .dash-item-container .overview-tile:checked .overview-icon,
+    #dash .dash-item-container .grid-search-result:checked .overview-icon {
+      color: var(--shell-dark-text);
+      background-color: var(--shell-dark-item-on); }
+      #dash .dash-item-container .show-apps:checked .overview-icon:hover,
+      #dash .dash-item-container .overview-tile:checked .overview-icon:hover,
+      #dash .dash-item-container .grid-search-result:checked .overview-icon:hover {
+        background-color: st-lighten(st-lighten(var(--shell-search-card), 8%), 7%); }
+      #dash .dash-item-container .show-apps:checked .overview-icon:active,
+      #dash .dash-item-container .overview-tile:checked .overview-icon:active,
+      #dash .dash-item-container .grid-search-result:checked .overview-icon:active {
+        background-color: st-lighten(st-lighten(var(--shell-search-card), 8%), 9%); }
+  #dash .dash-item-container .app-grid-running-dot {
+    offset-y: -12px; }
+  #dash .dash-separator {
+    width: 1px;
+    margin-left: 4px;
+    margin-right: 4px;
+    background-color: var(--shell-dark-tint); }
+  #dash .dash-separator,
+  #dash .dash-background {
+    margin-bottom: 12px; }
+
+.dash-label {
+  -y-offset: 8px; }
+
+/* App Grid */
+.icon-grid {
+  row-spacing: 12px;
+  column-spacing: 12px;
+  max-row-spacing: 36px;
+  max-column-spacing: 36px;
+  page-padding-top: 24px;
+  page-padding-bottom: 24px;
+  page-padding-left: 18px;
+  page-padding-right: 18px; }
+
+/* App Icons */
+.overview-tile, .grid-search-result {
+  color: var(--shell-dark-text);
+  background-color: var(--shell-overview);
+  background-color: transparent;
+  border-radius: 24px;
+  padding: 12px; }
+  .overview-tile:focus, .grid-search-result:focus {
+    color: var(--shell-dark-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), st-transparentize(var(--shell-text), 0.75), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-transparentize(var(--shell-text), 0.75), 5%)); }
+    .overview-tile:focus:hover, .grid-search-result:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-text), 7%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-overview), 7%), 5%)); }
+  .overview-tile:hover, .grid-search-result:hover {
+    color: var(--shell-dark-text);
+    background-color: var(--shell-tile-hover); }
+  .overview-tile:active, .grid-search-result:active {
+    color: var(--shell-dark-text);
+    background-color: light-dark(st-lighten(var(--shell-text), 9%), st-lighten(var(--shell-overview), 9%)); }
+    .overview-tile:active:hover, .grid-search-result:active:hover {
+      background-color: light-dark(st-lighten(st-lighten(var(--shell-text), 9%), 7%), st-lighten(st-lighten(var(--shell-overview), 9%), 7%)); }
+    .overview-tile:active:focus, .grid-search-result:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-text), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-overview), 9%), 5%)); }
+  .overview-tile:highlighted, .grid-search-result:highlighted, .overview-tile:selected, .grid-search-result:selected, .overview-tile:checked, .grid-search-result:checked {
+    color: var(--shell-dark-text);
+    background-color: var(--shell-tile-on); }
+    .overview-tile:highlighted:hover, .grid-search-result:highlighted:hover, .overview-tile:selected:hover, .grid-search-result:selected:hover, .overview-tile:checked:hover, .grid-search-result:checked:hover {
+      background-color: light-dark(st-lighten(st-lighten(var(--shell-text), 8%), 7%), st-lighten(st-lighten(var(--shell-overview), 8%), 7%)); }
+    .overview-tile:highlighted:active, .grid-search-result:highlighted:active, .overview-tile:selected:active, .grid-search-result:selected:active, .overview-tile:checked:active, .grid-search-result:checked:active {
+      background-color: light-dark(st-lighten(st-lighten(var(--shell-text), 8%), 9%), st-lighten(st-lighten(var(--shell-overview), 8%), 9%)); }
+  .overview-tile:insensitive, .grid-search-result:insensitive {
+    color: var(--shell-dark-text-disabled);
+    background-color: var(--shell-overview); }
+  .overview-tile:drop, .grid-search-result:drop {
+    background-color: var(--shell-accent-tint);
+    box-shadow: inset 0 0 0 2px st-transparentize(var(--shell-accent), 0.2); }
+  .overview-tile .overview-icon.overview-icon-with-label > StBoxLayout, .grid-search-result .overview-icon.overview-icon-with-label > StBoxLayout {
+    spacing: 6px; }
+
+.app-folder {
+  color: var(--shell-dark-text);
+  background-color: var(--shell-dark-control); }
+  .app-folder:focus {
+    color: var(--shell-dark-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), st-mix(var(--shell-dark-text), var(--shell-text), 12%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-mix(var(--shell-dark-text), var(--shell-overview), 9%), 5%)); }
+    .app-folder:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(st-mix(var(--shell-dark-text), var(--shell-text), 12%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-dark-text), var(--shell-overview), 9%), 4%), 5%)); }
+  .app-folder:hover {
+    color: var(--shell-dark-text);
+    background-color: light-dark(st-lighten(st-mix(var(--shell-dark-text), var(--shell-text), 12%), 4%), st-lighten(st-mix(var(--shell-dark-text), var(--shell-overview), 9%), 4%)); }
+  .app-folder:active {
+    color: var(--shell-dark-text);
+    background-color: light-dark(st-lighten(st-mix(var(--shell-dark-text), var(--shell-text), 12%), 9%), st-lighten(st-mix(var(--shell-dark-text), var(--shell-overview), 9%), 9%)); }
+    .app-folder:active:hover {
+      background-color: light-dark(st-lighten(st-lighten(st-mix(var(--shell-dark-text), var(--shell-text), 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-dark-text), var(--shell-overview), 9%), 9%), 4%)); }
+    .app-folder:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(st-mix(var(--shell-dark-text), var(--shell-text), 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-dark-text), var(--shell-overview), 9%), 9%), 5%)); }
+  .app-folder:highlighted, .app-folder:selected, .app-folder:checked {
+    color: var(--shell-dark-text);
+    background-color: light-dark(st-lighten(st-mix(var(--shell-dark-text), var(--shell-text), 12%), 8%), st-lighten(st-mix(var(--shell-dark-text), var(--shell-overview), 9%), 8%)); }
+    .app-folder:highlighted:hover, .app-folder:selected:hover, .app-folder:checked:hover {
+      background-color: light-dark(st-lighten(st-lighten(st-mix(var(--shell-dark-text), var(--shell-text), 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-dark-text), var(--shell-overview), 9%), 8%), 4%)); }
+    .app-folder:highlighted:active, .app-folder:selected:active, .app-folder:checked:active {
+      background-color: light-dark(st-lighten(st-lighten(st-mix(var(--shell-dark-text), var(--shell-text), 12%), 8%), 9%), st-lighten(st-lighten(st-mix(var(--shell-dark-text), var(--shell-overview), 9%), 8%), 9%)); }
+  .app-folder:insensitive {
+    color: var(--shell-dark-text-disabled);
+    background-color: light-dark(st-darken(st-mix(var(--shell-dark-text), var(--shell-text), 12%), 3%), st-darken(st-mix(var(--shell-dark-text), var(--shell-overview), 9%), 3%)); }
+  .app-folder:drop {
+    background-color: var(--shell-accent-tint);
+    box-shadow: inset 0 0 0 2px st-transparentize(var(--shell-accent), 0.2); }
+
+.app-grid-running-dot {
+  height: 5px;
+  width: 5px;
+  border-radius: 5px;
+  background-color: var(--shell-dark-text);
+  offset-y: 6px; }
+
+.app-folder-dialog-container {
+  padding-top: 2.2em; }
+
+.app-folder-dialog {
+  width: 720px;
+  height: 720px;
+  border-radius: 64px;
+  background-color: var(--shell-search-card);
+  color: var(--shell-dark-text);
+  padding: 0 1px;
+  box-shadow: inset 0 0 0 1px var(--shell-dark-tint); }
+  .app-folder-dialog .folder-name-container {
+    padding: 24px 36px;
+    padding-bottom: 0; }
+    .app-folder-dialog .folder-name-container .folder-name-entry {
+      width: 12em; }
+  .app-folder-dialog .icon-button, .app-folder-dialog .login-dialog-button.login-dialog-auth-menu-button, .app-folder-dialog .login-dialog-button.web-login-intro-button, .app-folder-dialog .login-dialog-button.a11y-button, .app-folder-dialog .login-dialog-button.cancel-button, .app-folder-dialog .login-dialog-button.switch-user-button, .app-folder-dialog .login-dialog-button.login-dialog-session-list-button, .app-folder-dialog .calendar .calendar-month-header .pager-button, .calendar .calendar-month-header .app-folder-dialog .pager-button, .app-folder-dialog .message-notification-group .message-collapse-button, .message-notification-group .app-folder-dialog .message-collapse-button, .app-folder-dialog .message .message-header .message-expand-button, .message .message-header .app-folder-dialog .message-expand-button,
+  .app-folder-dialog .message .message-header .message-close-button,
+  .message .message-header .app-folder-dialog .message-close-button, .app-folder-dialog .screenshot-ui-show-pointer-button {
+    color: var(--shell-dark-text);
+    background-color: light-dark(st-mix(var(--shell-dark-text), var(--shell-search-card), 12%), st-mix(var(--shell-dark-text), var(--shell-search-card), 9%)); }
+    .app-folder-dialog .icon-button:hover, .app-folder-dialog .login-dialog-button.login-dialog-auth-menu-button:hover, .app-folder-dialog .login-dialog-button.web-login-intro-button:hover, .app-folder-dialog .login-dialog-button.a11y-button:hover, .app-folder-dialog .login-dialog-button.cancel-button:hover, .app-folder-dialog .login-dialog-button.switch-user-button:hover, .app-folder-dialog .login-dialog-button.login-dialog-session-list-button:hover, .app-folder-dialog .calendar .calendar-month-header .pager-button:hover, .calendar .calendar-month-header .app-folder-dialog .pager-button:hover, .app-folder-dialog .message-notification-group .message-collapse-button:hover, .message-notification-group .app-folder-dialog .message-collapse-button:hover, .app-folder-dialog .message .message-header .message-expand-button:hover, .message .message-header .app-folder-dialog .message-expand-button:hover,
+    .app-folder-dialog .message .message-header .message-close-button:hover,
+    .message .message-header .app-folder-dialog .message-close-button:hover, .app-folder-dialog .screenshot-ui-show-pointer-button:hover {
+      color: var(--shell-dark-text);
+      background-color: light-dark(st-lighten(st-mix(var(--shell-dark-text), var(--shell-search-card), 12%), 4%), st-lighten(st-mix(var(--shell-dark-text), var(--shell-search-card), 9%), 4%)); }
+    .app-folder-dialog .icon-button:active, .app-folder-dialog .login-dialog-button.login-dialog-auth-menu-button:active, .app-folder-dialog .login-dialog-button.web-login-intro-button:active, .app-folder-dialog .login-dialog-button.a11y-button:active, .app-folder-dialog .login-dialog-button.cancel-button:active, .app-folder-dialog .login-dialog-button.switch-user-button:active, .app-folder-dialog .login-dialog-button.login-dialog-session-list-button:active, .app-folder-dialog .calendar .calendar-month-header .pager-button:active, .calendar .calendar-month-header .app-folder-dialog .pager-button:active, .app-folder-dialog .message-notification-group .message-collapse-button:active, .message-notification-group .app-folder-dialog .message-collapse-button:active, .app-folder-dialog .message .message-header .message-expand-button:active, .message .message-header .app-folder-dialog .message-expand-button:active,
+    .app-folder-dialog .message .message-header .message-close-button:active,
+    .message .message-header .app-folder-dialog .message-close-button:active, .app-folder-dialog .screenshot-ui-show-pointer-button:active {
+      color: var(--shell-dark-text);
+      background-color: light-dark(st-lighten(st-mix(var(--shell-dark-text), var(--shell-search-card), 12%), 9%), st-lighten(st-mix(var(--shell-dark-text), var(--shell-search-card), 9%), 9%)); }
+      .app-folder-dialog .icon-button:active:hover, .app-folder-dialog .login-dialog-button.login-dialog-auth-menu-button:active:hover, .app-folder-dialog .login-dialog-button.web-login-intro-button:active:hover, .app-folder-dialog .login-dialog-button.a11y-button:active:hover, .app-folder-dialog .login-dialog-button.cancel-button:active:hover, .app-folder-dialog .login-dialog-button.switch-user-button:active:hover, .app-folder-dialog .login-dialog-button.login-dialog-session-list-button:active:hover, .app-folder-dialog .calendar .calendar-month-header .pager-button:active:hover, .calendar .calendar-month-header .app-folder-dialog .pager-button:active:hover, .app-folder-dialog .message-notification-group .message-collapse-button:active:hover, .message-notification-group .app-folder-dialog .message-collapse-button:active:hover, .app-folder-dialog .message .message-header .message-expand-button:active:hover, .message .message-header .app-folder-dialog .message-expand-button:active:hover,
+      .app-folder-dialog .message .message-header .message-close-button:active:hover,
+      .message .message-header .app-folder-dialog .message-close-button:active:hover, .app-folder-dialog .screenshot-ui-show-pointer-button:active:hover {
+        background-color: light-dark(st-lighten(st-lighten(st-mix(var(--shell-dark-text), var(--shell-search-card), 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-dark-text), var(--shell-search-card), 9%), 9%), 4%)); }
+      .app-folder-dialog .icon-button:active:focus, .app-folder-dialog .login-dialog-button.login-dialog-auth-menu-button:active:focus, .app-folder-dialog .login-dialog-button.web-login-intro-button:active:focus, .app-folder-dialog .login-dialog-button.a11y-button:active:focus, .app-folder-dialog .login-dialog-button.cancel-button:active:focus, .app-folder-dialog .login-dialog-button.switch-user-button:active:focus, .app-folder-dialog .login-dialog-button.login-dialog-session-list-button:active:focus, .app-folder-dialog .calendar .calendar-month-header .pager-button:active:focus, .calendar .calendar-month-header .app-folder-dialog .pager-button:active:focus, .app-folder-dialog .message-notification-group .message-collapse-button:active:focus, .message-notification-group .app-folder-dialog .message-collapse-button:active:focus, .app-folder-dialog .message .message-header .message-expand-button:active:focus, .message .message-header .app-folder-dialog .message-expand-button:active:focus,
+      .app-folder-dialog .message .message-header .message-close-button:active:focus,
+      .message .message-header .app-folder-dialog .message-close-button:active:focus, .app-folder-dialog .screenshot-ui-show-pointer-button:active:focus {
+        background-color: light-dark(st-mix(var(--shell-accent), st-lighten(st-mix(var(--shell-dark-text), var(--shell-search-card), 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-dark-text), var(--shell-search-card), 9%), 9%), 5%)); }
+  .app-folder-dialog .page-indicators {
+    margin-bottom: 24px; }
+  .app-folder-dialog .page-navigation-arrow {
+    color: var(--shell-dark-text);
+    background-color: var(--shell-search-card); }
+    .app-folder-dialog .page-navigation-arrow:hover {
+      color: var(--shell-dark-text);
+      background-color: var(--shell-dark-item-hover); }
+    .app-folder-dialog .page-navigation-arrow:active {
+      color: var(--shell-dark-text);
+      background-color: st-lighten(var(--shell-search-card), 9%); }
+      .app-folder-dialog .page-navigation-arrow:active:hover {
+        background-color: st-lighten(st-lighten(var(--shell-search-card), 9%), 7%); }
+      .app-folder-dialog .page-navigation-arrow:active:focus {
+        background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-search-card), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-search-card), 9%), 5%)); }
+  .app-folder-dialog .overview-tile, .app-folder-dialog .grid-search-result {
+    color: var(--shell-dark-text);
+    background-color: var(--shell-search-card);
+    background-color: transparent; }
+    .app-folder-dialog .overview-tile:focus, .app-folder-dialog .grid-search-result:focus {
+      color: var(--shell-dark-text);
+      box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+      background-color: light-dark(st-mix(var(--shell-accent), rgba(55, 55, 55, 0.25), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), rgba(55, 55, 55, 0.25), 5%)); }
+      .app-folder-dialog .overview-tile:focus:hover, .app-folder-dialog .grid-search-result:focus:hover {
+        background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-search-card), 7%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-search-card), 7%), 5%)); }
+    .app-folder-dialog .overview-tile:hover, .app-folder-dialog .grid-search-result:hover {
+      color: var(--shell-dark-text);
+      background-color: var(--shell-dark-item-hover); }
+    .app-folder-dialog .overview-tile:active, .app-folder-dialog .grid-search-result:active {
+      color: var(--shell-dark-text);
+      background-color: st-lighten(var(--shell-search-card), 9%); }
+      .app-folder-dialog .overview-tile:active:hover, .app-folder-dialog .grid-search-result:active:hover {
+        background-color: st-lighten(st-lighten(var(--shell-search-card), 9%), 7%); }
+      .app-folder-dialog .overview-tile:active:focus, .app-folder-dialog .grid-search-result:active:focus {
+        background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-search-card), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-search-card), 9%), 5%)); }
+    .app-folder-dialog .overview-tile:highlighted, .app-folder-dialog .grid-search-result:highlighted, .app-folder-dialog .overview-tile:selected, .app-folder-dialog .grid-search-result:selected, .app-folder-dialog .overview-tile:checked, .app-folder-dialog .grid-search-result:checked {
+      color: var(--shell-dark-text);
+      background-color: var(--shell-dark-item-on); }
+      .app-folder-dialog .overview-tile:highlighted:hover, .app-folder-dialog .grid-search-result:highlighted:hover, .app-folder-dialog .overview-tile:selected:hover, .app-folder-dialog .grid-search-result:selected:hover, .app-folder-dialog .overview-tile:checked:hover, .app-folder-dialog .grid-search-result:checked:hover {
+        background-color: st-lighten(st-lighten(var(--shell-search-card), 8%), 7%); }
+      .app-folder-dialog .overview-tile:highlighted:active, .app-folder-dialog .grid-search-result:highlighted:active, .app-folder-dialog .overview-tile:selected:active, .app-folder-dialog .grid-search-result:selected:active, .app-folder-dialog .overview-tile:checked:active, .app-folder-dialog .grid-search-result:checked:active {
+        background-color: st-lighten(st-lighten(var(--shell-search-card), 8%), 9%); }
+    .app-folder-dialog .overview-tile:insensitive, .app-folder-dialog .grid-search-result:insensitive {
+      color: var(--shell-dark-text-disabled);
+      background-color: var(--shell-search-card); }
+    .app-folder-dialog .overview-tile:drop, .app-folder-dialog .grid-search-result:drop {
+      background-color: var(--shell-accent-tint);
+      box-shadow: inset 0 0 0 2px st-transparentize(var(--shell-accent), 0.2); }
+
+.rename-folder-popup .rename-folder-popup-item {
+  spacing: 6px; }
+  .rename-folder-popup .rename-folder-popup-item:ltr, .rename-folder-popup .rename-folder-popup-item:rtl {
+    padding: 0 12px; }
+
+.page-indicator {
+  padding: 6px 12px 0;
+  transition-duration: 400ms; }
+  .page-indicator .page-indicator-icon {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background-color: var(--shell-dark-text);
+    transition-duration: 400ms; }
+
+.apps-scroll-view {
+  padding: 0; }
+
+.system-action-icon {
+  background-color: var(--shell-dark-tint);
+  color: var(--shell-dark-text);
+  border-radius: 999px;
+  icon-size: 48px; }
+
+.page-navigation-hint.dnd {
+  background: var(--shell-dark-border); }
+
+.page-navigation-hint.next:ltr, .page-navigation-hint.previous:rtl {
+  background-gradient-start: light-dark(rgba(255, 255, 255, 0.05), st-transparentize(var(--shell-text), 0.95));
+  background-gradient-end: transparent;
+  background-gradient-direction: horizontal;
+  border-radius: 24px 0px 0px 24px; }
+
+.page-navigation-hint.previous:ltr, .page-navigation-hint.next:rtl {
+  background-gradient-start: transparent;
+  background-gradient-end: light-dark(rgba(255, 255, 255, 0.05), st-transparentize(var(--shell-text), 0.95));
+  background-gradient-direction: horizontal;
+  border-radius: 0px 24px 24px 0px; }
+
+.page-navigation-arrow {
+  margin: 6px;
+  padding: 18px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  transition-duration: 100ms;
+  color: var(--shell-dark-text);
+  background-color: var(--shell-overview); }
+  .page-navigation-arrow > StIcon {
+    color: var(--shell-dark-text); }
+  .page-navigation-arrow:hover {
+    color: var(--shell-dark-text);
+    background-color: var(--shell-tile-hover); }
+  .page-navigation-arrow:active {
+    color: var(--shell-dark-text);
+    background-color: light-dark(st-lighten(var(--shell-text), 9%), st-lighten(var(--shell-overview), 9%)); }
+    .page-navigation-arrow:active:hover {
+      background-color: light-dark(st-lighten(st-lighten(var(--shell-text), 9%), 7%), st-lighten(st-lighten(var(--shell-overview), 9%), 7%)); }
+    .page-navigation-arrow:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-text), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-overview), 9%), 5%)); }
+
+/* Workspace pager */
+.workspace-thumbnails {
+  visible-width: 32px;
+  spacing: 6px;
+  padding: 6px; }
+  .workspace-thumbnails .workspace-thumbnail {
+    color: var(--shell-dark-text);
+    background-color: var(--shell-workspace);
+    border-radius: 4px;
+    border: 1px solid transparent; }
+  .workspace-thumbnails .placeholder {
+    background-image: url("resource:///org/gnome/shell/theme/workspace-placeholder.svg");
+    background-size: contain;
+    width: 18px; }
+
+.workspace-thumbnail-indicator {
+  border: 3px solid var(--shell-accent);
+  border-radius: 8px; }
+
+.ripple-pointer-location {
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  background-color: st-lighten(st-transparentize(var(--shell-accent), 0.7), 30%);
+  box-shadow: 0 0 2px 2px st-lighten(var(--shell-accent), 20%); }
+
+.pie-timer {
+  width: 60px;
+  height: 60px;
+  -pie-border-width: 3px;
+  -pie-border-color: var(--shell-accent);
+  -pie-background-color: st-lighten(st-transparentize(var(--shell-accent), 0.7), 40%); }
+
+.magnifier-zoom-region {
+  border: 2px solid var(--shell-accent); }
+  .magnifier-zoom-region.full-screen {
+    border-width: 0; }
+
+.select-area-rubberband {
+  background-color: st-transparentize(var(--shell-accent), 0.7);
+  border: 1px solid var(--shell-accent); }
+
+.user-icon {
+  background-size: contain;
+  border-radius: 999px;
+  icon-size: 64px;
+  background-color: st-transparentize(var(--shell-text), 0.95);
+  color: var(--shell-text); }
+  .user-icon StIcon {
+    padding: 12px; }
+  .user-icon.user-avatar {
+    box-shadow: inset 0 0 0 1px var(--shell-item-hover); }
+
+.lightbox {
+  background-color: var(--shell-shade); }
+
+.flashspot {
+  background-color: var(--shell-on-accent); }
+
+.hidden {
+  color: transparent; }
+
+.caps-lock-warning-label {
+  text-align: center;
+  padding-bottom: 8px;
+  color: var(--shell-warning); }
+
+/* Workspace animation */
+.workspace-animation {
+  background-color: var(--shell-overview); }
+
+/* Tiled window previews */
+.tile-preview {
+  background-color: st-transparentize(var(--shell-accent), 0.5);
+  border: 1px solid var(--shell-accent); }

@@ -1,0 +1,14 @@
+# Everything that names your desktop. Change it here and nowhere else.
+id = "my-shell"            # lowercase letters, digits and dashes: package, session and folder name
+name = "My Shell"          # what people read on the login screen
+version = "0.1.0"
+description = "A new look for the Ubuntu desktop"
+maintainer = "Your Name <you@example.com>"
+
+[shell]
+# Ubuntu extensions this desktop leaves out, for example "ubuntu-dock@ubuntu.com" when you draw your own dock.
+remove_extensions = []
+# What is in the top bar, and in which order. Ubuntu's: left activities; center dateMenu; right the others.
+# panel = { left = ["activities"], center = [], right = ["screenRecording", "screenSharing", "dwellClick", "a11y", "keyboard", "quickSettings", "dateMenu"] }
+# Length of the animations: 1 is Ubuntu's, 0.7 is 30% shorter.
+animation = 1.0

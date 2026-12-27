@@ -1,0 +1,506 @@
+/* From Yaru, the Ubuntu theme. Copyright Canonical Ltd., Red Hat Inc., Intel Corporation. GPL-3.0-or-later. */
+
+/* Global Values */
+stage {
+  font-size: 1em;
+  color: var(--shell-text); }
+
+/* Common Stylings */
+#dashtodockContainer.right .dash-item-container .show-apps,
+#dashtodockContainer.right .dash-item-container .overview-tile,
+#dashtodockContainer.right .dash-item-container .grid-search-result, #dashtodockContainer.left .dash-item-container .show-apps,
+#dashtodockContainer.left .dash-item-container .overview-tile,
+#dashtodockContainer.left .dash-item-container .grid-search-result, #dashtodockContainer.top .dash-item-container .show-apps,
+#dashtodockContainer.top .dash-item-container .overview-tile,
+#dashtodockContainer.top .dash-item-container .grid-search-result, #dashtodockContainer.bottom .dash-item-container .show-apps,
+#dashtodockContainer.bottom .dash-item-container .overview-tile,
+#dashtodockContainer.bottom .dash-item-container .grid-search-result, #dash .dash-item-container .show-apps,
+#dash .dash-item-container .overview-tile,
+#dash .dash-item-container .grid-search-result {
+  background: none;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0; }
+
+#dashtodockContainer.right .dash-item-container .show-apps .overview-icon,
+#dashtodockContainer.right .dash-item-container .overview-tile .overview-icon,
+#dashtodockContainer.right .dash-item-container .grid-search-result .overview-icon, #dashtodockContainer.left .dash-item-container .show-apps .overview-icon,
+#dashtodockContainer.left .dash-item-container .overview-tile .overview-icon,
+#dashtodockContainer.left .dash-item-container .grid-search-result .overview-icon, #dashtodockContainer.top .dash-item-container .show-apps .overview-icon,
+#dashtodockContainer.top .dash-item-container .overview-tile .overview-icon,
+#dashtodockContainer.top .dash-item-container .grid-search-result .overview-icon, #dashtodockContainer.bottom .dash-item-container .show-apps .overview-icon,
+#dashtodockContainer.bottom .dash-item-container .overview-tile .overview-icon,
+#dashtodockContainer.bottom .dash-item-container .grid-search-result .overview-icon, .app-folder-dialog .overview-tile, .app-folder-dialog .grid-search-result, .app-folder, .overview-tile, .grid-search-result, #dash .dash-item-container .show-apps .overview-icon,
+#dash .dash-item-container .overview-tile .overview-icon,
+#dash .dash-item-container .grid-search-result .overview-icon, .list-search-result, .search-provider-icon, .switcher-list .item-box, .audio-device-selection-dialog .audio-selection-box .audio-selection-device {
+  border-radius: 16px;
+  padding: 6px;
+  spacing: 6px;
+  text-align: center;
+  transition-duration: 100ms; }
+
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item, .login-dialog .login-dialog-auth-list-item, .login-dialog-not-listed-button, .unlock-dialog-notifications-container .message StButton,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source StButton, .parental-controls-shield .parental-controls-shield-button, .unlock-dialog .button,
+.unlock-dialog .icon-button,
+.unlock-dialog .message-notification-group .message-collapse-button,
+.message-notification-group .unlock-dialog .message-collapse-button,
+.unlock-dialog .message .message-header .message-expand-button,
+.message .message-header .unlock-dialog .message-expand-button,
+.unlock-dialog .message .message-header .message-close-button,
+.message .message-header .unlock-dialog .message-close-button,
+.unlock-dialog .screenshot-ui-show-pointer-button, .unlock-dialog .login-dialog-auth-list-item, #LookingGlassDialog .notebook-tab, .screenshot-ui-show-pointer-button, .screenshot-ui-type-button, #LookingGlassDebugFlags .lg-debug-flag-button, #LookingGlassPropertyInspector .lg-obj-inspector-close-button,
+#LookingGlassPropertyInspector .lg-obj-inspector-button, #LookingGlassDialog > #Toolbar .lg-toolbar-button, .pad-osd-window .button, .icon-button, .login-dialog-button.login-dialog-auth-menu-button, .login-dialog-button.web-login-intro-button, .login-dialog-button.a11y-button, .login-dialog-button.cancel-button, .login-dialog-button.switch-user-button, .login-dialog-button.login-dialog-session-list-button, .message .message-header .message-expand-button,
+.message .message-header .message-close-button, .message-notification-group .message-collapse-button, .calendar .calendar-month-header .pager-button, .button {
+  border-radius: 8px;
+  padding: 3px 24px;
+  font-weight: bold;
+  transition: border-width 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+.pad-osd-window .button, .icon-button, .login-dialog-button.login-dialog-auth-menu-button, .login-dialog-button.web-login-intro-button, .login-dialog-button.a11y-button, .login-dialog-button.cancel-button, .login-dialog-button.switch-user-button, .login-dialog-button.login-dialog-session-list-button, .screenshot-ui-show-pointer-button, .message .message-header .message-expand-button,
+.message .message-header .message-close-button, .message-notification-group .message-collapse-button, .calendar .calendar-month-header .pager-button, .button {
+  color: var(--shell-text);
+  background-color: var(--shell-control); }
+  .icon-button:focus, .login-dialog-button.login-dialog-auth-menu-button:focus, .login-dialog-button.web-login-intro-button:focus, .login-dialog-button.a11y-button:focus, .login-dialog-button.cancel-button:focus, .login-dialog-button.switch-user-button:focus, .login-dialog-button.login-dialog-session-list-button:focus, .screenshot-ui-show-pointer-button:focus, .message .message-header .message-expand-button:focus,
+  .message .message-header .message-close-button:focus, .message-notification-group .message-collapse-button:focus, .calendar .calendar-month-header .pager-button:focus, .button:focus {
+    color: var(--shell-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), st-mix(var(--shell-text), var(--shell-menu), 12%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-mix(var(--shell-text), var(--shell-menu), 9%), 5%)); }
+    .icon-button:focus:hover, .login-dialog-button.login-dialog-auth-menu-button:focus:hover, .login-dialog-button.web-login-intro-button:focus:hover, .login-dialog-button.a11y-button:focus:hover, .login-dialog-button.cancel-button:focus:hover, .login-dialog-button.switch-user-button:focus:hover, .login-dialog-button.login-dialog-session-list-button:focus:hover, .screenshot-ui-show-pointer-button:focus:hover, .message .message-header .message-expand-button:focus:hover,
+    .message .message-header .message-close-button:focus:hover, .message-notification-group .message-collapse-button:focus:hover, .calendar .calendar-month-header .pager-button:focus:hover, .button:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 4%), 5%)); }
+  .icon-button:hover, .login-dialog-button.login-dialog-auth-menu-button:hover, .login-dialog-button.web-login-intro-button:hover, .login-dialog-button.a11y-button:hover, .login-dialog-button.cancel-button:hover, .login-dialog-button.switch-user-button:hover, .login-dialog-button.login-dialog-session-list-button:hover, .screenshot-ui-show-pointer-button:hover, .message .message-header .message-expand-button:hover,
+  .message .message-header .message-close-button:hover, .message-notification-group .message-collapse-button:hover, .calendar .calendar-month-header .pager-button:hover, .button:hover {
+    color: var(--shell-text);
+    background-color: var(--shell-control-hover); }
+  .icon-button:insensitive, .login-dialog-button.login-dialog-auth-menu-button:insensitive, .login-dialog-button.web-login-intro-button:insensitive, .login-dialog-button.a11y-button:insensitive, .login-dialog-button.cancel-button:insensitive, .login-dialog-button.switch-user-button:insensitive, .login-dialog-button.login-dialog-session-list-button:insensitive, .screenshot-ui-show-pointer-button:insensitive, .message .message-header .message-expand-button:insensitive,
+  .message .message-header .message-close-button:insensitive, .message-notification-group .message-collapse-button:insensitive, .calendar .calendar-month-header .pager-button:insensitive, .button:insensitive {
+    color: var(--shell-text-disabled);
+    background-color: var(--shell-control-disabled); }
+  .icon-button:selected, .login-dialog-button.login-dialog-auth-menu-button:selected, .login-dialog-button.web-login-intro-button:selected, .login-dialog-button.a11y-button:selected, .login-dialog-button.cancel-button:selected, .login-dialog-button.switch-user-button:selected, .login-dialog-button.login-dialog-session-list-button:selected, .screenshot-ui-show-pointer-button:selected, .message .message-header .message-expand-button:selected,
+  .message .message-header .message-close-button:selected, .message-notification-group .message-collapse-button:selected, .calendar .calendar-month-header .pager-button:selected, .button:selected, .icon-button:active, .login-dialog-button.login-dialog-auth-menu-button:active, .login-dialog-button.web-login-intro-button:active, .login-dialog-button.a11y-button:active, .login-dialog-button.cancel-button:active, .login-dialog-button.switch-user-button:active, .login-dialog-button.login-dialog-session-list-button:active, .screenshot-ui-show-pointer-button:active, .message .message-header .message-expand-button:active,
+  .message .message-header .message-close-button:active, .message-notification-group .message-collapse-button:active, .calendar .calendar-month-header .pager-button:active, .button:active {
+    color: var(--shell-text);
+    background-color: var(--shell-control-pressed); }
+    .icon-button:selected:hover, .login-dialog-button.login-dialog-auth-menu-button:selected:hover, .login-dialog-button.web-login-intro-button:selected:hover, .login-dialog-button.a11y-button:selected:hover, .login-dialog-button.cancel-button:selected:hover, .login-dialog-button.switch-user-button:selected:hover, .login-dialog-button.login-dialog-session-list-button:selected:hover, .screenshot-ui-show-pointer-button:selected:hover, .message .message-header .message-expand-button:selected:hover,
+    .message .message-header .message-close-button:selected:hover, .message-notification-group .message-collapse-button:selected:hover, .calendar .calendar-month-header .pager-button:selected:hover, .button:selected:hover, .icon-button:active:hover, .login-dialog-button.login-dialog-auth-menu-button:active:hover, .login-dialog-button.web-login-intro-button:active:hover, .login-dialog-button.a11y-button:active:hover, .login-dialog-button.cancel-button:active:hover, .login-dialog-button.switch-user-button:active:hover, .login-dialog-button.login-dialog-session-list-button:active:hover, .screenshot-ui-show-pointer-button:active:hover, .message .message-header .message-expand-button:active:hover,
+    .message .message-header .message-close-button:active:hover, .message-notification-group .message-collapse-button:active:hover, .calendar .calendar-month-header .pager-button:active:hover, .button:active:hover {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 9%), 4%)); }
+    .icon-button:selected:focus, .login-dialog-button.login-dialog-auth-menu-button:selected:focus, .login-dialog-button.web-login-intro-button:selected:focus, .login-dialog-button.a11y-button:selected:focus, .login-dialog-button.cancel-button:selected:focus, .login-dialog-button.switch-user-button:selected:focus, .login-dialog-button.login-dialog-session-list-button:selected:focus, .screenshot-ui-show-pointer-button:selected:focus, .message .message-header .message-expand-button:selected:focus,
+    .message .message-header .message-close-button:selected:focus, .message-notification-group .message-collapse-button:selected:focus, .calendar .calendar-month-header .pager-button:selected:focus, .button:selected:focus, .icon-button:active:focus, .login-dialog-button.login-dialog-auth-menu-button:active:focus, .login-dialog-button.web-login-intro-button:active:focus, .login-dialog-button.a11y-button:active:focus, .login-dialog-button.cancel-button:active:focus, .login-dialog-button.switch-user-button:active:focus, .login-dialog-button.login-dialog-session-list-button:active:focus, .screenshot-ui-show-pointer-button:active:focus, .message .message-header .message-expand-button:active:focus,
+    .message .message-header .message-close-button:active:focus, .message-notification-group .message-collapse-button:active:focus, .calendar .calendar-month-header .pager-button:active:focus, .button:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 9%), 5%)); }
+  .icon-button:checked, .login-dialog-button.login-dialog-auth-menu-button:checked, .login-dialog-button.web-login-intro-button:checked, .login-dialog-button.a11y-button:checked, .login-dialog-button.cancel-button:checked, .login-dialog-button.switch-user-button:checked, .login-dialog-button.login-dialog-session-list-button:checked, .screenshot-ui-show-pointer-button:checked, .message .message-header .message-expand-button:checked,
+  .message .message-header .message-close-button:checked, .message-notification-group .message-collapse-button:checked, .calendar .calendar-month-header .pager-button:checked, .button:checked {
+    color: var(--shell-text);
+    background-color: var(--shell-control-on); }
+    .icon-button:checked:hover, .login-dialog-button.login-dialog-auth-menu-button:checked:hover, .login-dialog-button.web-login-intro-button:checked:hover, .login-dialog-button.a11y-button:checked:hover, .login-dialog-button.cancel-button:checked:hover, .login-dialog-button.switch-user-button:checked:hover, .login-dialog-button.login-dialog-session-list-button:checked:hover, .screenshot-ui-show-pointer-button:checked:hover, .message .message-header .message-expand-button:checked:hover,
+    .message .message-header .message-close-button:checked:hover, .message-notification-group .message-collapse-button:checked:hover, .calendar .calendar-month-header .pager-button:checked:hover, .button:checked:hover {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 8%), 4%)); }
+    .icon-button:checked:active, .login-dialog-button.login-dialog-auth-menu-button:checked:active, .login-dialog-button.web-login-intro-button:checked:active, .login-dialog-button.a11y-button:checked:active, .login-dialog-button.cancel-button:checked:active, .login-dialog-button.switch-user-button:checked:active, .login-dialog-button.login-dialog-session-list-button:checked:active, .screenshot-ui-show-pointer-button:checked:active, .message .message-header .message-expand-button:checked:active,
+    .message .message-header .message-close-button:checked:active, .message-notification-group .message-collapse-button:checked:active, .calendar .calendar-month-header .pager-button:checked:active, .button:checked:active {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 8%), 9%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 8%), 9%)); }
+
+.calendar .calendar-day-heading, .calendar .calendar-day, .calendar .calendar-month-header .calendar-month-label, .icon-button.flat, .flat.login-dialog-button.login-dialog-auth-menu-button, .flat.login-dialog-button.web-login-intro-button, .flat.login-dialog-button.a11y-button, .flat.login-dialog-button.cancel-button, .flat.login-dialog-button.switch-user-button, .flat.login-dialog-button.login-dialog-session-list-button, .flat.screenshot-ui-show-pointer-button, .message .message-header .flat.message-expand-button,
+.message .message-header .flat.message-close-button, .message-notification-group .flat.message-collapse-button, .calendar .calendar-month-header .pager-button, .button.flat {
+  color: var(--shell-text);
+  background-color: var(--shell-calendar); }
+  .calendar .calendar-day-heading:focus, .calendar .calendar-day:focus, .calendar .calendar-month-header .calendar-month-label:focus, .icon-button.flat:focus, .flat.login-dialog-button.login-dialog-auth-menu-button:focus, .flat.login-dialog-button.web-login-intro-button:focus, .flat.login-dialog-button.a11y-button:focus, .flat.login-dialog-button.cancel-button:focus, .flat.login-dialog-button.switch-user-button:focus, .flat.login-dialog-button.login-dialog-session-list-button:focus, .flat.screenshot-ui-show-pointer-button:focus, .message .message-header .flat.message-expand-button:focus,
+  .message .message-header .flat.message-close-button:focus, .message-notification-group .flat.message-collapse-button:focus, .calendar .calendar-month-header .pager-button:focus, .button.flat:focus {
+    color: var(--shell-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), rgba(255, 255, 255, 0.25), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), rgba(54, 54, 58, 0.25), 5%)); }
+    .calendar .calendar-day-heading:focus:hover, .calendar .calendar-day:focus:hover, .calendar .calendar-month-header .calendar-month-label:focus:hover, .icon-button.flat:focus:hover, .flat.login-dialog-button.login-dialog-auth-menu-button:focus:hover, .flat.login-dialog-button.web-login-intro-button:focus:hover, .flat.login-dialog-button.a11y-button:focus:hover, .flat.login-dialog-button.cancel-button:focus:hover, .flat.login-dialog-button.switch-user-button:focus:hover, .flat.login-dialog-button.login-dialog-session-list-button:focus:hover, .flat.screenshot-ui-show-pointer-button:focus:hover, .message .message-header .flat.message-expand-button:focus:hover,
+    .message .message-header .flat.message-close-button:focus:hover, .message-notification-group .flat.message-collapse-button:focus:hover, .calendar .calendar-month-header .pager-button:focus:hover, .button.flat:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(var(--shell-menu), 7%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-menu), 7%), 5%)); }
+  .calendar .calendar-day-heading:hover, .calendar .calendar-day:hover, .calendar .calendar-month-header .calendar-month-label:hover, .icon-button.flat:hover, .flat.login-dialog-button.login-dialog-auth-menu-button:hover, .flat.login-dialog-button.web-login-intro-button:hover, .flat.login-dialog-button.a11y-button:hover, .flat.login-dialog-button.cancel-button:hover, .flat.login-dialog-button.switch-user-button:hover, .flat.login-dialog-button.login-dialog-session-list-button:hover, .flat.screenshot-ui-show-pointer-button:hover, .message .message-header .flat.message-expand-button:hover,
+  .message .message-header .flat.message-close-button:hover, .message-notification-group .flat.message-collapse-button:hover, .calendar .calendar-month-header .pager-button:hover, .button.flat:hover {
+    color: var(--shell-text);
+    background-color: var(--shell-day-hover); }
+  .calendar .calendar-day-heading:insensitive, .calendar .calendar-day:insensitive, .calendar .calendar-month-header .calendar-month-label:insensitive, .icon-button.flat:insensitive, .flat.login-dialog-button.login-dialog-auth-menu-button:insensitive, .flat.login-dialog-button.web-login-intro-button:insensitive, .flat.login-dialog-button.a11y-button:insensitive, .flat.login-dialog-button.cancel-button:insensitive, .flat.login-dialog-button.switch-user-button:insensitive, .flat.login-dialog-button.login-dialog-session-list-button:insensitive, .flat.screenshot-ui-show-pointer-button:insensitive, .message .message-header .flat.message-expand-button:insensitive,
+  .message .message-header .flat.message-close-button:insensitive, .message-notification-group .flat.message-collapse-button:insensitive, .calendar .calendar-month-header .pager-button:insensitive, .button.flat:insensitive {
+    color: var(--shell-text-disabled);
+    background-color: var(--shell-calendar); }
+  .calendar .calendar-day-heading:selected, .calendar .calendar-day:selected, .calendar .calendar-month-header .calendar-month-label:selected, .icon-button.flat:selected, .flat.login-dialog-button.login-dialog-auth-menu-button:selected, .flat.login-dialog-button.web-login-intro-button:selected, .flat.login-dialog-button.a11y-button:selected, .flat.login-dialog-button.cancel-button:selected, .flat.login-dialog-button.switch-user-button:selected, .flat.login-dialog-button.login-dialog-session-list-button:selected, .flat.screenshot-ui-show-pointer-button:selected, .message .message-header .flat.message-expand-button:selected,
+  .message .message-header .flat.message-close-button:selected, .message-notification-group .flat.message-collapse-button:selected, .calendar .calendar-month-header .pager-button:selected, .button.flat:selected, .calendar .calendar-day-heading:active, .calendar .calendar-day:active, .calendar .calendar-month-header .calendar-month-label:active, .icon-button.flat:active, .flat.login-dialog-button.login-dialog-auth-menu-button:active, .flat.login-dialog-button.web-login-intro-button:active, .flat.login-dialog-button.a11y-button:active, .flat.login-dialog-button.cancel-button:active, .flat.login-dialog-button.switch-user-button:active, .flat.login-dialog-button.login-dialog-session-list-button:active, .flat.screenshot-ui-show-pointer-button:active, .message .message-header .flat.message-expand-button:active,
+  .message .message-header .flat.message-close-button:active, .message-notification-group .flat.message-collapse-button:active, .calendar .calendar-month-header .pager-button:active, .button.flat:active {
+    color: var(--shell-text);
+    background-color: var(--shell-day-on); }
+    .calendar .calendar-day-heading:selected:hover, .calendar .calendar-day:selected:hover, .calendar .calendar-month-header .calendar-month-label:selected:hover, .icon-button.flat:selected:hover, .flat.login-dialog-button.login-dialog-auth-menu-button:selected:hover, .flat.login-dialog-button.web-login-intro-button:selected:hover, .flat.login-dialog-button.a11y-button:selected:hover, .flat.login-dialog-button.cancel-button:selected:hover, .flat.login-dialog-button.switch-user-button:selected:hover, .flat.login-dialog-button.login-dialog-session-list-button:selected:hover, .flat.screenshot-ui-show-pointer-button:selected:hover, .message .message-header .flat.message-expand-button:selected:hover,
+    .message .message-header .flat.message-close-button:selected:hover, .message-notification-group .flat.message-collapse-button:selected:hover, .calendar .calendar-month-header .pager-button:selected:hover, .button.flat:selected:hover, .calendar .calendar-day-heading:active:hover, .calendar .calendar-day:active:hover, .calendar .calendar-month-header .calendar-month-label:active:hover, .icon-button.flat:active:hover, .flat.login-dialog-button.login-dialog-auth-menu-button:active:hover, .flat.login-dialog-button.web-login-intro-button:active:hover, .flat.login-dialog-button.a11y-button:active:hover, .flat.login-dialog-button.cancel-button:active:hover, .flat.login-dialog-button.switch-user-button:active:hover, .flat.login-dialog-button.login-dialog-session-list-button:active:hover, .flat.screenshot-ui-show-pointer-button:active:hover, .message .message-header .flat.message-expand-button:active:hover,
+    .message .message-header .flat.message-close-button:active:hover, .message-notification-group .flat.message-collapse-button:active:hover, .calendar .calendar-month-header .pager-button:active:hover, .button.flat:active:hover {
+      background-color: light-dark(st-darken(st-darken(var(--shell-menu), 9%), 7%), st-lighten(st-lighten(var(--shell-menu), 9%), 7%)); }
+    .calendar .calendar-day-heading:selected:focus, .calendar .calendar-day:selected:focus, .calendar .calendar-month-header .calendar-month-label:selected:focus, .icon-button.flat:selected:focus, .flat.login-dialog-button.login-dialog-auth-menu-button:selected:focus, .flat.login-dialog-button.web-login-intro-button:selected:focus, .flat.login-dialog-button.a11y-button:selected:focus, .flat.login-dialog-button.cancel-button:selected:focus, .flat.login-dialog-button.switch-user-button:selected:focus, .flat.login-dialog-button.login-dialog-session-list-button:selected:focus, .flat.screenshot-ui-show-pointer-button:selected:focus, .message .message-header .flat.message-expand-button:selected:focus,
+    .message .message-header .flat.message-close-button:selected:focus, .message-notification-group .flat.message-collapse-button:selected:focus, .calendar .calendar-month-header .pager-button:selected:focus, .button.flat:selected:focus, .calendar .calendar-day-heading:active:focus, .calendar .calendar-day:active:focus, .calendar .calendar-month-header .calendar-month-label:active:focus, .icon-button.flat:active:focus, .flat.login-dialog-button.login-dialog-auth-menu-button:active:focus, .flat.login-dialog-button.web-login-intro-button:active:focus, .flat.login-dialog-button.a11y-button:active:focus, .flat.login-dialog-button.cancel-button:active:focus, .flat.login-dialog-button.switch-user-button:active:focus, .flat.login-dialog-button.login-dialog-session-list-button:active:focus, .flat.screenshot-ui-show-pointer-button:active:focus, .message .message-header .flat.message-expand-button:active:focus,
+    .message .message-header .flat.message-close-button:active:focus, .message-notification-group .flat.message-collapse-button:active:focus, .calendar .calendar-month-header .pager-button:active:focus, .button.flat:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(var(--shell-menu), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-menu), 9%), 5%)); }
+  .calendar .calendar-day-heading:checked, .calendar .calendar-day:checked, .calendar .calendar-month-header .calendar-month-label:checked, .icon-button.flat:checked, .flat.login-dialog-button.login-dialog-auth-menu-button:checked, .flat.login-dialog-button.web-login-intro-button:checked, .flat.login-dialog-button.a11y-button:checked, .flat.login-dialog-button.cancel-button:checked, .flat.login-dialog-button.switch-user-button:checked, .flat.login-dialog-button.login-dialog-session-list-button:checked, .flat.screenshot-ui-show-pointer-button:checked, .message .message-header .flat.message-expand-button:checked,
+  .message .message-header .flat.message-close-button:checked, .message-notification-group .flat.message-collapse-button:checked, .calendar .calendar-month-header .pager-button:checked, .button.flat:checked {
+    color: var(--shell-text);
+    background-color: light-dark(st-darken(var(--shell-menu), 8%), st-lighten(var(--shell-menu), 8%)); }
+    .calendar .calendar-day-heading:checked:hover, .calendar .calendar-day:checked:hover, .calendar .calendar-month-header .calendar-month-label:checked:hover, .icon-button.flat:checked:hover, .flat.login-dialog-button.login-dialog-auth-menu-button:checked:hover, .flat.login-dialog-button.web-login-intro-button:checked:hover, .flat.login-dialog-button.a11y-button:checked:hover, .flat.login-dialog-button.cancel-button:checked:hover, .flat.login-dialog-button.switch-user-button:checked:hover, .flat.login-dialog-button.login-dialog-session-list-button:checked:hover, .flat.screenshot-ui-show-pointer-button:checked:hover, .message .message-header .flat.message-expand-button:checked:hover,
+    .message .message-header .flat.message-close-button:checked:hover, .message-notification-group .flat.message-collapse-button:checked:hover, .calendar .calendar-month-header .pager-button:checked:hover, .button.flat:checked:hover {
+      background-color: light-dark(st-darken(st-darken(var(--shell-menu), 8%), 7%), st-lighten(st-lighten(var(--shell-menu), 8%), 7%)); }
+    .calendar .calendar-day-heading:checked:active, .calendar .calendar-day:checked:active, .calendar .calendar-month-header .calendar-month-label:checked:active, .icon-button.flat:checked:active, .flat.login-dialog-button.login-dialog-auth-menu-button:checked:active, .flat.login-dialog-button.web-login-intro-button:checked:active, .flat.login-dialog-button.a11y-button:checked:active, .flat.login-dialog-button.cancel-button:checked:active, .flat.login-dialog-button.switch-user-button:checked:active, .flat.login-dialog-button.login-dialog-session-list-button:checked:active, .flat.screenshot-ui-show-pointer-button:checked:active, .message .message-header .flat.message-expand-button:checked:active,
+    .message .message-header .flat.message-close-button:checked:active, .message-notification-group .flat.message-collapse-button:checked:active, .calendar .calendar-month-header .pager-button:checked:active, .button.flat:checked:active {
+      background-color: light-dark(st-darken(st-darken(var(--shell-menu), 8%), 9%), st-lighten(st-lighten(var(--shell-menu), 8%), 9%)); }
+
+.keyboard-brightness-level .button:checked, .quick-toggle:checked, .calendar .calendar-day.calendar-today, .icon-button.default, .default.login-dialog-button.login-dialog-auth-menu-button, .default.login-dialog-button.web-login-intro-button, .default.login-dialog-button.a11y-button, .default.login-dialog-button.cancel-button, .default.login-dialog-button.switch-user-button, .default.login-dialog-button.login-dialog-session-list-button, .default.screenshot-ui-show-pointer-button, .message .message-header .default.message-expand-button,
+.message .message-header .default.message-close-button, .message-notification-group .default.message-collapse-button, .calendar .calendar-month-header .default.pager-button, .button.default {
+  color: var(--shell-on-accent);
+  background-color: var(--shell-accent); }
+  .keyboard-brightness-level .button:focus:checked, .quick-toggle:focus:checked, .calendar .calendar-day.calendar-today:focus, .icon-button.default:focus, .default.login-dialog-button.login-dialog-auth-menu-button:focus, .default.login-dialog-button.web-login-intro-button:focus, .default.login-dialog-button.a11y-button:focus, .default.login-dialog-button.cancel-button:focus, .default.login-dialog-button.switch-user-button:focus, .default.login-dialog-button.login-dialog-session-list-button:focus, .default.screenshot-ui-show-pointer-button:focus, .message .message-header .default.message-expand-button:focus,
+  .message .message-header .default.message-close-button:focus, .message-notification-group .default.message-collapse-button:focus, .calendar .calendar-month-header .default.pager-button:focus, .button.default:focus {
+    color: var(--shell-on-accent);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    box-shadow: inset 0 0 0 2px light-dark(st-transparentize(st-darken(var(--shell-accent), 20%), 0.2), st-transparentize(st-lighten(var(--shell-accent), 30%), 0.2)) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), var(--shell-accent), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), var(--shell-accent), 5%)); }
+    .keyboard-brightness-level .button:focus:hover:checked, .quick-toggle:focus:hover:checked, .calendar .calendar-day.calendar-today:focus:hover, .icon-button.default:focus:hover, .default.login-dialog-button.login-dialog-auth-menu-button:focus:hover, .default.login-dialog-button.web-login-intro-button:focus:hover, .default.login-dialog-button.a11y-button:focus:hover, .default.login-dialog-button.cancel-button:focus:hover, .default.login-dialog-button.switch-user-button:focus:hover, .default.login-dialog-button.login-dialog-session-list-button:focus:hover, .default.screenshot-ui-show-pointer-button:focus:hover, .message .message-header .default.message-expand-button:focus:hover,
+    .message .message-header .default.message-close-button:focus:hover, .message-notification-group .default.message-collapse-button:focus:hover, .calendar .calendar-month-header .default.pager-button:focus:hover, .button.default:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(var(--shell-accent), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-accent), 4%), 5%)); }
+  .keyboard-brightness-level .button:hover:checked, .quick-toggle:hover:checked, .calendar .calendar-day.calendar-today:hover, .icon-button.default:hover, .default.login-dialog-button.login-dialog-auth-menu-button:hover, .default.login-dialog-button.web-login-intro-button:hover, .default.login-dialog-button.a11y-button:hover, .default.login-dialog-button.cancel-button:hover, .default.login-dialog-button.switch-user-button:hover, .default.login-dialog-button.login-dialog-session-list-button:hover, .default.screenshot-ui-show-pointer-button:hover, .message .message-header .default.message-expand-button:hover,
+  .message .message-header .default.message-close-button:hover, .message-notification-group .default.message-collapse-button:hover, .calendar .calendar-month-header .default.pager-button:hover, .button.default:hover {
+    color: var(--shell-on-accent);
+    background-color: var(--shell-accent-hover); }
+  .keyboard-brightness-level .button:insensitive:checked, .quick-toggle:insensitive:checked, .calendar .calendar-day.calendar-today:insensitive, .icon-button.default:insensitive, .default.login-dialog-button.login-dialog-auth-menu-button:insensitive, .default.login-dialog-button.web-login-intro-button:insensitive, .default.login-dialog-button.a11y-button:insensitive, .default.login-dialog-button.cancel-button:insensitive, .default.login-dialog-button.switch-user-button:insensitive, .default.login-dialog-button.login-dialog-session-list-button:insensitive, .default.screenshot-ui-show-pointer-button:insensitive, .message .message-header .default.message-expand-button:insensitive,
+  .message .message-header .default.message-close-button:insensitive, .message-notification-group .default.message-collapse-button:insensitive, .calendar .calendar-month-header .default.pager-button:insensitive, .button.default:insensitive {
+    color: light-dark(st-transparentize(var(--shell-on-accent), 0.6), st-transparentize(var(--shell-on-accent), 0.5));
+    background-color: light-dark(st-lighten(var(--shell-accent), 3%), st-darken(var(--shell-accent), 3%)); }
+  .keyboard-brightness-level .button:active:checked, .quick-toggle:active:checked, .calendar .calendar-day.calendar-today:active, .icon-button.default:active, .default.login-dialog-button.login-dialog-auth-menu-button:active, .default.login-dialog-button.web-login-intro-button:active, .default.login-dialog-button.a11y-button:active, .default.login-dialog-button.cancel-button:active, .default.login-dialog-button.switch-user-button:active, .default.login-dialog-button.login-dialog-session-list-button:active, .default.screenshot-ui-show-pointer-button:active, .message .message-header .default.message-expand-button:active,
+  .message .message-header .default.message-close-button:active, .message-notification-group .default.message-collapse-button:active, .calendar .calendar-month-header .default.pager-button:active, .button.default:active {
+    color: var(--shell-on-accent);
+    background-color: var(--shell-accent-pressed); }
+    .keyboard-brightness-level .button:active:hover:checked, .quick-toggle:active:hover:checked, .calendar .calendar-day.calendar-today:active:hover, .icon-button.default:active:hover, .default.login-dialog-button.login-dialog-auth-menu-button:active:hover, .default.login-dialog-button.web-login-intro-button:active:hover, .default.login-dialog-button.a11y-button:active:hover, .default.login-dialog-button.cancel-button:active:hover, .default.login-dialog-button.switch-user-button:active:hover, .default.login-dialog-button.login-dialog-session-list-button:active:hover, .default.screenshot-ui-show-pointer-button:active:hover, .message .message-header .default.message-expand-button:active:hover,
+    .message .message-header .default.message-close-button:active:hover, .message-notification-group .default.message-collapse-button:active:hover, .calendar .calendar-month-header .default.pager-button:active:hover, .button.default:active:hover {
+      background-color: light-dark(st-darken(st-darken(var(--shell-accent), 9%), 4%), st-lighten(st-lighten(var(--shell-accent), 9%), 4%)); }
+    .keyboard-brightness-level .button:active:focus:checked, .quick-toggle:active:focus:checked, .calendar .calendar-day.calendar-today:active:focus, .icon-button.default:active:focus, .default.login-dialog-button.login-dialog-auth-menu-button:active:focus, .default.login-dialog-button.web-login-intro-button:active:focus, .default.login-dialog-button.a11y-button:active:focus, .default.login-dialog-button.cancel-button:active:focus, .default.login-dialog-button.switch-user-button:active:focus, .default.login-dialog-button.login-dialog-session-list-button:active:focus, .default.screenshot-ui-show-pointer-button:active:focus, .message .message-header .default.message-expand-button:active:focus,
+    .message .message-header .default.message-close-button:active:focus, .message-notification-group .default.message-collapse-button:active:focus, .calendar .calendar-month-header .default.pager-button:active:focus, .button.default:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(var(--shell-accent), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-accent), 9%), 5%)); }
+
+.popup-sub-menu .popup-menu-item, .popup-menu-item {
+  font-weight: normal;
+  spacing: 6px;
+  transition-duration: 100ms;
+  padding: 9px 12px; }
+
+#LookingGlassExtensions .lg-extension, #LookingGlassWindows .lg-window, .calendar, .datemenu-today-button, .quick-toggle-menu, .message, .events-button,
+.world-clocks-button,
+.weather-button {
+  border-radius: 12px;
+  padding: 0.818em;
+  margin: 4px;
+  background-color: var(--shell-card);
+  box-shadow: 0 1px 2px 0 light-dark(rgba(0, 0, 0, 0.03), transparent);
+  border: 1px solid light-dark(rgba(0, 0, 0, 0.09), transparent); }
+
+.quick-toggle-menu, .message, .events-button,
+.world-clocks-button,
+.weather-button {
+  color: var(--shell-text);
+  background-color: var(--shell-card); }
+  .quick-toggle-menu:hover, .message:hover, .events-button:hover,
+  .world-clocks-button:hover,
+  .weather-button:hover {
+    color: var(--shell-text);
+    background-color: var(--shell-card-hover); }
+  .quick-toggle-menu:active, .message:active, .events-button:active,
+  .world-clocks-button:active,
+  .weather-button:active {
+    color: var(--shell-text);
+    background-color: var(--shell-card-pressed); }
+    .quick-toggle-menu:active:hover, .message:active:hover, .events-button:active:hover,
+    .world-clocks-button:active:hover,
+    .weather-button:active:hover {
+      background-color: var(--shell-card-pressed-hover); }
+    .quick-toggle-menu:active:focus, .message:active:focus, .events-button:active:focus,
+    .world-clocks-button:active:focus,
+    .weather-button:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(var(--shell-menu), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-card), 9%), 5%)); }
+  .quick-toggle-menu:focus, .message:focus, .events-button:focus,
+  .world-clocks-button:focus,
+  .weather-button:focus {
+    color: var(--shell-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), var(--shell-menu), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), var(--shell-card), 5%)); }
+    .quick-toggle-menu:focus:hover, .message:focus:hover, .events-button:focus:hover,
+    .world-clocks-button:focus:hover,
+    .weather-button:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(var(--shell-menu), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-card), 4%), 5%)); }
+  .quick-toggle-menu:insensitive, .message:insensitive, .events-button:insensitive,
+  .world-clocks-button:insensitive,
+  .weather-button:insensitive {
+    color: var(--shell-text-disabled);
+    background-color: light-dark(st-lighten(var(--shell-menu), 3%), st-darken(var(--shell-card), 3%)); }
+
+.calendar, .datemenu-today-button {
+  border: 1px solid transparent !important;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none; }
+  .calendar:insensitive, .datemenu-today-button:insensitive {
+    background-color: transparent !important; }
+  .calendar:hover, .datemenu-today-button:hover {
+    color: var(--shell-text);
+    background-color: var(--shell-day-hover); }
+  .calendar:active, .datemenu-today-button:active {
+    color: var(--shell-text);
+    background-color: var(--shell-day-on); }
+    .calendar:active:hover, .datemenu-today-button:active:hover {
+      background-color: light-dark(st-darken(st-darken(var(--shell-menu), 9%), 7%), st-lighten(st-lighten(var(--shell-menu), 9%), 7%)); }
+    .calendar:active:focus, .datemenu-today-button:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(var(--shell-menu), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-menu), 9%), 5%)); }
+  .calendar:focus, .datemenu-today-button:focus {
+    color: var(--shell-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), var(--shell-menu), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), var(--shell-card), 5%)); }
+    .calendar:focus:hover, .datemenu-today-button:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(var(--shell-menu), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-card), 4%), 5%)); }
+  .calendar:insensitive, .datemenu-today-button:insensitive {
+    color: var(--shell-text-disabled);
+    background-color: light-dark(st-lighten(var(--shell-menu), 3%), st-darken(var(--shell-card), 3%)); }
+
+.unlock-dialog .login-dialog-prompt-entry, .login-dialog .login-dialog-prompt-entry, .app-folder-dialog .folder-name-container .folder-name-entry, .search-entry, .lg-dialog StEntry, StEntry {
+  border-radius: 8px;
+  padding: 9px 9px;
+  selection-background-color: st-transparentize(var(--shell-accent), 0.7);
+  selected-color: var(--shell-text); }
+
+StEntry {
+  background-color: var(--shell-entry);
+  color: st-transparentize(var(--shell-text), 0.3); }
+  StEntry:hover {
+    background-color: var(--shell-entry-hover);
+    color: var(--shell-text); }
+  StEntry:focus {
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), var(--shell-entry), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), var(--shell-entry), 5%));
+    color: var(--shell-text); }
+  StEntry:insensitive {
+    background-color: light-dark(#ededed, #414144);
+    color: st-transparentize(var(--shell-text), 0.5); }
+  StEntry StLabel.hint-text {
+    color: st-transparentize(var(--shell-text), 0.3); }
+
+.notification-button, .message .message-header .message-expand-button,
+.message .message-header .message-close-button {
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--shell-text);
+  background-color: st-transparentize(var(--shell-text), 0.85); }
+  .notification-button:focus, .message .message-header .message-expand-button:focus,
+  .message .message-header .message-close-button:focus {
+    color: var(--shell-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), st-transparentize(var(--shell-text), 0.85), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-transparentize(var(--shell-text), 0.85), 5%)); }
+    .notification-button:focus:hover, .message .message-header .message-expand-button:focus:hover,
+    .message .message-header .message-close-button:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-transparentize(var(--shell-text), 0.7), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-transparentize(var(--shell-text), 0.7), 5%)); }
+  .notification-button:hover, .message .message-header .message-expand-button:hover,
+  .message .message-header .message-close-button:hover {
+    color: var(--shell-text);
+    background-color: st-transparentize(var(--shell-text), 0.7); }
+  .notification-button:active, .message .message-header .message-expand-button:active,
+  .message .message-header .message-close-button:active {
+    color: var(--shell-text);
+    background-color: st-transparentize(var(--shell-text), 0.8); }
+    .notification-button:active:hover, .message .message-header .message-expand-button:active:hover,
+    .message .message-header .message-close-button:active:hover {
+      background-color: st-transparentize(var(--shell-text), 0.8); }
+    .notification-button:active:focus, .message .message-header .message-expand-button:active:focus,
+    .message .message-header .message-close-button:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-transparentize(var(--shell-text), 0.8), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-transparentize(var(--shell-text), 0.8), 5%)); }
+  .notification-button:checked, .message .message-header .message-expand-button:checked,
+  .message .message-header .message-close-button:checked {
+    color: var(--shell-text);
+    background-color: var(--shell-control-on); }
+    .notification-button:checked:hover, .message .message-header .message-expand-button:checked:hover,
+    .message .message-header .message-close-button:checked:hover {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 8%), 4%)); }
+    .notification-button:checked:active, .message .message-header .message-expand-button:checked:active,
+    .message .message-header .message-close-button:checked:active {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 8%), 9%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 8%), 9%)); }
+  .notification-button:insensitive, .message .message-header .message-expand-button:insensitive,
+  .message .message-header .message-close-button:insensitive {
+    color: var(--shell-text-disabled);
+    background-color: var(--shell-item-hover); }
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button {
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 12px;
+  color: var(--shell-text);
+  background-color: var(--shell-item-hover); }
+  .modal-dialog .modal-dialog-button-box .modal-dialog-button:focus {
+    color: var(--shell-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), st-transparentize(var(--shell-text), 0.9), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-transparentize(var(--shell-text), 0.9), 5%)); }
+    .modal-dialog .modal-dialog-button-box .modal-dialog-button:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-transparentize(var(--shell-text), 0.87), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-transparentize(var(--shell-text), 0.87), 5%)); }
+  .modal-dialog .modal-dialog-button-box .modal-dialog-button:hover {
+    color: var(--shell-text);
+    background-color: var(--shell-dialog-button-hover); }
+  .modal-dialog .modal-dialog-button-box .modal-dialog-button:active {
+    color: var(--shell-text);
+    background-color: st-transparentize(var(--shell-text), 0.84); }
+    .modal-dialog .modal-dialog-button-box .modal-dialog-button:active:hover {
+      background-color: st-transparentize(var(--shell-text), 0.81); }
+    .modal-dialog .modal-dialog-button-box .modal-dialog-button:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-transparentize(var(--shell-text), 0.84), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-transparentize(var(--shell-text), 0.84), 5%)); }
+  .modal-dialog .modal-dialog-button-box .modal-dialog-button:checked {
+    color: var(--shell-text);
+    background-color: var(--shell-control-on); }
+    .modal-dialog .modal-dialog-button-box .modal-dialog-button:checked:hover {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 8%), 4%)); }
+    .modal-dialog .modal-dialog-button-box .modal-dialog-button:checked:active {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 8%), 9%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 8%), 9%)); }
+  .modal-dialog .modal-dialog-button-box .modal-dialog-button:insensitive {
+    color: var(--shell-text-disabled);
+    background-color: var(--shell-control-disabled); }
+
+.dash-label, .window-caption, .screenshot-ui-tooltip {
+  background-color: var(--shell-tooltip);
+  border: 1px solid var(--shell-dark-border);
+  color: var(--shell-on-accent);
+  border-radius: 999px;
+  padding: 6px 12px;
+  text-align: center; }
+
+/* General Typography */
+.unlock-dialog-clock .unlock-dialog-clock-date, .app-folder-dialog .folder-name-container .folder-name-label, .app-folder-dialog .folder-name-container .folder-name-entry, .search-statustext {
+  font-weight: 800;
+  font-size: 1.818em; }
+
+.conflicting-session-dialog-content .conflicting-session-dialog-title, .message-dialog-content .message-dialog-title, .message-notification-group .message-group-header .message-group-title, .datemenu-today-button .date-label {
+  font-weight: 800;
+  font-size: 1.364em; }
+
+.login-dialog .user-widget.horizontal .user-widget-label,
+.unlock-dialog .user-widget.horizontal .user-widget-label, .quick-toggle-menu .header .title, .message-list .message-list-placeholder {
+  font-weight: 700;
+  font-size: 1.364em; }
+
+.parental-controls-shield .parental-controls-shield-button, .parental-controls-shield .parental-controls-shield-title, .login-dialog-auth-list-label, #LookingGlassDebugFlags .lg-debug-flags-header, #LookingGlassExtensions .lg-extensions-none, .word-suggestions, .bt-menu-placeholder.popup-menu-item, .restart-message, .polkit-dialog-user-layout .polkit-dialog-user-label,
+.polkit-dialog-user-layout .polkit-dialog-user-root-label, .message-dialog-content .message-dialog-title.lightweight {
+  font-weight: 700;
+  font-size: 1.182em; }
+
+.login-dialog-not-listed-label, #LookingGlassExtensions .lg-extension .lg-extension-name, #LookingGlassWindows .lg-window .lg-window-name, #LookingGlassPropertyInspector .lg-obj-inspector-title, .background-app-item .title, .quick-toggle .quick-toggle-title, .osd-window, .dialog-list .dialog-list-title, .message-list-controls, .weather-button .weather-box .weather-header-box .weather-header, .world-clocks-button .world-clocks-header, .events-button .events-box .events-list .event-box .event-summary, .events-button .events-box .events-title, .calendar .calendar-month-header .calendar-month-label {
+  font-weight: 700;
+  font-size: 1em; }
+
+.quick-toggle-menu .header .subtitle, .app-menu .popup-inactive-menu-item:first-child > StLabel {
+  font-weight: 700;
+  font-size: 0.818em; }
+
+.lg-completions-text, .caps-lock-warning-label, .background-app-item .subtitle, .quick-toggle .quick-toggle-subtitle, .screenshot-ui-type-button .icon-label-button-container, .prompt-dialog .prompt-dialog-error-label,
+.prompt-dialog .prompt-dialog-info-label,
+.prompt-dialog .prompt-dialog-null-label, .run-dialog .run-dialog-description, .dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description, .message .message-header .message-header-content .event-time, .world-clocks-button .world-clocks-grid .world-clocks-timezone, .events-button .events-box .events-list .event-box .event-time {
+  font-weight: 400;
+  font-size: 0.818em; }
+
+.weather-button .weather-box .weather-grid .weather-forecast-time, .calendar .calendar-week-number, .calendar .calendar-day-heading, .calendar .calendar-day {
+  font-weight: 400;
+  font-size: 0.818em; }
+
+.web-login-url-label, #LookingGlassDebugFlags .lg-debug-flag-button StLabel, #LookingGlassEvaluator .evaluator-results, .lg-dialog .actor-link {
+  font-family: monospace; }
+
+.unlock-dialog-clock .unlock-dialog-clock-time, #panel, .weather-button .weather-box .weather-grid .weather-forecast-temp, .world-clocks-button .world-clocks-grid .world-clocks-timezone, .world-clocks-button .world-clocks-grid .world-clocks-time, .events-button .events-box .events-list .event-box .event-time, .calendar .calendar-day-heading, .calendar .calendar-day {
+  font-feature-settings: "tnum"; }
+
+/* OSD Elements */
+#LookingGlassDialog, .screenshot-ui-panel, .workspace-switcher, .switcher-list, .resize-popup, .osd-window {
+  color: var(--shell-on-accent);
+  background-color: var(--shell-osd);
+  border: 1px solid light-dark(rgba(255, 255, 255, 0.02), st-transparentize(var(--shell-text), 0.98));
+  border-radius: 999px;
+  padding: 12px; }
+
+.lg-dialog StEntry {
+  background-color: light-dark(#484848, #424242);
+  color: light-dark(rgba(255, 255, 255, 0.7), st-transparentize(var(--shell-text), 0.3)); }
+  .lg-dialog StEntry:hover {
+    background-color: light-dark(#525252, #4c4c4c);
+    color: var(--shell-on-accent); }
+  .lg-dialog StEntry:focus {
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), #484848, 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), #424242, 5%));
+    color: var(--shell-on-accent); }
+  .lg-dialog StEntry:insensitive {
+    background-color: light-dark(#404040, #3a3a3a);
+    color: light-dark(rgba(255, 255, 255, 0.5), st-transparentize(var(--shell-text), 0.5)); }
+  .lg-dialog StEntry StLabel.hint-text {
+    color: light-dark(rgba(255, 255, 255, 0.7), st-transparentize(var(--shell-text), 0.3)); }
+
+#LookingGlassDebugFlags .lg-debug-flag-button, #LookingGlassPropertyInspector .lg-obj-inspector-close-button,
+#LookingGlassPropertyInspector .lg-obj-inspector-button, #LookingGlassDialog > #Toolbar .lg-toolbar-button {
+  color: var(--shell-on-accent);
+  background-color: light-dark(st-mix(var(--shell-menu), var(--shell-osd), 12%), st-mix(var(--shell-text), var(--shell-osd), 9%)); }
+  #LookingGlassDebugFlags .lg-debug-flag-button:focus, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:focus,
+  #LookingGlassPropertyInspector .lg-obj-inspector-button:focus, #LookingGlassDialog > #Toolbar .lg-toolbar-button:focus {
+    color: var(--shell-on-accent);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), st-mix(var(--shell-menu), var(--shell-osd), 12%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-mix(var(--shell-text), var(--shell-osd), 9%), 5%)); }
+    #LookingGlassDebugFlags .lg-debug-flag-button:focus:hover, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:focus:hover,
+    #LookingGlassPropertyInspector .lg-obj-inspector-button:focus:hover, #LookingGlassDialog > #Toolbar .lg-toolbar-button:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 4%), 5%)); }
+  #LookingGlassDebugFlags .lg-debug-flag-button:hover, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:hover,
+  #LookingGlassPropertyInspector .lg-obj-inspector-button:hover, #LookingGlassDialog > #Toolbar .lg-toolbar-button:hover {
+    color: var(--shell-on-accent);
+    background-color: light-dark(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 4%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 4%)); }
+  #LookingGlassDebugFlags .lg-debug-flag-button:active, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:active,
+  #LookingGlassPropertyInspector .lg-obj-inspector-button:active, #LookingGlassDialog > #Toolbar .lg-toolbar-button:active {
+    color: var(--shell-on-accent);
+    background-color: light-dark(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 9%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 9%)); }
+    #LookingGlassDebugFlags .lg-debug-flag-button:active:hover, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:active:hover,
+    #LookingGlassPropertyInspector .lg-obj-inspector-button:active:hover, #LookingGlassDialog > #Toolbar .lg-toolbar-button:active:hover {
+      background-color: light-dark(st-lighten(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 9%), 4%)); }
+    #LookingGlassDebugFlags .lg-debug-flag-button:active:focus, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:active:focus,
+    #LookingGlassPropertyInspector .lg-obj-inspector-button:active:focus, #LookingGlassDialog > #Toolbar .lg-toolbar-button:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 9%), 5%)); }
+  #LookingGlassDebugFlags .lg-debug-flag-button:checked, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:checked,
+  #LookingGlassPropertyInspector .lg-obj-inspector-button:checked, #LookingGlassDialog > #Toolbar .lg-toolbar-button:checked {
+    color: var(--shell-on-accent);
+    background-color: light-dark(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 8%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 8%)); }
+    #LookingGlassDebugFlags .lg-debug-flag-button:checked:hover, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:checked:hover,
+    #LookingGlassPropertyInspector .lg-obj-inspector-button:checked:hover, #LookingGlassDialog > #Toolbar .lg-toolbar-button:checked:hover {
+      background-color: light-dark(st-lighten(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 8%), 4%)); }
+    #LookingGlassDebugFlags .lg-debug-flag-button:checked:active, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:checked:active,
+    #LookingGlassPropertyInspector .lg-obj-inspector-button:checked:active, #LookingGlassDialog > #Toolbar .lg-toolbar-button:checked:active {
+      background-color: light-dark(st-lighten(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 8%), 9%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 8%), 9%)); }
+  #LookingGlassDebugFlags .lg-debug-flag-button:insensitive, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:insensitive,
+  #LookingGlassPropertyInspector .lg-obj-inspector-button:insensitive, #LookingGlassDialog > #Toolbar .lg-toolbar-button:insensitive {
+    color: light-dark(st-transparentize(var(--shell-menu), 0.6), st-transparentize(var(--shell-text), 0.5));
+    background-color: light-dark(st-darken(st-mix(var(--shell-menu), var(--shell-osd), 12%), 3%), st-darken(st-mix(var(--shell-text), var(--shell-osd), 9%), 3%)); }
+
+#LookingGlassDialog .notebook-tab, .screenshot-ui-show-pointer-button, .screenshot-ui-type-button {
+  color: var(--shell-on-accent);
+  background-color: var(--shell-osd); }
+  #LookingGlassDialog .notebook-tab:focus, .screenshot-ui-show-pointer-button:focus, .screenshot-ui-type-button:focus {
+    color: var(--shell-on-accent);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), rgba(47, 47, 47, 0.25), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), rgba(47, 47, 47, 0.25), 5%)); }
+    #LookingGlassDialog .notebook-tab:focus:hover, .screenshot-ui-show-pointer-button:focus:hover, .screenshot-ui-type-button:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-osd), 7%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-osd), 7%), 5%)); }
+  #LookingGlassDialog .notebook-tab:hover, .screenshot-ui-show-pointer-button:hover, .screenshot-ui-type-button:hover {
+    color: var(--shell-on-accent);
+    background-color: st-lighten(var(--shell-osd), 7%); }
+  #LookingGlassDialog .notebook-tab:active, .screenshot-ui-show-pointer-button:active, .screenshot-ui-type-button:active {
+    color: var(--shell-on-accent);
+    background-color: st-lighten(var(--shell-osd), 9%); }
+    #LookingGlassDialog .notebook-tab:active:hover, .screenshot-ui-show-pointer-button:active:hover, .screenshot-ui-type-button:active:hover {
+      background-color: st-lighten(st-lighten(var(--shell-osd), 9%), 7%); }
+    #LookingGlassDialog .notebook-tab:active:focus, .screenshot-ui-show-pointer-button:active:focus, .screenshot-ui-type-button:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-osd), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-osd), 9%), 5%)); }
+  #LookingGlassDialog .notebook-tab:checked, .screenshot-ui-show-pointer-button:checked, .screenshot-ui-type-button:checked {
+    color: var(--shell-on-accent);
+    background-color: st-lighten(var(--shell-osd), 8%); }
+    #LookingGlassDialog .notebook-tab:checked:hover, .screenshot-ui-show-pointer-button:checked:hover, .screenshot-ui-type-button:checked:hover {
+      background-color: st-lighten(st-lighten(var(--shell-osd), 8%), 7%); }
+    #LookingGlassDialog .notebook-tab:checked:active, .screenshot-ui-show-pointer-button:checked:active, .screenshot-ui-type-button:checked:active {
+      background-color: st-lighten(st-lighten(var(--shell-osd), 8%), 9%); }
+  #LookingGlassDialog .notebook-tab:insensitive, .screenshot-ui-show-pointer-button:insensitive, .screenshot-ui-type-button:insensitive {
+    color: light-dark(st-transparentize(var(--shell-menu), 0.6), st-transparentize(var(--shell-text), 0.5));
+    background-color: var(--shell-osd); }

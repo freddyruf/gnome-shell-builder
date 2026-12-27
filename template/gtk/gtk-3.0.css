@@ -1,0 +1,2 @@
+/* Extra rules for GTK 3 apps, added after Ubuntu's own theme. Its colours already follow design/tokens.json.
+   GTK 3 has no var(): write #app-window# where you want a token. */

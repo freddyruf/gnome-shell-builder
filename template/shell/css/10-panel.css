@@ -1,0 +1,236 @@
+/* Top Bar */
+#panel {
+  background-color: light-dark(var(--shell-menu), black);
+  font-weight: bold;
+  height: 2.2em;
+  transition-duration: 250ms;
+  box-shadow: inset 0 -0.5px 0 0 st-transparentize(var(--shell-text), 0.9); }
+  #panel .panel-button {
+    transition-duration: 150ms;
+    border: 3px solid transparent;
+    background-color: transparent;
+    border-radius: 999px;
+    font-weight: bold;
+    color: var(--shell-text);
+    box-shadow: inset 0 0 0 100px transparent;
+    -natural-hpadding: 12px;
+    -minimum-hpadding: 6px; }
+    #panel .panel-button:focus, #panel .panel-button:hover {
+      box-shadow: inset 0 0 0 100px st-transparentize(var(--shell-text), 0.83); }
+    #panel .panel-button:active, #panel .panel-button:checked {
+      box-shadow: inset 0 0 0 100px st-transparentize(var(--shell-text), 0.72); }
+      #panel .panel-button:active:hover, #panel .panel-button:checked:hover {
+        box-shadow: inset 0 0 0 100px st-transparentize(var(--shell-text), 0.68); }
+    #panel .panel-button .system-status-icon {
+      icon-size: 1.091em;
+      padding: 0 6px;
+      margin: 0 4px; }
+    #panel .panel-button .panel-status-indicators-box {
+      spacing: 4px; }
+      #panel .panel-button .panel-status-indicators-box > .system-status-icon {
+        padding: 0; }
+    #panel .panel-button#panelActivities StBoxLayout {
+      padding: 0 0.2045em;
+      spacing: 5px; }
+    #panel .panel-button#panelActivities .workspace-dot {
+      border-radius: 999px;
+      min-width: 0.5455em;
+      min-height: 0.5455em;
+      background-color: var(--shell-text); }
+    #panel .panel-button.screen-recording-indicator StBoxLayout, #panel .panel-button.screen-sharing-indicator StBoxLayout {
+      spacing: 0.409em; }
+    #panel .panel-button.screen-recording-indicator StIcon, #panel .panel-button.screen-sharing-indicator StIcon {
+      icon-size: 1.091em; }
+    #panel .panel-button.screen-recording-indicator {
+      transition-duration: 150ms;
+      border: 3px solid transparent;
+      background-color: transparent;
+      border-radius: 999px;
+      font-weight: bold;
+      color: var(--shell-on-accent);
+      box-shadow: inset 0 0 0 100px var(--shell-recording); }
+      #panel .panel-button.screen-recording-indicator:focus, #panel .panel-button.screen-recording-indicator:hover {
+        box-shadow: inset 0 0 0 100px light-dark(#b01326, #de1930); }
+      #panel .panel-button.screen-recording-indicator:active, #panel .panel-button.screen-recording-indicator:checked {
+        box-shadow: inset 0 0 0 100px light-dark(#9e1122, #e7243b); }
+        #panel .panel-button.screen-recording-indicator:active:hover, #panel .panel-button.screen-recording-indicator:checked:hover {
+          box-shadow: inset 0 0 0 100px light-dark(#941020, #e82d43); }
+    #panel .panel-button.screen-sharing-indicator {
+      transition-duration: 150ms;
+      border: 3px solid transparent;
+      background-color: transparent;
+      border-radius: 999px;
+      font-weight: bold;
+      color: var(--shell-on-accent);
+      box-shadow: inset 0 0 0 100px var(--shell-sharing); }
+      #panel .panel-button.screen-sharing-indicator:focus, #panel .panel-button.screen-sharing-indicator:hover {
+        box-shadow: inset 0 0 0 100px light-dark(#c34113, #ec6d40); }
+      #panel .panel-button.screen-sharing-indicator:active, #panel .panel-button.screen-sharing-indicator:checked {
+        box-shadow: inset 0 0 0 100px light-dark(#b03a11, #ee7b53); }
+        #panel .panel-button.screen-sharing-indicator:active:hover, #panel .panel-button.screen-sharing-indicator:checked:hover {
+          box-shadow: inset 0 0 0 100px light-dark(#a73710, #ef825c); }
+    #panel .panel-button.clock-display {
+      transition-duration: 150ms;
+      border: 3px solid transparent;
+      background-color: transparent;
+      border-radius: 999px;
+      font-weight: bold;
+      color: var(--shell-text);
+      box-shadow: inset 0 0 0 100px transparent;
+      background: none !important;
+      box-shadow: none !important;
+      border: none !important; }
+      #panel .panel-button.clock-display:focus, #panel .panel-button.clock-display:hover {
+        box-shadow: inset 0 0 0 100px st-transparentize(var(--shell-text), 0.83); }
+      #panel .panel-button.clock-display:active, #panel .panel-button.clock-display:checked {
+        box-shadow: inset 0 0 0 100px st-transparentize(var(--shell-text), 0.72); }
+        #panel .panel-button.clock-display:active:hover, #panel .panel-button.clock-display:checked:hover {
+          box-shadow: inset 0 0 0 100px st-transparentize(var(--shell-text), 0.68); }
+      #panel .panel-button.clock-display .clock {
+        transition-duration: 150ms;
+        border: 3px solid transparent;
+        border-radius: 999px; }
+      #panel .panel-button.clock-display:focus .clock, #panel .panel-button.clock-display:hover .clock {
+        box-shadow: inset 0 0 0 100px st-transparentize(var(--shell-text), 0.83); }
+      #panel .panel-button.clock-display:active .clock, #panel .panel-button.clock-display:checked .clock {
+        box-shadow: inset 0 0 0 100px st-transparentize(var(--shell-text), 0.72); }
+        #panel .panel-button.clock-display:active .clock:hover, #panel .panel-button.clock-display:checked .clock:hover {
+          box-shadow: inset 0 0 0 100px st-transparentize(var(--shell-text), 0.68); }
+      #panel .panel-button.clock-display .messages-indicator {
+        icon-size: 1.091em; }
+  #panel:overview, #panel.unlock-screen, #panel.login-screen {
+    background-color: transparent; }
+    #panel:overview .panel-button.screen-recording-indicator, #panel.unlock-screen .panel-button.screen-recording-indicator, #panel.login-screen .panel-button.screen-recording-indicator {
+      transition-duration: 150ms;
+      border: 3px solid transparent;
+      background-color: transparent;
+      border-radius: 999px;
+      font-weight: bold;
+      color: var(--shell-on-accent);
+      box-shadow: inset 0 0 0 100px var(--shell-recording); }
+      #panel:overview .panel-button.screen-recording-indicator:focus, #panel:overview .panel-button.screen-recording-indicator:hover, #panel.unlock-screen .panel-button.screen-recording-indicator:focus, #panel.unlock-screen .panel-button.screen-recording-indicator:hover, #panel.login-screen .panel-button.screen-recording-indicator:focus, #panel.login-screen .panel-button.screen-recording-indicator:hover {
+        box-shadow: inset 0 0 0 100px light-dark(#b01326, #de1930); }
+      #panel:overview .panel-button.screen-recording-indicator:active, #panel:overview .panel-button.screen-recording-indicator:checked, #panel.unlock-screen .panel-button.screen-recording-indicator:active, #panel.unlock-screen .panel-button.screen-recording-indicator:checked, #panel.login-screen .panel-button.screen-recording-indicator:active, #panel.login-screen .panel-button.screen-recording-indicator:checked {
+        box-shadow: inset 0 0 0 100px light-dark(#9e1122, #e7243b); }
+        #panel:overview .panel-button.screen-recording-indicator:active:hover, #panel:overview .panel-button.screen-recording-indicator:checked:hover, #panel.unlock-screen .panel-button.screen-recording-indicator:active:hover, #panel.unlock-screen .panel-button.screen-recording-indicator:checked:hover, #panel.login-screen .panel-button.screen-recording-indicator:active:hover, #panel.login-screen .panel-button.screen-recording-indicator:checked:hover {
+          box-shadow: inset 0 0 0 100px light-dark(#941020, #e82d43); }
+    #panel:overview .panel-button.screen-sharing-indicator, #panel.unlock-screen .panel-button.screen-sharing-indicator, #panel.login-screen .panel-button.screen-sharing-indicator {
+      transition-duration: 150ms;
+      border: 3px solid transparent;
+      background-color: transparent;
+      border-radius: 999px;
+      font-weight: bold;
+      color: var(--shell-on-accent);
+      box-shadow: inset 0 0 0 100px var(--shell-sharing); }
+      #panel:overview .panel-button.screen-sharing-indicator:focus, #panel:overview .panel-button.screen-sharing-indicator:hover, #panel.unlock-screen .panel-button.screen-sharing-indicator:focus, #panel.unlock-screen .panel-button.screen-sharing-indicator:hover, #panel.login-screen .panel-button.screen-sharing-indicator:focus, #panel.login-screen .panel-button.screen-sharing-indicator:hover {
+        box-shadow: inset 0 0 0 100px light-dark(#c34113, #ec6d40); }
+      #panel:overview .panel-button.screen-sharing-indicator:active, #panel:overview .panel-button.screen-sharing-indicator:checked, #panel.unlock-screen .panel-button.screen-sharing-indicator:active, #panel.unlock-screen .panel-button.screen-sharing-indicator:checked, #panel.login-screen .panel-button.screen-sharing-indicator:active, #panel.login-screen .panel-button.screen-sharing-indicator:checked {
+        box-shadow: inset 0 0 0 100px light-dark(#b03a11, #ee7b53); }
+        #panel:overview .panel-button.screen-sharing-indicator:active:hover, #panel:overview .panel-button.screen-sharing-indicator:checked:hover, #panel.unlock-screen .panel-button.screen-sharing-indicator:active:hover, #panel.unlock-screen .panel-button.screen-sharing-indicator:checked:hover, #panel.login-screen .panel-button.screen-sharing-indicator:active:hover, #panel.login-screen .panel-button.screen-sharing-indicator:checked:hover {
+          box-shadow: inset 0 0 0 100px light-dark(#a73710, #ef825c); }
+  #panel.unlock-screen .panel-button, #panel.login-screen .panel-button {
+    transition-duration: 150ms;
+    border: 3px solid transparent;
+    background-color: transparent;
+    border-radius: 999px;
+    font-weight: bold;
+    color: var(--shell-on-accent);
+    box-shadow: inset 0 0 0 100px transparent; }
+    #panel.unlock-screen .panel-button:focus, #panel.unlock-screen .panel-button:hover, #panel.login-screen .panel-button:focus, #panel.login-screen .panel-button:hover {
+      box-shadow: inset 0 0 0 100px light-dark(rgba(255, 255, 255, 0.17), st-transparentize(var(--shell-text), 0.83)); }
+    #panel.unlock-screen .panel-button:active, #panel.unlock-screen .panel-button:checked, #panel.login-screen .panel-button:active, #panel.login-screen .panel-button:checked {
+      box-shadow: inset 0 0 0 100px light-dark(rgba(255, 255, 255, 0.28), st-transparentize(var(--shell-text), 0.72)); }
+      #panel.unlock-screen .panel-button:active:hover, #panel.unlock-screen .panel-button:checked:hover, #panel.login-screen .panel-button:active:hover, #panel.login-screen .panel-button:checked:hover {
+        box-shadow: inset 0 0 0 100px light-dark(rgba(255, 255, 255, 0.32), st-transparentize(var(--shell-text), 0.68)); }
+    #panel.unlock-screen .panel-button.clock-display, #panel.login-screen .panel-button.clock-display {
+      transition-duration: 150ms;
+      border: 3px solid transparent;
+      background-color: transparent;
+      border-radius: 999px;
+      font-weight: bold;
+      color: var(--shell-on-accent);
+      box-shadow: inset 0 0 0 100px transparent;
+      background: none !important;
+      box-shadow: none !important;
+      border: none !important; }
+      #panel.unlock-screen .panel-button.clock-display:focus, #panel.unlock-screen .panel-button.clock-display:hover, #panel.login-screen .panel-button.clock-display:focus, #panel.login-screen .panel-button.clock-display:hover {
+        box-shadow: inset 0 0 0 100px light-dark(rgba(255, 255, 255, 0.17), st-transparentize(var(--shell-text), 0.83)); }
+      #panel.unlock-screen .panel-button.clock-display:active, #panel.unlock-screen .panel-button.clock-display:checked, #panel.login-screen .panel-button.clock-display:active, #panel.login-screen .panel-button.clock-display:checked {
+        box-shadow: inset 0 0 0 100px light-dark(rgba(255, 255, 255, 0.28), st-transparentize(var(--shell-text), 0.72)); }
+        #panel.unlock-screen .panel-button.clock-display:active:hover, #panel.unlock-screen .panel-button.clock-display:checked:hover, #panel.login-screen .panel-button.clock-display:active:hover, #panel.login-screen .panel-button.clock-display:checked:hover {
+          box-shadow: inset 0 0 0 100px light-dark(rgba(255, 255, 255, 0.32), st-transparentize(var(--shell-text), 0.68)); }
+      #panel.unlock-screen .panel-button.clock-display .clock, #panel.login-screen .panel-button.clock-display .clock {
+        transition-duration: 150ms;
+        border: 3px solid transparent;
+        border-radius: 999px; }
+      #panel.unlock-screen .panel-button.clock-display:focus .clock, #panel.unlock-screen .panel-button.clock-display:hover .clock, #panel.login-screen .panel-button.clock-display:focus .clock, #panel.login-screen .panel-button.clock-display:hover .clock {
+        box-shadow: inset 0 0 0 100px light-dark(rgba(255, 255, 255, 0.17), st-transparentize(var(--shell-text), 0.83)); }
+      #panel.unlock-screen .panel-button.clock-display:active .clock, #panel.unlock-screen .panel-button.clock-display:checked .clock, #panel.login-screen .panel-button.clock-display:active .clock, #panel.login-screen .panel-button.clock-display:checked .clock {
+        box-shadow: inset 0 0 0 100px light-dark(rgba(255, 255, 255, 0.28), st-transparentize(var(--shell-text), 0.72)); }
+        #panel.unlock-screen .panel-button.clock-display:active .clock:hover, #panel.unlock-screen .panel-button.clock-display:checked .clock:hover, #panel.login-screen .panel-button.clock-display:active .clock:hover, #panel.login-screen .panel-button.clock-display:checked .clock:hover {
+          box-shadow: inset 0 0 0 100px light-dark(rgba(255, 255, 255, 0.32), st-transparentize(var(--shell-text), 0.68)); }
+  #panel:overview .panel-button {
+    transition-duration: 150ms;
+    border: 3px solid transparent;
+    background-color: transparent;
+    border-radius: 999px;
+    font-weight: bold;
+    color: var(--shell-panel-text);
+    box-shadow: inset 0 0 0 100px transparent; }
+    #panel:overview .panel-button:focus, #panel:overview .panel-button:hover {
+      box-shadow: inset 0 0 0 100px var(--shell-panel-hover); }
+    #panel:overview .panel-button:active, #panel:overview .panel-button:checked {
+      box-shadow: inset 0 0 0 100px var(--shell-panel-pressed); }
+      #panel:overview .panel-button:active:hover, #panel:overview .panel-button:checked:hover {
+        box-shadow: inset 0 0 0 100px var(--shell-panel-pressed-hover); }
+    #panel:overview .panel-button#panelActivities .workspace-dot {
+      background-color: var(--shell-panel-text); }
+    #panel:overview .panel-button.clock-display {
+      transition-duration: 150ms;
+      border: 3px solid transparent;
+      background-color: transparent;
+      border-radius: 999px;
+      font-weight: bold;
+      color: var(--shell-panel-text);
+      box-shadow: inset 0 0 0 100px transparent;
+      background: none !important;
+      box-shadow: none !important;
+      border: none !important; }
+      #panel:overview .panel-button.clock-display:focus, #panel:overview .panel-button.clock-display:hover {
+        box-shadow: inset 0 0 0 100px var(--shell-panel-hover); }
+      #panel:overview .panel-button.clock-display:active, #panel:overview .panel-button.clock-display:checked {
+        box-shadow: inset 0 0 0 100px var(--shell-panel-pressed); }
+        #panel:overview .panel-button.clock-display:active:hover, #panel:overview .panel-button.clock-display:checked:hover {
+          box-shadow: inset 0 0 0 100px var(--shell-panel-pressed-hover); }
+      #panel:overview .panel-button.clock-display .clock {
+        transition-duration: 150ms;
+        border: 3px solid transparent;
+        border-radius: 999px; }
+      #panel:overview .panel-button.clock-display:focus .clock, #panel:overview .panel-button.clock-display:hover .clock {
+        box-shadow: inset 0 0 0 100px var(--shell-panel-hover); }
+      #panel:overview .panel-button.clock-display:active .clock, #panel:overview .panel-button.clock-display:checked .clock {
+        box-shadow: inset 0 0 0 100px var(--shell-panel-pressed); }
+        #panel:overview .panel-button.clock-display:active .clock:hover, #panel:overview .panel-button.clock-display:checked .clock:hover {
+          box-shadow: inset 0 0 0 100px var(--shell-panel-pressed-hover); }
+  #panel .panel-status-indicators-box {
+    spacing: 2px; }
+  #panel .power-status.panel-status-indicators-box {
+    spacing: 0; }
+  #panel .privacy-indicator {
+    color: var(--shell-sharing); }
+
+.clock-display-box {
+  spacing: 2px; }
+  .clock-display-box .clock {
+    padding-left: 0.818em;
+    padding-right: 0.818em; }
+
+/* Activities Ripple */
+.ripple-box {
+  background-color: var(--shell-dark-selected);
+  box-shadow: 0 0 2px 2px var(--shell-dark-selected);
+  width: 52px;
+  height: 52px;
+  border-radius: 0 0 52px 0; }
+  .ripple-box:rtl {
+    border-radius: 0 0 0 52px; }

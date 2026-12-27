@@ -1,0 +1,204 @@
+.quick-settings {
+  padding: 18px;
+  border-radius: 36px; }
+  .quick-settings .icon-button, .quick-settings .login-dialog-button.login-dialog-auth-menu-button, .quick-settings .login-dialog-button.web-login-intro-button, .quick-settings .login-dialog-button.a11y-button, .quick-settings .login-dialog-button.cancel-button, .quick-settings .login-dialog-button.switch-user-button, .quick-settings .login-dialog-button.login-dialog-session-list-button, .quick-settings .calendar .calendar-month-header .pager-button, .calendar .calendar-month-header .quick-settings .pager-button, .quick-settings .message-notification-group .message-collapse-button, .message-notification-group .quick-settings .message-collapse-button, .quick-settings .message .message-header .message-expand-button, .message .message-header .quick-settings .message-expand-button,
+  .quick-settings .message .message-header .message-close-button,
+  .message .message-header .quick-settings .message-close-button, .quick-settings .screenshot-ui-show-pointer-button, .quick-settings .button {
+    padding: 10.5px; }
+
+.quick-settings-grid {
+  spacing-rows: 12px;
+  spacing-columns: 12px; }
+
+.quick-toggle, .quick-toggle-has-menu {
+  border-radius: 999px;
+  min-width: 12em;
+  max-width: 12em;
+  min-height: 3.273em; }
+
+.quick-toggle {
+  /* Move padding into the box; this is to allow menu arrows
+     to extend to the border */ }
+  .quick-toggle > StBoxLayout {
+    spacing: 9px; }
+  .quick-toggle.button {
+    padding: 0; }
+  .quick-toggle > StBoxLayout {
+    padding: 0 12px; }
+  .quick-toggle:ltr > StBoxLayout {
+    padding-left: 15px; }
+  .quick-toggle:rtl > StBoxLayout {
+    padding-right: 15px; }
+  .quick-toggle .quick-toggle-subtitle {
+    font-weight: normal; }
+  .quick-toggle .quick-toggle-icon {
+    icon-size: 1.091em; }
+
+.quick-toggle-has-menu .quick-toggle {
+  min-width: auto;
+  max-width: auto; }
+  .quick-toggle-has-menu .quick-toggle:ltr {
+    border-radius: 999px 0 0 999px; }
+    .quick-toggle-has-menu .quick-toggle:ltr > StBoxLayout {
+      padding-right: 0.6135em; }
+  .quick-toggle-has-menu .quick-toggle:rtl {
+    border-radius: 0 999px 999px 0; }
+    .quick-toggle-has-menu .quick-toggle:rtl > StBoxLayout {
+      padding-left: 0.6135em; }
+  .quick-toggle-has-menu .quick-toggle:ltr:last-child {
+    border-radius: 999px; }
+  .quick-toggle-has-menu .quick-toggle:rtl:last-child {
+    border-radius: 999px; }
+
+.quick-toggle-has-menu .quick-toggle-menu-button {
+  padding: 0.409em 0.71575em; }
+  .quick-toggle-has-menu .quick-toggle-menu-button:ltr {
+    border-radius: 0 999px 999px 0; }
+  .quick-toggle-has-menu .quick-toggle-menu-button:rtl {
+    border-radius: 999px 0 0 999px; }
+
+.quick-toggle-has-menu .quick-toggle-separator {
+  width: 1px; }
+
+.quick-toggle-has-menu .quick-toggle-menu-button {
+  color: var(--shell-text);
+  background-color: var(--shell-arrow-button); }
+  .quick-toggle-has-menu .quick-toggle-menu-button:focus {
+    color: var(--shell-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), st-mix(var(--shell-text), var(--shell-dark-text), 12%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-mix(var(--shell-text), #4a4a4f, 9%), 5%)); }
+    .quick-toggle-has-menu .quick-toggle-menu-button:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-text), var(--shell-dark-text), 12%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), #4a4a4f, 9%), 4%), 5%)); }
+  .quick-toggle-has-menu .quick-toggle-menu-button:hover {
+    color: var(--shell-text);
+    background-color: light-dark(st-darken(st-mix(var(--shell-text), var(--shell-dark-text), 12%), 4%), st-lighten(st-mix(var(--shell-text), #4a4a4f, 9%), 4%)); }
+  .quick-toggle-has-menu .quick-toggle-menu-button:active {
+    color: var(--shell-text);
+    background-color: light-dark(st-darken(st-mix(var(--shell-text), var(--shell-dark-text), 12%), 9%), st-lighten(st-mix(var(--shell-text), #4a4a4f, 9%), 9%)); }
+    .quick-toggle-has-menu .quick-toggle-menu-button:active:hover {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-text), var(--shell-dark-text), 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #4a4a4f, 9%), 9%), 4%)); }
+    .quick-toggle-has-menu .quick-toggle-menu-button:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-text), var(--shell-dark-text), 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), #4a4a4f, 9%), 9%), 5%)); }
+  .quick-toggle-has-menu .quick-toggle-menu-button:checked {
+    color: var(--shell-on-accent);
+    background-color: var(--shell-arrow-button-on); }
+    .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus {
+      color: var(--shell-on-accent);
+      box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+      box-shadow: inset 0 0 0 2px light-dark(st-transparentize(st-darken(var(--shell-accent), 20%), 0.2), st-transparentize(st-lighten(var(--shell-accent), 30%), 0.2)) !important;
+      background-color: light-dark(st-mix(var(--shell-accent), st-mix(var(--shell-accent), var(--shell-text), 92%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-mix(var(--shell-accent), var(--shell-text), 85%), 5%)); }
+      .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus:hover {
+        background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-accent), var(--shell-text), 92%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-accent), var(--shell-text), 85%), 4%), 5%)); }
+    .quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
+      color: var(--shell-on-accent);
+      background-color: light-dark(st-darken(st-mix(var(--shell-accent), var(--shell-text), 92%), 4%), st-lighten(st-mix(var(--shell-accent), var(--shell-text), 85%), 4%)); }
+    .quick-toggle-has-menu .quick-toggle-menu-button:checked:active {
+      color: var(--shell-on-accent);
+      background-color: light-dark(st-darken(st-mix(var(--shell-accent), var(--shell-text), 92%), 9%), st-lighten(st-mix(var(--shell-accent), var(--shell-text), 85%), 9%)); }
+      .quick-toggle-has-menu .quick-toggle-menu-button:checked:active:hover {
+        background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-accent), var(--shell-text), 92%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-accent), var(--shell-text), 85%), 9%), 4%)); }
+      .quick-toggle-has-menu .quick-toggle-menu-button:checked:active:focus {
+        background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-accent), var(--shell-text), 92%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-accent), var(--shell-text), 85%), 9%), 5%)); }
+
+.quick-toggle-has-menu:checked .quick-toggle-separator {
+  background-color: light-dark(st-mix(var(--shell-on-accent), var(--shell-accent), 20%), st-mix(var(--shell-on-accent), var(--shell-accent), 30%)); }
+
+.quick-toggle-has-menu .quick-toggle-separator {
+  background-color: st-transparentize(var(--shell-text), 0.75); }
+
+.quick-slider > StBoxLayout {
+  spacing: 6px; }
+
+.quick-slider .icon-button, .quick-slider .login-dialog-button.login-dialog-auth-menu-button, .quick-slider .login-dialog-button.web-login-intro-button, .quick-slider .login-dialog-button.a11y-button, .quick-slider .login-dialog-button.cancel-button, .quick-slider .login-dialog-button.switch-user-button, .quick-slider .login-dialog-button.login-dialog-session-list-button, .quick-slider .calendar .calendar-month-header .pager-button, .calendar .calendar-month-header .quick-slider .pager-button, .quick-slider .message-notification-group .message-collapse-button, .message-notification-group .quick-slider .message-collapse-button, .quick-slider .message .message-header .message-expand-button, .message .message-header .quick-slider .message-expand-button,
+.quick-slider .message .message-header .message-close-button,
+.message .message-header .quick-slider .message-close-button, .quick-slider .screenshot-ui-show-pointer-button {
+  padding: 6px; }
+
+.quick-slider .slider-bin {
+  padding: 6px;
+  border-radius: 999px; }
+  .quick-slider .slider-bin:focus {
+    color: var(--shell-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), st-mix(var(--shell-text), var(--shell-menu), 12%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-mix(var(--shell-text), var(--shell-menu), 9%), 5%)); }
+    .quick-slider .slider-bin:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 4%), 5%)); }
+
+.quick-toggle-menu {
+  border-radius: 24px;
+  margin: 12px 0 0; }
+  .quick-toggle-menu:insensitive {
+    color: var(--shell-text);
+    background-color: var(--shell-control); }
+  .quick-toggle-menu .popup-menu-item > StIcon {
+    -st-icon-style: symbolic;
+    icon-size: 1.091em; }
+  .quick-toggle-menu .header {
+    spacing-rows: 3px;
+    spacing-columns: 12px;
+    padding-bottom: 12px; }
+    .quick-toggle-menu .header .icon {
+      icon-size: 1.6365em;
+      border-radius: 999px;
+      padding: 9px;
+      background-color: st-transparentize(var(--shell-text), 0.8); }
+      .quick-toggle-menu .header .icon.active {
+        background-color: var(--shell-accent);
+        color: var(--shell-on-accent); }
+
+.quick-settings-system-item > StBoxLayout {
+  spacing: 12px; }
+
+.quick-settings-system-item .power-item {
+  min-height: 0;
+  min-width: 0; }
+  .quick-settings-system-item .power-item:insensitive {
+    color: var(--shell-text);
+    background-color: var(--shell-control);
+    background-color: transparent; }
+
+.nm-network-item .wireless-secure-icon {
+  icon-size: 0.5455em; }
+
+.bt-device-item .popup-menu-icon {
+  -st-icon-style: symbolic; }
+
+.bt-menu-placeholder.popup-menu-item {
+  text-align: center;
+  padding: 2em 4em; }
+
+.device-subtitle {
+  color: st-transparentize(var(--shell-text), 0.5); }
+
+.keyboard-brightness-level {
+  spacing: 6px; }
+
+.background-apps-quick-toggle {
+  min-height: 2.728em;
+  background-color: transparent; }
+  .background-apps-quick-toggle StIcon {
+    icon-size: 1.091em !important; }
+
+.background-app-item .popup-menu-icon {
+  icon-size: 32px !important;
+  -st-icon-style: regular !important; }
+
+.background-app-item .icon-button, .background-app-item .login-dialog-button.login-dialog-auth-menu-button, .background-app-item .login-dialog-button.web-login-intro-button, .background-app-item .login-dialog-button.a11y-button, .background-app-item .login-dialog-button.cancel-button, .background-app-item .login-dialog-button.switch-user-button, .background-app-item .login-dialog-button.login-dialog-session-list-button, .background-app-item .calendar .calendar-month-header .pager-button, .calendar .calendar-month-header .background-app-item .pager-button, .background-app-item .message-notification-group .message-collapse-button, .message-notification-group .background-app-item .message-collapse-button, .background-app-item .message .message-header .message-expand-button, .message .message-header .background-app-item .message-expand-button,
+.background-app-item .message .message-header .message-close-button,
+.message .message-header .background-app-item .message-close-button, .background-app-item .screenshot-ui-show-pointer-button {
+  padding: 6px;
+  background-color: var(--shell-dialog-button-hover); }
+  .background-app-item .icon-button:hover, .background-app-item .login-dialog-button.login-dialog-auth-menu-button:hover, .background-app-item .login-dialog-button.web-login-intro-button:hover, .background-app-item .login-dialog-button.a11y-button:hover, .background-app-item .login-dialog-button.cancel-button:hover, .background-app-item .login-dialog-button.switch-user-button:hover, .background-app-item .login-dialog-button.login-dialog-session-list-button:hover, .background-app-item .calendar .calendar-month-header .pager-button:hover, .calendar .calendar-month-header .background-app-item .pager-button:hover, .background-app-item .message-notification-group .message-collapse-button:hover, .message-notification-group .background-app-item .message-collapse-button:hover, .background-app-item .message .message-header .message-expand-button:hover, .message .message-header .background-app-item .message-expand-button:hover,
+  .background-app-item .message .message-header .message-close-button:hover,
+  .message .message-header .background-app-item .message-close-button:hover, .background-app-item .screenshot-ui-show-pointer-button:hover {
+    background-color: st-transparentize(var(--shell-text), 0.78); }
+  .background-app-item .icon-button:active, .background-app-item .login-dialog-button.login-dialog-auth-menu-button:active, .background-app-item .login-dialog-button.web-login-intro-button:active, .background-app-item .login-dialog-button.a11y-button:active, .background-app-item .login-dialog-button.cancel-button:active, .background-app-item .login-dialog-button.switch-user-button:active, .background-app-item .login-dialog-button.login-dialog-session-list-button:active, .background-app-item .calendar .calendar-month-header .pager-button:active, .calendar .calendar-month-header .background-app-item .pager-button:active, .background-app-item .message-notification-group .message-collapse-button:active, .message-notification-group .background-app-item .message-collapse-button:active, .background-app-item .message .message-header .message-expand-button:active, .message .message-header .background-app-item .message-expand-button:active,
+  .background-app-item .message .message-header .message-close-button:active,
+  .message .message-header .background-app-item .message-close-button:active, .background-app-item .screenshot-ui-show-pointer-button:active {
+    background-color: st-transparentize(var(--shell-text), 0.69); }
+
+.background-app-item .spinner {
+  padding: 6px; }
+
+.background-app-item.popup-inactive-menu-item {
+  color: var(--shell-text); }

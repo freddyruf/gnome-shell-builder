@@ -1,0 +1,13 @@
+#!/bin/sh
+# Starts the @NAME@ session. When the files cannot be prepared, the session opens with Ubuntu's Shell.
+unset DESIGN_BUILD DESIGN_DATA DCONF_PROFILE
+# Flatpak and Snap folders first: gnome-session reads /etc/profile again and would put them before ours.
+XDG_DATA_DIRS=$(. /etc/profile >/dev/null 2>&1; printf %s "$XDG_DATA_DIRS")
+XDG_DATA_DIRS=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+chosen=$(timeout 90 python3 -B /usr/share/@ID@/tools/session.py choose) && eval "$chosen"
+[ -n "$DESIGN_DATA" ] && XDG_DATA_DIRS=$DESIGN_DATA:$XDG_DATA_DIRS
+export XDG_DATA_DIRS DESIGN_BUILD DESIGN_DATA
+[ -n "$DCONF_PROFILE" ] && export DCONF_PROFILE
+# Right after the installation systemd does not know our units yet.
+systemctl --user daemon-reload
+exec gnome-session --session=@ID@ "$@"

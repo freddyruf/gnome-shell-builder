@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+# The files come from the installed Shell: made at installation and every time apt updates the Shell.
+# A failure must not stop apt: at login the session notices and opens Ubuntu's Shell.
+case "$1" in
+    configure|triggered)
+        python3 -B /usr/share/@ID@/tools/session.py build >/dev/null ||
+            echo "@ID@: the installed GNOME Shell is not compatible, for now the session will look like Ubuntu" >&2
+        ;;
+esac

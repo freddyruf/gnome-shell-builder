@@ -1,0 +1,130 @@
+/* Looking Glass */
+.lg-dialog StEntry {
+  min-height: 1.5em; }
+
+.lg-dialog .shell-link {
+  color: st-lighten(var(--shell-accent), 20%); }
+  .lg-dialog .shell-link:hover {
+    color: st-lighten(st-lighten(var(--shell-accent), 20%), 10%); }
+  .lg-dialog .shell-link:active {
+    color: st-darken(st-lighten(var(--shell-accent), 20%), 10%); }
+
+.lg-dialog .actor-link {
+  color: light-dark(st-darken(var(--shell-menu), 20%), st-darken(var(--shell-text), 20%)); }
+  .lg-dialog .actor-link:hover {
+    color: var(--shell-on-accent); }
+  .lg-dialog .actor-link:active {
+    color: var(--shell-on-accent); }
+  .lg-dialog .actor-link StIcon {
+    icon-size: 12px; }
+
+.lg-completions-text {
+  font-style: italic; }
+
+#LookingGlassDialog {
+  background-color: rgba(47, 47, 47, 0.98);
+  color: var(--shell-on-accent);
+  border-radius: 16px;
+  margin-top: 4px;
+  border: 2px solid transparent;
+  padding: 6px;
+  spacing: 6px;
+  box-shadow: 0 2px 4px 0 light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)); }
+  #LookingGlassDialog > #Toolbar {
+    border: none;
+    padding: 6px;
+    border-radius: 0;
+    background-color: transparent;
+    spacing: 6px; }
+    #LookingGlassDialog > #Toolbar .lg-toolbar-button {
+      padding: 6px 12px; }
+      #LookingGlassDialog > #Toolbar .lg-toolbar-button > StIcon {
+        icon-size: 16px; }
+  #LookingGlassDialog .labels {
+    spacing: 6px; }
+  #LookingGlassDialog .notebook-tab {
+    background-color: transparent;
+    -natural-hpadding: 12px;
+    -minimum-hpadding: 12px;
+    padding: 6px 12px; }
+    #LookingGlassDialog .notebook-tab:selected {
+      color: var(--shell-on-accent);
+      background-color: light-dark(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 9%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 9%)); }
+      #LookingGlassDialog .notebook-tab:selected:hover {
+        background-color: light-dark(st-lighten(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 9%), 4%)); }
+      #LookingGlassDialog .notebook-tab:selected:focus {
+        background-color: light-dark(st-mix(var(--shell-accent), st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 9%), 5%)); }
+
+#LookingGlassPropertyInspector {
+  background-color: var(--shell-osd);
+  color: var(--shell-on-accent);
+  border-radius: 16px;
+  border: 1px solid var(--shell-dark-border);
+  padding: 12px; }
+  #LookingGlassPropertyInspector .lg-obj-inspector-title {
+    spacing: 4px; }
+  #LookingGlassPropertyInspector .lg-obj-inspector-close-button,
+  #LookingGlassPropertyInspector .lg-obj-inspector-button {
+    padding: 6px 12px; }
+  #LookingGlassPropertyInspector .lg-obj-inspector-close-button {
+    margin: 4px;
+    padding: 6px;
+    border-radius: 999px; }
+    #LookingGlassPropertyInspector .lg-obj-inspector-close-button > StIcon {
+      icon-size: 16px; }
+
+#LookingGlassEvaluator {
+  padding: 6px; }
+  #LookingGlassEvaluator .evaluator-results {
+    spacing: 6px; }
+
+#LookingGlassWindows {
+  padding: 6px;
+  spacing: 6px; }
+  #LookingGlassWindows .lg-window {
+    color: var(--shell-on-accent);
+    background-color: light-dark(st-mix(var(--shell-menu), var(--shell-osd), 12%), st-mix(var(--shell-text), var(--shell-osd), 9%));
+    margin: 0;
+    padding: 12px; }
+
+#LookingGlassExtensions .lg-extensions-list {
+  padding: 6px;
+  spacing: 6px; }
+
+#LookingGlassExtensions .lg-extension {
+  color: var(--shell-on-accent);
+  background-color: light-dark(st-mix(var(--shell-menu), var(--shell-osd), 12%), st-mix(var(--shell-text), var(--shell-osd), 9%));
+  margin: 0;
+  spacing: 4px;
+  padding: 12px; }
+  #LookingGlassExtensions .lg-extension .lg-extension-name {
+    color: var(--shell-on-accent) !important; }
+  #LookingGlassExtensions .lg-extension .lg-extension-meta {
+    spacing: 12px; }
+
+#LookingGlassExtensions .lg-extensions-none {
+  color: light-dark(rgba(255, 255, 255, 0.5), st-transparentize(var(--shell-text), 0.5)); }
+
+#LookingGlassActors {
+  padding: 6px;
+  spacing: 4px; }
+
+#LookingGlassDebugFlags .lg-debug-flags-header {
+  padding: 6px;
+  padding-top: 12px; }
+
+#LookingGlassDebugFlags .lg-debug-flag-button {
+  padding: 9px 12px;
+  margin-bottom: 6px; }
+  #LookingGlassDebugFlags .lg-debug-flag-button StLabel {
+    font-weight: normal !important; }
+  #LookingGlassDebugFlags .lg-debug-flag-button .toggle-switch {
+    background: light-dark(rgba(255, 255, 255, 0.15), st-transparentize(var(--shell-text), 0.85)); }
+    #LookingGlassDebugFlags .lg-debug-flag-button .toggle-switch:hover {
+      background: var(--shell-dark-selected); }
+    #LookingGlassDebugFlags .lg-debug-flag-button .toggle-switch:checked {
+      background: var(--shell-accent);
+      color: var(--shell-on-accent); }
+      #LookingGlassDebugFlags .lg-debug-flag-button .toggle-switch:checked:hover {
+        background-color: st-lighten(var(--shell-accent), 5%);
+        color: var(--shell-on-accent); }

@@ -1,0 +1,13 @@
+# Default settings of your session. They do not touch the Ubuntu session.
+# Files of the assets folder: file://@BUILD@/assets/picture.jpg
+
+#[org.gnome.desktop.background:@DESKTOP@]
+#picture-uri='file://@BUILD@/assets/wallpaper.jpg'
+#picture-uri-dark='file://@BUILD@/assets/wallpaper-dark.jpg'
+
+#[org.gnome.desktop.interface:@DESKTOP@]
+#font-name='Inter 11'
+#accent-color='blue'
+
+#[org.gnome.shell.extensions.dash-to-dock:@DESKTOP@]
+#dock-position='BOTTOM'

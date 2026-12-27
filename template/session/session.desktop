@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=@NAME@
+Comment=@DESCRIPTION@
+Exec=/usr/libexec/@ID@/start-session
+TryExec=/usr/libexec/@ID@/start-session
+Type=Application
+DesktopNames=@DESKTOP@;ubuntu;GNOME
+X-GDM-SessionRegisters=true
+X-GDM-CanRunHeadless=true

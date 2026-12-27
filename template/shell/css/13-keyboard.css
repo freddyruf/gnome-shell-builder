@@ -1,0 +1,131 @@
+/* On-screen Keyboard */
+#keyboard {
+  background-color: var(--shell-osd);
+  box-shadow: inset 0 1px 0 0 light-dark(rgba(255, 255, 255, 0.02), st-transparentize(var(--shell-text), 0.98)); }
+  #keyboard .page-indicator {
+    padding: 6px; }
+    #keyboard .page-indicator .page-indicator-icon {
+      width: 8px;
+      height: 8px; }
+
+.key-container {
+  padding: 4px;
+  spacing: 4px; }
+
+.keyboard-key {
+  font-size: 1.455em;
+  font-weight: bold;
+  border-radius: 0.546em;
+  box-shadow: 0 1px 0 0 light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2));
+  color: var(--shell-on-accent);
+  background-color: var(--shell-keyboard-key); }
+  .keyboard-key:focus {
+    color: var(--shell-text);
+    box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+    background-color: light-dark(st-mix(var(--shell-accent), st-mix(var(--shell-text), var(--shell-menu), 12%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-mix(var(--shell-text), var(--shell-menu), 9%), 5%)); }
+    .keyboard-key:focus:hover {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 4%), 5%)); }
+  .keyboard-key:hover {
+    color: var(--shell-on-accent);
+    background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 4%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 4%)); }
+  .keyboard-key:active {
+    color: var(--shell-on-accent);
+    background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%)); }
+    .keyboard-key:active:hover {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%), 4%)); }
+    .keyboard-key:active:focus {
+      background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%), 5%)); }
+  .keyboard-key:checked {
+    color: var(--shell-on-accent);
+    background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%)); }
+    .keyboard-key:checked:hover {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%), 4%)); }
+    .keyboard-key:checked:active {
+      background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), 9%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%), 9%)); }
+  .keyboard-key.default-key {
+    color: var(--shell-on-accent);
+    background-color: var(--shell-keyboard-key-dark);
+    border: none; }
+    .keyboard-key.default-key:hover {
+      color: var(--shell-on-accent);
+      background-color: light-dark(st-darken(st-mix(var(--shell-menu), #303030, 12%), 4%), st-lighten(st-mix(var(--shell-text), #333333, 9%), 4%)); }
+    .keyboard-key.default-key:active {
+      color: var(--shell-on-accent);
+      background-color: light-dark(st-darken(st-mix(var(--shell-menu), #303030, 12%), 9%), st-lighten(st-mix(var(--shell-text), #333333, 9%), 9%)); }
+      .keyboard-key.default-key:active:hover {
+        background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #303030, 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #333333, 9%), 9%), 4%)); }
+      .keyboard-key.default-key:active:focus {
+        background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-menu), #303030, 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), #333333, 9%), 9%), 5%)); }
+    .keyboard-key.default-key:checked {
+      color: var(--shell-on-accent);
+      background-color: light-dark(st-darken(st-mix(var(--shell-menu), #303030, 12%), 8%), st-lighten(st-mix(var(--shell-text), #333333, 9%), 8%)); }
+      .keyboard-key.default-key:checked:hover {
+        background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #303030, 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #333333, 9%), 8%), 4%)); }
+      .keyboard-key.default-key:checked:active {
+        background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #303030, 12%), 8%), 9%), st-lighten(st-lighten(st-mix(var(--shell-text), #333333, 9%), 8%), 9%)); }
+    .keyboard-key.default-key:latched {
+      background-color: var(--shell-accent); }
+  .keyboard-key StIcon {
+    icon-size: 1.6365em; }
+
+.keyboard-subkeys-boxpointer {
+  -arrow-border-radius: 22px;
+  -arrow-background-color: var(--shell-osd);
+  -arrow-border-width: 1px;
+  -arrow-border-color: #464646;
+  -arrow-base: 20px;
+  -arrow-rise: 10px;
+  -boxpointer-gap: 4px;
+  border-radius: 22px;
+  box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.1); }
+  .keyboard-subkeys-boxpointer .key-container {
+    padding: 12px;
+    spacing: 8px; }
+
+.emoji-page .keyboard-key {
+  background-color: transparent;
+  border: none;
+  color: initial; }
+
+.emoji-panel .keyboard-key:latched {
+  border-color: st-lighten(var(--shell-accent), 5%);
+  background-color: var(--shell-accent); }
+
+.word-suggestions {
+  spacing: 12px;
+  min-height: 17pt;
+  padding: 12px;
+  color: var(--shell-on-accent); }
+  .word-suggestions StButton {
+    margin: 0 3px;
+    min-width: 32px;
+    border-radius: 4px;
+    padding: 6px 18px;
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none; }
+    .word-suggestions StButton:insensitive {
+      background-color: transparent !important; }
+    .word-suggestions StButton:focus {
+      color: var(--shell-text);
+      box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
+      background-color: light-dark(st-mix(var(--shell-accent), st-mix(var(--shell-text), var(--shell-menu), 12%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-mix(var(--shell-text), var(--shell-menu), 9%), 5%)); }
+      .word-suggestions StButton:focus:hover {
+        background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 4%), 5%)); }
+    .word-suggestions StButton:hover {
+      color: var(--shell-on-accent);
+      background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 4%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 4%)); }
+    .word-suggestions StButton:active {
+      color: var(--shell-on-accent);
+      background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%)); }
+      .word-suggestions StButton:active:hover {
+        background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%), 4%)); }
+      .word-suggestions StButton:active:focus {
+        background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%), 5%)); }
+    .word-suggestions StButton:checked {
+      color: var(--shell-on-accent);
+      background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%)); }
+      .word-suggestions StButton:checked:hover {
+        background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%), 4%)); }
+      .word-suggestions StButton:checked:active {
+        background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), 9%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%), 9%)); }
