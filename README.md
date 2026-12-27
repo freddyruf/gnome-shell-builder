@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
-  <img src="images/logo-light.svg" width="96" alt="GNOME Shell Builder logo: a slightly tilted square">
-</picture>
+<img src="images/logo.svg" width="96" alt="GNOME Shell Builder logo: nine squares, the middle one red and slightly tilted">
 
 # GNOME Shell Builder
 
@@ -15,9 +12,15 @@
 
 </div>
 
-![The quick settings menu of Ubuntu on the left, and the same menu with other colours, corners and wallpaper on the right](images/before-after.png)
+![The Frentani GNOME: orange desktop, wooden top bar, a control centre with small levers and a dock with drawn icons](images/frentani-desktop.jpg)
 
-<p align="center"><sub>Left: Ubuntu. Right: the code template after changing 41 colours, some corners and the wallpaper. Edited by hand, photographed by the test tools.</sub></p>
+<p align="center">
+  <img src="images/frentani-control-centre.jpg" width="30%" alt="Its control centre: tiles with levers">
+  <img src="images/frentani-audio.jpg" width="30%" alt="Its sound panel: outputs and inputs joined by cables">
+  <img src="images/frentani-menu.jpg" width="30%" alt="Its desktop menu and icons">
+</p>
+
+<p align="center"><sub>How far a redesign can go: <a href="https://github.com/freddyruf/The-Frentani-GNOME">The Frentani GNOME</a>, the desktop this project comes from. It was built by hand, before these tools.</sub></p>
 
 Changing the look of GNOME usually means reading the Shell's source, guessing which of its style rules draws the thing in front of you, and logging out to see if you were right. Here you start from a drawing of the whole desktop, change it with the mouse, and hand it to Claude together with a project that already builds, tests and packages a session.
 
@@ -135,9 +138,7 @@ This is version 0.1.
 
 ## An example
 
-[![The Frentani GNOME: orange wallpaper, wooden top bar, control centre with small levers, dock with drawn icons](images/the-frentani-gnome.jpg)](https://github.com/freddyruf/The-Frentani-GNOME)
-
-[The Frentani GNOME](https://github.com/freddyruf/The-Frentani-GNOME) came first: a desktop with its own panels, dock and apps, drawn in Figma and then built. The test tools and most of the traps listed in the skill come from that work.
+[The Frentani GNOME](https://github.com/freddyruf/The-Frentani-GNOME), in the pictures above, came first: a desktop with its own panels, dock and apps, drawn in Figma and then built. The test tools and most of the traps listed in the skill come from that work.
 
 ## Contributing
 
