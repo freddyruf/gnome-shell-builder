@@ -32,7 +32,7 @@ def shell_version():
 
 def contents(root):
     home = root / HOME
-    for part in ('project.toml', 'design', 'shell', 'gtk', 'icons', 'assets', 'session'):
+    for part in ('project.toml', 'design/tokens.json', 'design/ubuntu.json', 'shell', 'gtk', 'icons', 'assets', 'session'):
         (shutil.copytree if (ROOT / part).is_dir() else copy)(ROOT / part, home / part)
     for name in ('build.py', 'session.py', 'theme.py'):  # what is needed on the user's computer
         copy(ROOT / 'tools' / name, home / 'tools' / name)
@@ -75,5 +75,7 @@ def package(out):
 if __name__ == '__main__':
     try:
         print(package(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'dist'))
+        if ID == 'my-shell' or 'you@example.com' in project()['maintainer']:
+            print('project.toml still has the names of the template: id, name, description, maintainer', file=sys.stderr)
     except build.Changed as problem:
         sys.exit(f'Not packaged: {problem}')

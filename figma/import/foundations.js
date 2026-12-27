@@ -21,15 +21,19 @@ G.variables = async job => {
         const v = all.find(v => v.name === name && v.variableCollectionId === c.id) || figma.variables.createVariable(name, c, type);
         values.forEach((x, i) => v.setValueForMode(c.modes[Math.min(i, c.modes.length - 1)].modeId, x));
         v.scopes = scopes; v.setVariableCodeSyntax('WEB', `var(--${name.replaceAll('/', '-')})`);
+        return v;
     };
+    const made = {};
     let n = 0;
     for (const [collectionName, colors] of Object.entries(job.colors)) {
         const c = collection(collectionName, ['Light', 'Dark']);
         for (const [name, [light, dark]] of Object.entries(colors)) {
             const group = name.split('/')[0];
-            put(c, name, 'COLOR', [rgba(light), rgba(dark)], group === 'text' ? ['TEXT_FILL', 'SHAPE_FILL'] : group === 'border' ? ['STROKE_COLOR', 'SHAPE_FILL', 'FRAME_FILL'] : ['FRAME_FILL', 'SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR']); n++;
+            made[name] = put(c, name, 'COLOR', [rgba(light), rgba(dark)], group === 'text' ? ['TEXT_FILL', 'SHAPE_FILL'] : group === 'border' ? ['STROKE_COLOR', 'SHAPE_FILL', 'FRAME_FILL'] : ['FRAME_FILL', 'SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR']); n++;
         }
     }
+    // Days and flat buttons have the colour of the menu they lie on: they follow it until someone draws them another one.
+    if (made['shell/calendar']) collection('Shell colors', ['Light', 'Dark']).modes.forEach(m => made['shell/calendar'].setValueForMode(m.modeId, figma.variables.createVariableAlias(made['shell/menu'])));
     const shape = collection('Shape', ['Default']);
     for (const [name, value] of Object.entries(job.radii)) { put(shape, name, 'FLOAT', [value], ['CORNER_RADIUS']); n++; }
     return n;

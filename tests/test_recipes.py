@@ -1,4 +1,5 @@
-"""The recipes of the skill are code that runs: each one is copied into the template, built, and looked at inside the Shell."""
+"""The recipes of the skill are code that runs: each one is copied into the template, built, and looked at inside the Shell:
+on the drawn screen, on a small laptop, and on a screen on its side with large text."""
 import importlib
 import re
 import shutil
@@ -46,14 +47,15 @@ def test_recipe(title, blocks, tmp_path, monkeypatch):
             code = file.read_text().split('[shell]')[0] + code
         file.write_text(code)
     monkeypatch.syspath_prepend(str(project / 'tools'))
-    ours = ('build', 'theme', 'desktop', 'sandbox', 'surfaces', 'shoot')
+    ours = ('build', 'theme', 'desktop', 'sandbox', 'surfaces', 'shoot', 'adapt')
     for module in ours:
         sys.modules.pop(module, None)
-    build, desktop, surfaces, shoot = (importlib.import_module(m) for m in ('build', 'desktop', 'surfaces', 'shoot'))
+    build, desktop, surfaces, shoot, adapt = (importlib.import_module(m) for m in ('build', 'desktop', 'surfaces', 'shoot', 'adapt'))
     opened, true = CHECKS[title]
     shots = REPO / 'tests/shots'
     shots.mkdir(exist_ok=True)
-    with desktop.Desktop(design=build.build(tmp_path / 'build')) as running:
+    design = build.build(tmp_path / 'build')
+    with desktop.Desktop(design=design) as running:
         for name in opened:
             files, errors = shoot.shoot(surfaces.Surfaces(running), name, tmp_path, schemes=('light',))
             shutil.move(files[0], shots / f'{title} {name}.png')
@@ -61,5 +63,12 @@ def test_recipe(title, blocks, tmp_path, monkeypatch):
         if opened[-1] not in ('lock', 'unlock'):
             surfaces.Surfaces(running).open(opened[-1])
         assert running.js(f'{STAGE} return {true};'), true
+    for case, how in {'small': adapt.CASES['small'][1], 'tall, large text': {**adapt.CASES['tall'][1], **adapt.CASES['large-text'][1]}}.items():
+        with desktop.Desktop(design=design, **how) as running:
+            for name in opened:
+                wrong = []
+                files, errors = shoot.shoot(surfaces.Surfaces(running), name, tmp_path, schemes=('light',), look=lambda: wrong.extend(adapt.misfits(running)))
+                shutil.move(files[0], shots / f'{title} {name} {case}.png')
+                assert not errors + wrong, case
     for module in ours:
         sys.modules.pop(module, None)

@@ -1,5 +1,6 @@
 """The project fits the Shell that is installed, and says so clearly when it does not."""
 import re
+import shutil
 
 import pytest
 
@@ -16,9 +17,14 @@ def test_the_style_sheets_are_plain_css(design):
             assert (build.ROOT / 'assets' / name).is_file(), f'{name} is not in assets/'
 
 
-def test_every_colour_has_a_light_and_a_dark_value():
-    for name, value in theme.tokens().items():
-        assert len(value) == 2 and all(re.fullmatch(r'#[0-9a-f]{6}([0-9a-f]{2})?', v) for v in value), name
+def test_a_mistake_is_named_with_its_file(monkeypatch, tmp_path):
+    (tmp_path / 'ui/design').mkdir(parents=True)
+    (tmp_path / 'ui/design/index.js').write_text("import St from 'gi://St';\nexport function enable( {\n}\n")
+    with pytest.raises(build.Changed, match=r'^shell/js/index\.js:\d: '):
+        build.check(tmp_path)
+    monkeypatch.setattr(theme, 'tokens', lambda: {'shell/menu': ['#ffffff', '#zz0000']})
+    with pytest.raises(build.Changed, match='design/tokens.json: shell/menu'):
+        build.check(tmp_path)
 
 
 def test_no_colour_of_ubuntu_is_missing():
@@ -43,6 +49,17 @@ def test_a_changed_colour_reaches_every_toolkit(monkeypatch):
     assert '--accent-bg-color: var(--accent-fill)' in theme.gtk4_css('')
     stock = theme.css_colour(theme.tokens('ubuntu')['accent/fill'][0])
     assert theme.gtk3_css(f'a {{ background-color: {stock}; color: {stock}; }}', '', 0).startswith(f'a {{ background-color: #112233; color: {stock}; }}')
+
+
+def test_an_edit_without_effect_is_reported(monkeypatch, tmp_path):
+    assert theme.without_effect() == []
+    shutil.copytree(theme.ROOT / 'shell/css', tmp_path / 'shell/css')
+    file = tmp_path / 'shell/css/11-quick-settings.css'
+    file.write_text(re.sub(r'(\.quick-toggle, \.quick-toggle-has-menu \{[^}]*?border-radius: )\w+', r'\g<1>5px', file.read_text()))
+    monkeypatch.setattr(theme, 'ROOT', tmp_path)
+    assert theme.without_effect() == ['No effect: 11-quick-settings.css .quick-toggle { border-radius: 5px } is set again in 17-ubuntu.css']
+    file.write_text('.mine { colour: red; margin-left: 2px; width: calc(1px + 2px); }')
+    assert [line.split(' { ')[1] for line in theme.without_effect()] == ['colour: red } the Shell knows no such property', 'width: calc(1px + 2px) } the Shell knows no calc()']
 
 
 def test_names_are_filled_everywhere():

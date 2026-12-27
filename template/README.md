@@ -39,8 +39,9 @@ sudo apt install python3-pil python3-pytest bubblewrap mutter-dev-bin libgio-2.0
 | `python3 tools/build.py` | Builds everything in `build/`. Stops with a clear message when a patch no longer fits the installed Shell |
 | `python3 tools/preview.py` | Your desktop in a window, with its own home folder. `--stock` shows Ubuntu |
 | `python3 tools/shoot.py [names]` | Pictures of the surfaces, light and dark, in `shots/`. `--list` prints the names, `--part` cuts out the menu or dialog, `--stock` shows Ubuntu, in `shots/stock/` |
+| `python3 tools/adapt.py [cases]` | The main surfaces on small, wide, tall, scaled and double screens, with large text, mirrored, in high contrast, with other settings and without battery or Wi-Fi. Lists what is off the screen or cut; pictures in `shots/adapt/`. `--list` prints the cases, `--stock` tries Ubuntu |
 | `python3 tools/compare.py drawing.png real.png out.png` | Drawing, result and difference side by side |
-| `python3 -m pytest` | Checks the build, the session, the package, and opens every surface looking for errors |
+| `python3 -m pytest` | Checks the build, the session, the package, opens every surface looking for errors, and repeats the main ones in the cases of `adapt.py` |
 | `python3 tools/package.py` | Makes the `.deb` in `dist/`, without administrator rights |
 
 ## How the tests see the interface
@@ -48,6 +49,9 @@ sudo apt install python3-pil python3-pytest bubblewrap mutter-dev-bin libgio-2.0
 `tools/desktop.py` starts the real GNOME Shell without a screen, inside a sandbox (bubblewrap) with an empty home folder, its own message buses and invented hardware: a battery, Wi-Fi, Bluetooth, sound devices. Your session, your settings, your sound and your files stay out of it, so the tests can run while you work.
 
 ```python
+import sys
+sys.path.insert(0, 'tools')                      # run it from the project's folder
+
 from desktop import Desktop
 from surfaces import Surfaces
 import build

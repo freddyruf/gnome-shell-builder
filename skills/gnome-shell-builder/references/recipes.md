@@ -4,6 +4,8 @@ Code that has been run on GNOME Shell 50. Each block starts with the file it bel
 
 Look for the cheapest level that does the job: **setting → token → CSS → `project.toml` → JavaScript → patch**. The further right, the more an Ubuntu update can break it.
 
+The numbers in the code are the ones of a drawing, never those of a screen: places come from `monitor`, sizes that hold text from the text. [`adapt.md`](adapt.md) says how to turn a drawing into such rules.
+
 - [Settings instead of code: dock, wallpaper, font, clock](#settings)
 - [Order of the top bar](#panel-order)
 - [Tall, floating or bottom top bar](#panel-shape)
@@ -43,6 +45,8 @@ button-layout='close,minimize,maximize:'
 
 `gsettings list-recursively org.gnome.shell.extensions.dash-to-dock` prints every option of the dock. `button-layout` puts the window buttons on the left.
 
+These are defaults, not decisions for life: whoever installs the session can still change them in Settings, and what they choose there must keep working. So style the dock for its four sides (`16-dock.css` has `.top`, `.right`, `.bottom` and `.left`), and never write a setting from JavaScript.
+
 A key that does not exist makes `glib-compile-schemas` skip it with a warning, not an error: when a setting has no effect, check its name first.
 
 ## Panel order
@@ -64,7 +68,7 @@ Height, margins and corners are CSS. The Shell measures the bar, so windows make
 ```css
 /* shell/css/10-panel.css */
 #panel {
-  height: 40px;
+  height: 2.73em; /* 40 px in the drawing, more with larger text */
   margin: 8px 12px 0 12px;
   border-radius: 20px;
 }
@@ -157,10 +161,11 @@ import St from 'gi://St';
 import * as Main from '../main.js';
 import {Dash} from '../dash.js';
 
-const HEIGHT = 72;
+const HEIGHT = 72;  // in the drawing, on a screen 1080 high
 
 export function dock() {
     const {layoutManager, overview} = Main;
+    const theme = St.ThemeContext.get_for_stage(global.stage);
     const dash = new Dash();
     const box = new St.Bin({name: 'dock', child: dash});
     layoutManager.addChrome(box, {affectsStruts: true, trackFullscreen: true});
@@ -169,11 +174,14 @@ export function dock() {
         const monitor = layoutManager.primaryMonitor;
         if (!monitor)
             return;
-        dash.setMaxSize(monitor.width, HEIGHT);
-        box.set_size(monitor.width, HEIGHT);
-        box.set_position(monitor.x, monitor.y + monitor.height - HEIGHT);
+        // The same height everywhere, but not more than its share of a low screen. The Dash picks the largest icons that fit in it.
+        const height = Math.round(Math.min(HEIGHT * theme.scale_factor, monitor.height * HEIGHT / 1080));
+        dash.setMaxSize(monitor.width, height);
+        box.set_size(monitor.width, height);
+        box.set_position(monitor.x, monitor.y + monitor.height - height);
     };
     layoutManager.connect('monitors-changed', place);
+    theme.connect('notify::scale-factor', place);
     place();
 
     // The grid button only changes its own state: opening the grid is the overview's job.
@@ -296,7 +304,7 @@ export function enable() {
 
 ## App grid
 
-The Shell fits as many icons as it can. To follow a design with a fixed number of columns, say it to the layout, which then picks the largest icon that fits. Distances are CSS: `.icon-grid { row-spacing; column-spacing }` and `.overview-tile` in `12-overview.css`.
+The Shell fits as many icons as it can. A drawing with 6 × 3 icons means "not more than this": a small or tall screen has room for fewer, and forcing the number there would cut the names. Distances are CSS: `.icon-grid { row-spacing; column-spacing }` and `.overview-tile` in `12-overview.css`.
 
 ```js
 // shell/js/index.js
@@ -304,8 +312,12 @@ import * as Main from '../main.js';
 
 export function enable() {
     const {layoutManager: grid} = Main.overview._overview.controls.appDisplay._grid;
-    grid._fixedCols = 6;
-    grid._fixedRows = 3;
+    const {adaptToSize} = grid;
+    grid.adaptToSize = function (width, height) {
+        adaptToSize.call(this, width, height);  // as many as fit
+        this.columns_per_page = Math.min(this.columns_per_page, 6);
+        this.rows_per_page = Math.min(this.rows_per_page, 3);
+    };
     // Open on the desktop after login, not on the overview.
     const {sessionMode, layoutManager} = Main;
     const {hasOverview} = sessionMode;
@@ -325,10 +337,15 @@ import {InjectionManager} from '../../extensions/extension.js';
 import {UnlockDialog} from '../unlockDialog.js';
 
 export function enable() {
-    // Clock and password on the left quarter of the lock screen.
-    new InjectionManager().overrideMethod(UnlockDialog.prototype, '_showClock', original => function (...args) {
+    new InjectionManager().overrideMethod(UnlockDialog.prototype, '_init', original => function (...args) {
         original.apply(this, args);
-        this._stack.translation_x = -Math.round(Main.layoutManager.primaryMonitor.width / 4);
+        // Clock and password a quarter of the screen to the left, but not over the edge when the screen is narrow or the text large.
+        const place = () => {
+            const {width} = Main.layoutManager.primaryMonitor, room = (width - this._stack.width) / 2;
+            this._stack.translation_x = -Math.round(Math.max(0, Math.min(width / 4, room)));
+        };
+        this._stack.connect('notify::width', place);
+        place();
     });
 }
 ```

@@ -6,7 +6,7 @@ You need these scripts only to correct the template or to move it to another ver
 
 ## Reading Ubuntu
 
-The computer must run the Ubuntu to be drawn. Captures run one at a time, and each waits until 2 GB of memory are free (`GSB_MEMORY=1500` lowers that).
+The computer must run the Ubuntu to be drawn. Besides what the code template asks for, the scripts need `sudo apt install python3-gi python3-cairo gir1.2-rsvg-2.0 squashfs-tools`. Captures run one at a time, and each waits until 2 GB of memory are free (`GSB_MEMORY=1500` lowers that). `fetch.sh` keeps what it downloads in `~/.cache/gsb` (`GSB_CACHE` names another folder), and the captures read it from there.
 
 ```bash
 cd figma/capture

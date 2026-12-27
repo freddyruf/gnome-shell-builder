@@ -26,7 +26,7 @@ St, the toolkit of the Shell, reads a small part of CSS. What it does not know i
 
 `outline`, `letter-spacing`, `text-shadow`, `font-feature-settings` and `border-image` work as in a browser. What St adds: `st-mix(a, b, 20%)`, `st-lighten()`, `st-darken()`, `st-transparentize()`, `-st-accent-color`, `icon-size`, `icon-shadow`, `-st-icon-style: symbolic`, `-st-natural-width`, `-st-hfade-offset` (a scrolled list that fades), `-arrow-rise`, `-barlevel-*`, `-slider-*`.
 
-`em` follows the font size of the element, which follows the user's text size. `px` follows the scale of the screen. Heights that contain text belong in `em`, or large text is cut.
+`em` follows the font size of the element, which follows the user's text size. `px` follows the scale of the screen. Heights that contain text belong in `em`, or large text is cut. On Ubuntu the size of a monitor in JavaScript already takes the scale into account: a 4K screen at 200 % is 1920 × 1080 there.
 
 Borders are drawn inside the size and `border-radius` cuts the background but not the children: a child in the corner needs a radius of its own, or `clip_to_allocation`.
 
@@ -70,7 +70,7 @@ Imports are relative to `ui/design/`: `'../main.js'` for `ui/main.js`, `'../../m
 
 - The test desktop shows a laptop: battery, Wi-Fi, two apps in the background. A computer without them shows fewer parts, so do not count on a fixed height.
 - Names, networks and notifications are invented and always the same. The clock is the real one, and the dock, the app grid and the search show the apps of this computer: differences there are not yours.
-- The picture is 1920 × 1080 at 100 %. Before you finish try a small and a scaled screen: `Desktop(design=…, size='1366x768')`, and `dconf=['[org/gnome/desktop/interface]', 'text-scaling-factor=1.25']`.
+- The picture is 1920 × 1080 at 100 %, with the default settings. `tools/adapt.py` shows the other screens and settings: see [`adapt.md`](adapt.md).
 - A black picture of the lock screen means that it was taken during the fade: wait, then take it again.
 
 ## What must keep working
@@ -81,5 +81,6 @@ A drawing shows how things look, not what people rely on. Whatever the change, c
 - the network and sound menus;
 - focus that you can see when moving with Tab and arrows;
 - text that is readable in light, dark and high contrast (high contrast stays Ubuntu's);
+- what the person chooses in Settings: accent, text size, side of the dock, clock, language;
 - notifications and dialogs that ask for a password, above everything else;
 - windows that do not end up under the dock or the bar.

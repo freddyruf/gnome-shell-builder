@@ -13,6 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'template/tools'))
 from desktop import Desktop  # noqa: E402
 
 CACHE = Path(os.environ.get('GSB_CACHE', Path.home() / '.cache/gsb'))
+if not (CACHE / 'layer').is_dir():
+    sys.exit(f'{CACHE} does not have the apps of Ubuntu yet: run figma/capture/fetch.sh first')
 BIN = '/home/user/bin'
 GRID = '''gnome-language-selector im-config net.nokyan.Resources nm-connection-editor org.freedesktop.IBus.Setup org.gnome.baobab org.gnome.Calculator
 org.gnome.Characters org.gnome.clocks org.gnome.DiskUtility org.gnome.font-viewer org.gnome.Logs org.gnome.Loupe org.gnome.Nautilus org.gnome.Papers

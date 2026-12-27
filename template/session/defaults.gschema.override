@@ -1,4 +1,5 @@
 # Default settings of your session. They do not touch the Ubuntu session.
+# Take away the # in front of a [group] and of the lines you want: with it they have no effect.
 # Files of the assets folder: file://@BUILD@/assets/picture.jpg
 
 #[org.gnome.desktop.background:@DESKTOP@]

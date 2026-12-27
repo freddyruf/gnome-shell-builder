@@ -14,6 +14,7 @@ from gi.repository import Gio, GLib
 V = GLib.Variant
 FD = 'org.freedesktop.'
 PROPS = FD + 'DBus.Properties'
+PLAIN = bool(os.environ.get('GSB_PLAIN'))  # a computer without battery, Wi-Fi, mobile network and Bluetooth
 
 
 class Bus:
@@ -165,16 +166,16 @@ def power(b):
             'Type': ('u', kind), 'PowerSupply': ('b', supply), 'HasHistory': ('b', False), 'HasStatistics': ('b', False), 'Online': ('b', False),
             'Energy': ('d', 34.0), 'EnergyEmpty': ('d', 0.0), 'EnergyFull': ('d', 50.0), 'EnergyFullDesign': ('d', 52.0), 'EnergyRate': ('d', 8.2),
             'Voltage': ('d', 11.6), 'ChargeCycles': ('i', 120), 'Luminosity': ('d', 0.0), 'TimeToEmpty': ('x', 14400), 'TimeToFull': ('x', 0),
-            'Percentage': ('d', level), 'Temperature': ('d', 30.0), 'IsPresent': ('b', True), 'State': ('u', state), 'IsRechargeable': ('b', True),
+            'Percentage': ('d', level), 'Temperature': ('d', 30.0), 'IsPresent': ('b', kind != 0), 'State': ('u', state), 'IsRechargeable': ('b', True),
             'Capacity': ('d', 96.0), 'Technology': ('u', 2), 'WarningLevel': ('u', 1), 'BatteryLevel': ('u', 1), 'IconName': ('s', icon),
             'ChargeStartThreshold': ('u', 75), 'ChargeEndThreshold': ('u', 80), 'ChargeThresholdEnabled': ('b', False),
             'ChargeThresholdSupported': ('b', True)}, {'Refresh': ('', '', None), 'EnableChargeThreshold': ('b', '', None)})
     device(battery, 2, 68.0, 2, 'Battery', True, 'battery-level-70-symbolic')
-    device(base + '/devices/DisplayDevice', 2, 68.0, 2, '', True, 'battery-level-70-symbolic')
+    device(base + '/devices/DisplayDevice', *((0, 0.0, 0) if PLAIN else (2, 68.0, 2)), '', not PLAIN, 'battery-level-70-symbolic')
     device(mains, 1, 0.0, 0, '', True, 'ac-adapter-symbolic')
     device(mouse, 5, 45.0, 2, 'Travel Mouse', False, 'input-mouse-symbolic')
-    b.add(base, face, {'DaemonVersion': ('s', '1.91'), 'OnBattery': ('b', True), 'LidIsClosed': ('b', False), 'LidIsPresent': ('b', True)}, {
-        'EnumerateDevices': ('', 'ao', lambda: ([battery, mains, mouse],)), 'GetCriticalAction': ('', 's', lambda: ('PowerOff',)),
+    b.add(base, face, {'DaemonVersion': ('s', '1.91'), 'OnBattery': ('b', not PLAIN), 'LidIsClosed': ('b', False), 'LidIsPresent': ('b', not PLAIN)}, {
+        'EnumerateDevices': ('', 'ao', lambda: ([] if PLAIN else [battery, mains, mouse],)), 'GetCriticalAction': ('', 's', lambda: ('PowerOff',)),
         'GetDisplayDevice': ('', 'o', lambda: (base + '/devices/DisplayDevice',))})
     profiles = [{'Profile': V('s', p), 'Driver': V('s', 'fake')} for p in ('power-saver', 'balanced', 'performance')]
     for path, name in ((base + '/PowerProfiles', face + '.PowerProfiles'), ('/net/hadess/PowerProfiles', 'net.hadess.PowerProfiles')):
@@ -264,11 +265,11 @@ def network(b):
     device(modem, 'cdc-wdm0', 8, 30, '/', [mobile], Udi=('s', '/org/freedesktop/ModemManager1/Modem/0'))
     b.add(modem, face + '.Device.Modem', {'ModemCapabilities': ('u', 8), 'CurrentCapabilities': ('u', 8), 'DeviceId': ('s', ''), 'OperatorCode': ('s', ''), 'Apn': ('s', '')})
 
-    everything = [wired, wifi, modem]
+    everything = [wired] if PLAIN else [wired, wifi, modem]
     b.add(base, face, {
         'Devices': ('ao', everything), 'AllDevices': ('ao', everything), 'Checkpoints': ('ao', []), 'NetworkingEnabled': ('b', True),
         'WirelessEnabled': ('b', True), 'WirelessHardwareEnabled': ('b', True), 'WwanEnabled': ('b', True), 'WwanHardwareEnabled': ('b', True),
-        'WimaxEnabled': ('b', False), 'WimaxHardwareEnabled': ('b', False), 'RadioFlags': ('u', 3), 'ActiveConnections': ('ao', active),
+        'WimaxEnabled': ('b', False), 'WimaxHardwareEnabled': ('b', False), 'RadioFlags': ('u', 3), 'ActiveConnections': ('ao', [on_wired] if PLAIN else active),
         'PrimaryConnection': ('o', on_wired), 'PrimaryConnectionType': ('s', '802-3-ethernet'), 'Metered': ('u', 4), 'ActivatingConnection': ('o', '/'),
         'Startup': ('b', False), 'Version': ('s', '1.56.0'), 'VersionInfo': ('au', [0x13800]), 'Capabilities': ('au', []), 'State': ('u', 70),
         'Connectivity': ('u', 4), 'ConnectivityCheckAvailable': ('b', True), 'ConnectivityCheckEnabled': ('b', True),
@@ -429,9 +430,9 @@ def radio(b):
     """Airplane mode lives on the session bus, where the settings daemon would put it."""
     face = 'org.gnome.SettingsDaemon.Rfkill'
     b.add('/org/gnome/SettingsDaemon/Rfkill', face, {n: ('b', v) for n, v in (
-        ('AirplaneMode', False), ('HardwareAirplaneMode', False), ('HasAirplaneMode', True), ('ShouldShowAirplaneMode', True), ('BluetoothAirplaneMode', False),
-        ('BluetoothHardwareAirplaneMode', False), ('BluetoothHasAirplaneMode', True), ('WwanAirplaneMode', False), ('WwanHardwareAirplaneMode', False),
-        ('WwanHasAirplaneMode', True))})
+        ('AirplaneMode', False), ('HardwareAirplaneMode', False), ('HasAirplaneMode', not PLAIN), ('ShouldShowAirplaneMode', not PLAIN), ('BluetoothAirplaneMode', False),
+        ('BluetoothHardwareAirplaneMode', False), ('BluetoothHasAirplaneMode', not PLAIN), ('WwanAirplaneMode', False), ('WwanHardwareAirplaneMode', False),
+        ('WwanHasAirplaneMode', not PLAIN))})
     b.add('/org/gnome/SettingsDaemon/Color', 'org.gnome.SettingsDaemon.Color', {
         'NightLightActive': ('b', False), 'DisabledUntilTomorrow': ('b', False), 'Temperature': ('u', 6500), 'Sunrise': ('d', 7.0), 'Sunset': ('d', 19.0)},
         {'NightLightPreview': ('u', '', None)})
@@ -441,7 +442,7 @@ def radio(b):
 def main(log, ready):
     warnings.simplefilter('ignore', DeprecationWarning)  # register_object is the only way from Python
     system = Bus(log)
-    for service in (session, users, power, network, mobile_broadband, bluetooth, disks, security_and_peripherals):
+    for service in (session, users, power, network, *(() if PLAIN else (mobile_broadband, bluetooth)), disks, security_and_peripherals):
         service(system)
     own = Bus(log)
     own.wire = Gio.bus_get_sync(Gio.BusType.SESSION)

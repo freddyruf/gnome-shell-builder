@@ -112,6 +112,8 @@ if (ASK.what === 'tokens') {
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     return {changed: Object.fromEntries(Object.entries(is).filter(([n, v]) => n in was && !same(v, was[n]))), new: Object.fromEntries(Object.entries(is).filter(([n]) => !(n in was))), removed: Object.keys(was).filter(n => !(n in is))};
 }
+const wrong = [ASK.page, ASK.from].find(name => name && !figma.root.children.some(p => p.name === name));
+if (wrong || !['pages', 'changes'].includes(ASK.what) || ASK.what === 'changes' && !ASK.page) return {error: wrong ? `There is no page "${wrong}"` : 'ASK is not one of the four questions above', pages: figma.root.children.map(p => p.name)};
 const result = {};
 const started = Date.now(), pages = figma.root.children.filter(p => ASK.what === 'pages' ? p.name !== 'Cover' : p.name === ASK.page);
 for (const page of pages.slice(Math.max(0, pages.findIndex(p => p.name === ASK.from)))) {

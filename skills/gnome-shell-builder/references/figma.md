@@ -40,9 +40,11 @@
 | `effect drop-shadow 0 2 8 1 #0000004d` | `box-shadow: 0 2px 8px 1px rgba(0, 0, 0, 0.3)` |
 | `width fill` | `x_expand: true` in JavaScript, not CSS |
 | `font Ubuntu Sans Bold 15` | `font-weight: bold; font-size: 11pt` (points = pixels × 0.75, rounded) |
-| `at 0 1048` on a screen | a place: see the recipes |
+| `at 0 1048` on a screen | a place on a screen of 1920 × 1080: turn it into a distance from an edge or the centre, see [`adapt.md`](adapt.md) |
 | `shape 1x9k2f` on page Icons | the icon was redrawn: export it |
 | `background picture 9f31c02a` | another picture: export it. On the component `Wallpaper` it is the wallpaper |
+
+| `background derived/e4e4e4-d34615` | a colour that Ubuntu computes from others, named after its light and dark value: it has no token, the state of the part gives it. When it is new in the drawing, write the two colours as `light-dark(#e4e4e4, #d34615)` |
 
 A component with many variants reports the same change many times. Read it as one: the rule goes on the class, and the states only get what is different in them.
 
@@ -60,13 +62,17 @@ The original values travel with the file when it is duplicated (File → Duplica
 
 `python3 tools/shoot.py --list` prints each surface with its title and page, and the title is the name of the frame in Figma. The drawing of a menu includes the whole screen, so it can be compared as it is.
 
+People often change one screen as an example and leave the others: the dock is at the bottom in `Desktop` and still on the left in `Quick settings`. The edited screen shows what is wanted, everywhere. Say so in `design/CHANGES.md`, and expect the untouched drawings to differ there when you compare. Ask only when two edited screens disagree.
+
 The three login screens belong to the drawing too. The build puts their look in a file that stays off until the person turns it on (`docs/install.md`, "Login screen"), so tell them.
+
+A frame called after a size, such as `Desktop · 1366 × 768`, is the same surface on another screen: see [`adapt.md`](adapt.md#when-the-drawing-shows-another-size).
 
 Frames are light or dark by the mode of their variables. To see the other style of a screen without touching the file, compare with the tokens: positions do not change between the two.
 
 ## Pictures and icons
 
-- **Icons.** Export the component of page Icons as SVG (`download_assets`), save it with the system's name in `icons/symbolic/` (one colour) or `icons/apps/`, `icons/places/`, `icons/mimetypes/`, `icons/devices/`. A symbolic icon must be made of filled shapes in one colour: the Shell recolours fills and drops strokes. In Figma, `Outline stroke` does that; if you cannot ask, convert the stroke yourself.
+- **Icons.** Export the component of page Icons as SVG (`download_assets`), take out the first `<rect>` when it has the colour of the page (Figma adds the canvas behind the icon, and the Shell would show a full square), save it with the system's name in `icons/symbolic/` (one colour) or `icons/apps/`, `icons/places/`, `icons/mimetypes/`, `icons/devices/`. A symbolic icon must be made of filled shapes in one colour: the Shell recolours fills and drops strokes. In Figma, `Outline stroke` does that; if you cannot ask, convert the stroke yourself.
 - **App logos** of other makers stay as they are, unless the person drew them on purpose.
 - **Textures and photos.** Export at 2×, as PNG or JPEG, in `assets/`. Ask where a photo comes from when the package will be shared: the package carries it to other people.
 - **Wallpaper.** The two pictures of the component `Wallpaper`, in `assets/`, then the lines that are ready in `session/defaults.gschema.override`.

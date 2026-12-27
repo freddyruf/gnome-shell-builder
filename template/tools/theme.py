@@ -133,6 +133,33 @@ def shell_css(scheme, values=None):
     return '\n'.join(resolve(f.read_text(), scheme, values) for f in sheets)
 
 
+def without_effect():
+    """What was edited in shell/css and does nothing: the Shell does not know it, or a later rule with the same selector sets it again.
+    shortcut: a value with a colour in it is not checked, because Yaru writes colours without names; compare the pictures."""
+    def beaten(css):
+        last = {}
+        for selectors, name, value, start in reversed(declarations(css)):
+            for one in selectors.split(','):
+                winner = last.setdefault((one.strip(), name), (value, start))
+                if winner[0] != value and 'var(' not in value and '!important' not in value and not colours(value):
+                    yield one.strip(), name, value, start, winner[1]
+    yaru = extract('Yaru/gnome-shell.css')
+    stock, library = {found[:3] for found in beaten(yaru)}, next(Path('/usr/lib/gnome-shell').glob('libst-*.so')).read_bytes()
+    known = {name for _, name, _, _ in declarations(yaru)}
+    css, starts = '', {}
+    for file in sorted((ROOT / 'shell/css').glob('*.css')):
+        starts[len(css)] = file.name
+        css += file.read_text() + '\n'
+
+    def sheet(at):
+        return starts[max(s for s in starts if s <= at)]
+    families = ('background-', 'border-', 'font-', 'margin-', 'padding-', 'text-', '-')
+    unknown = [(start, selectors, name, value, 'the Shell knows no calc()' if 'calc(' in value else 'the Shell knows no such property') for selectors, name, value, start in declarations(css)
+               if 'calc(' in value or name not in known and not name.startswith(families) and f'{name}\0'.encode() not in library]
+    again = [(start, one, name, value, f'is set again in {sheet(later)}') for one, name, value, start, later in beaten(css) if (one, name, value) not in stock]
+    return [f'No effect: {sheet(start)} {selector} {{ {name}: {value} }} {why}' for start, selector, name, value, why in sorted(unknown + again)]
+
+
 # --- Reading Ubuntu's stylesheet --------------------------------------------------------------------------------------
 
 # file → the comment that opens it in Yaru's stylesheet, in order: later rules win, so the order must stay.

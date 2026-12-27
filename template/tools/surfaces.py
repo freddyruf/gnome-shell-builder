@@ -17,6 +17,7 @@ const toggle = title => toggles().find(a => a.title?.includes(title));
 const openToggle = async title => { await openMenu(quick.menu); const t = toggle(title); if (!t?.menu) throw new Error(`no menu: ${title}, there are ${toggles().map(a => a.title ?? a.constructor.name)}`); await openMenu(t.menu); };
 // What a laptop shows that a computer without a screen does not have: brightness, keyboard light, apps without a window.
 const laptop = async () => {
+    if (GLib.getenv('GSB_PLAIN')) return;
     const [light] = quick._brightness.quickSettingsItems, [keys] = quick._backlight.quickSettingsItems, [apps] = quick._backgroundApps.quickSettingsItems;
     light._manager.disconnectObject(light);
     light.visible = true;
@@ -28,6 +29,13 @@ const laptop = async () => {
         ({app_id: new GLib.Variant('s', id), message: new GLib.Variant('s', message)}))};
     apps._sync();
     await until(() => quick._volumeOutput?._output?.visible, 2000).catch(() => {});
+};
+const showGrid = async () => {
+    Main.overview.showApps();
+    await until(() => !Main.overview.animationInProgress);
+    await sleep(500);
+    // Icons slide to a new place even when animations are off.
+    await until(() => !Main.overview._overview.controls.appDisplay._grid.get_children().some(icon => icon.get_transition('allocation')));
 };
 const windows = () => global.get_window_actors().map(a => a.meta_window).filter(w => w.window_type === Meta.WindowType.NORMAL);
 const notify = async (title, body, {app = null, icon = 'dialog-information-symbolic', actions = [], urgent = false, picture = null, name = null} = {}) => {
@@ -65,8 +73,8 @@ SURFACES = {
     # Desktop ---------------------------------------------------------------------------------------------------------
     'desktop': ('Desktop', 'Desktop and overview', '', None),
     'overview': ('Overview', 'Desktop and overview', "Main.overview.show(); await until(() => Main.overview._shown && !Main.overview.animationInProgress); const preview = () => find(a => a.constructor.name.includes('WindowPreview')); await until(preview); preview().showOverlay(false); await sleep(200)", None),
-    'app-grid': ('App grid', 'Desktop and overview', "Main.overview.showApps(); await until(() => !Main.overview.animationInProgress); await sleep(500)", None),
-    'app-folder': ('App folder', 'Desktop and overview', '''Main.overview.showApps(); await until(() => !Main.overview.animationInProgress); await sleep(500);
+    'app-grid': ('App grid', 'Desktop and overview', "await showGrid()", None),
+    'app-folder': ('App folder', 'Desktop and overview', '''await showGrid();
         const folder = Main.overview._overview.controls._appDisplay._folderIcons[0]; folder.open(); await sleep(500)''', None),
     'search': ('Search results', 'Desktop and overview', '''Main.overview.show(); await until(() => !Main.overview.animationInProgress);
         Main.overview.searchEntry.set_text('ca'); await sleep(1500)''', None),

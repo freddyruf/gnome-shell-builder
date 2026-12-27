@@ -107,7 +107,8 @@ The tests run the real GNOME Shell where nobody sees it: no window, an empty hom
 
 ```bash
 python3 tools/shoot.py quick-settings    # two pictures in shots/
-python3 -m pytest                        # everything, about 7 minutes
+python3 tools/adapt.py                   # other screens, large text, right to left, other settings
+python3 -m pytest                        # everything, 10 to 15 minutes
 python3 tools/package.py                 # the .deb, without administrator rights
 ```
 
@@ -117,13 +118,16 @@ If an Ubuntu update breaks one of your changes to the Shell's code, the session 
 
 It asks Figma only for what differs from the original, instead of looking at 462 screens. It writes the list of changes in `design/CHANGES.md`, picks the simplest place for each one, builds, and compares the photographs with the drawing. What GNOME cannot do is reported as not possible.
 
+The drawing is one screen of 1920 × 1080, and the desktop is for any computer. The skill turns measures into rules ("at the bottom, as wide as the screen") and tries the result in ten cases: small, wide, tall, 4K and double screens, large text, Arabic and Hebrew direction, high contrast, other choices in Settings, a computer without battery and Wi-Fi.
+
 It does not install the package, and it leaves your running session alone.
 
 ## Status
 
 This is version 0.1.
 
-- The parts have been tested one by one: 88 tests of the code template and 11 of the skill's code recipes. **The skill has not yet been used on a whole project, from a finished drawing to an installed desktop.** If you try, [tell me how it went](https://github.com/freddyruf/gnome-shell-builder/issues).
+- The code template has 99 tests, and the recipes and tools another 13.
+- The skill has been tried on a small redesign: new colours, square buttons, a redrawn icon, the clock on the left, the dock at the bottom. With this version Claude Opus built all of it, except a change inside Files that GNOME does not allow. Two runs of an earlier version with a smaller model, Claude Haiku, got the colours right and missed other changes, so the tools now report edits without effect, and the skill asks to see each change in the picture. **Nobody has yet used it on the redesign of a whole desktop.** If you try, [tell me how it went](https://github.com/freddyruf/gnome-shell-builder/issues).
 - The contents of the package and the scripts that start the session are checked by the tests. A real installation followed by a real login has not been tried. Keep Ubuntu's session: it is the way back.
 - Only Ubuntu 26.04 with GNOME Shell 50 is supported.
 - Figma limits how often Claude can read a file, and on free accounts the limit was 20 calls a month in December 2026. Check [the current numbers](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/) before you start.

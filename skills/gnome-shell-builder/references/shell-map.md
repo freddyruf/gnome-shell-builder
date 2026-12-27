@@ -55,7 +55,7 @@ Figma: Shell · Panel menus.
 
 | Component | Selector | Sheets | Code | Surface |
 |---|---|---|---|---|
-| Quick Toggle | `.quick-toggle` | 11, 17 | `quickSettings.js` QuickToggle; one file per item in `status/` | quick-settings |
+| Quick Toggle | `.quick-toggle`. The battery button has this class too: `.quick-settings-system-item .power-item` gives it back its own look | 11, 17 | `quickSettings.js` QuickToggle; one file per item in `status/` | quick-settings |
 | Quick Toggle with Menu | `.quick-toggle-has-menu` | 11, 17 | QuickMenuToggle | quick-settings |
 | Quick Slider | `.quick-slider` | 11 | QuickSlider; `slider.js`, `.slider` in 03 | quick-settings |
 | Round Icon Button | `.icon-button` | 03, 11, 17 | `status/system.js` | quick-settings |
@@ -134,7 +134,8 @@ Each dialog has a class of its own: `.end-session-dialog`, `.run-dialog`, `.prom
 | Screenshot Panel | `.screenshot-ui-panel` | 09 | `screenshot.js` ScreenshotUI | screenshot |
 | Screenshot Kind | `.screenshot-ui-type-button` | 09, 17 | IconLabelButton | screenshot |
 | Screenshot Shutter | `.screenshot-ui-capture-button` | 09 | the circle is `.screenshot-ui-capture-button-circle` | screenshot, screenshot-record |
-| Screenshot Switch, Pointer, Close | `.screenshot-ui-shot-cast-button`, `.screenshot-ui-show-pointer-button`, `.screenshot-ui-close-button` | 09 | | screenshot |
+| Screenshot Pointer | `.screenshot-ui-show-pointer-button` | 02, 03 | | screenshot |
+| Screenshot Switch, Close | `.screenshot-ui-shot-cast-button`, `.screenshot-ui-close-button` | 09, 12 | | screenshot |
 | Key | `.keyboard-key` | 13 | `keyboard.js` Key | keyboard |
 | Candidate | `.candidate-box` | 06; the panel is `.candidate-popup-content` in 04 | `ibusCandidatePopup.js` | candidates |
 

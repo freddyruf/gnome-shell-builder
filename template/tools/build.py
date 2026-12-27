@@ -28,7 +28,13 @@ ICON_SIZES = [f'{n}x{n}{scale}' for n in (16, 24, 32, 48, 256) for scale in ('',
 
 
 class Changed(Exception):
-    """The installed Shell is not the one this project was written for."""
+    """The project does not fit the installed Shell, or has a mistake in it."""
+
+
+# The Shell would only say this when it does not start.
+SYNTAX = """for (const file of ARGV)
+    try { Reflect.parse(new TextDecoder().decode(imports.gi.GLib.file_get_contents(file)[1]), {target: 'module'}); }
+    catch (e) { print(`${file}:${e.lineNumber}: ${e.message}`); }"""
 
 
 @functools.cache
@@ -84,6 +90,15 @@ def patched(name, source, changes):
 
 def patches():
     return runpy.run_path(str(ROOT / 'shell/patches.py'))
+
+
+def check(overlay):
+    for name, value in theme.tokens().items():
+        if not (isinstance(value, list) and len(value) == 2 and all(re.fullmatch(r'#([0-9a-fA-F]{2}){3,4}', str(v)) for v in value)):
+            raise Changed(f'design/tokens.json: {name} is {json.dumps(value)}, not two colours like "#1f5fa8", light and dark')
+    result = subprocess.run(['gjs', '-c', SYNTAX, *sorted(overlay.rglob('*.js'))], capture_output=True, text=True, check=True)
+    if mistakes := result.stdout.replace(f'{overlay}/ui/design/', 'shell/js/').replace(f'{overlay}/', 'after shell/patches.py, ').strip():
+        raise Changed(mistakes)
 
 
 def shell_files(overlay):
@@ -172,6 +187,7 @@ def build(out):
     shutil.rmtree(out, ignore_errors=True)
     overlay, share = out / 'overlay', out / 'share'
     shell_files(overlay)
+    check(overlay)
     shell_data(share)
     icons(share)
     gtk3(share)
@@ -203,6 +219,6 @@ def variables(out):
 
 if __name__ == '__main__':
     try:
-        print(build(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'build'))
+        print(build(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'build'), *theme.without_effect(), sep='\n')
     except Changed as problem:
         sys.exit(f'Not built: {problem}')

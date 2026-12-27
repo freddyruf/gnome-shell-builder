@@ -92,6 +92,8 @@ def write(out, name, data, run):
 
 if __name__ == '__main__':
     gallery, out = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[2])
+    if 'type' not in gallery:
+        sys.exit(f'{sys.argv[1]} has only the widgets of the Shell: run capture/gallery.py on it first')
     out.mkdir(exist_ok=True)
     styles = {k: {'name': v, 'line': round(1.4 * float(k.split('|')[1]), 1) if k.endswith('lines') else LINE(float(k.split('|')[1]))} for k, v in type_styles(gallery).items()}
     names, colours, built, shadows = {k: v['name'] for k, v in styles.items()}, {}, {}, {}
