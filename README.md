@@ -4,11 +4,11 @@
 
 # GNOME Shell Builder
 
-**Redraw Ubuntu in Figma. Get back a desktop you can install.**
+**Draw or describe your desktop. Get back one you can install.**
 
 ![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04-e95420) ![GNOME Shell 50](https://img.shields.io/badge/GNOME_Shell-50-4a86cf) ![Licence GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-1d1d1b)
 
-[Figma template](https://www.figma.com/design/VMaZqrMGUSRbVwFIKhNO9Y) · [Code template](template) · [Skill for Claude](skills/gnome-shell-builder/SKILL.md) · [An example](https://github.com/freddyruf/The-Frentani-GNOME)
+[Figma template](https://www.figma.com/design/VMaZqrMGUSRbVwFIKhNO9Y) · [Code template](template) · [Skill for AI agents](skills/gnome-shell-builder/SKILL.md) · [An example](https://github.com/freddyruf/The-Frentani-GNOME)
 
 </div>
 
@@ -22,23 +22,25 @@
 
 <p align="center"><sub>How far a redesign can go: <a href="https://github.com/freddyruf/The-Frentani-GNOME">The Frentani GNOME</a>, the desktop this project comes from. It was built by hand, before these tools.</sub></p>
 
-Changing the look of GNOME usually means reading the Shell's source, guessing which of its style rules draws the thing in front of you, and logging out to see if you were right. Here you start from a drawing of the whole desktop, change it with the mouse, and hand it to Claude together with a project that already builds, tests and packages a session.
+Changing the look of GNOME usually means reading the Shell's source, guessing which of its style rules draws the thing in front of you, and logging out to see if you were right. Here you show an AI coding agent the desktop you want (pictures, a PDF, an SVG, a description, or the Figma drawing of the whole desktop that comes with this project) together with a project that already builds, tests and packages a session.
 
 ## Three parts
 
 | | What it is | What you do with it |
 |---|---|---|
-| **1. Figma template** | Ubuntu 26.04 redrawn: the Shell, every page of Settings and 33 apps | Duplicate it and change what you want |
+| **1. Figma template** (optional) | Ubuntu 26.04 redrawn: the Shell, every page of Settings and 33 apps | Duplicate it and change what you want |
 | **2. Code template** | A project that builds a second desktop session, identical to Ubuntu until you edit it | Copy the folder; it holds your desktop |
-| **3. Skill** | Instructions and scripts for Claude Code | Give it the first two: it applies the drawing to the project and makes the `.deb` |
+| **3. Skill** | Instructions and scripts for an AI coding agent | Give it your design and the project: it builds the design and makes the `.deb` |
 
 The three use the same names. The colour `shell/menu` in Figma is `shell/menu` in `design/tokens.json` and `var(--shell-menu)` in the style sheets, so a change in the drawing leads to one place in the code.
 
 ## Quick start
 
-You need Ubuntu 26.04 with GNOME Shell 50, a Figma account and [Claude Code](https://code.claude.com/docs).
+You need Ubuntu 26.04 with GNOME Shell 50 and an AI coding agent that can run commands and look at pictures.
 
-**1. Duplicate the drawing.** Open the [Figma template](https://www.figma.com/design/VMaZqrMGUSRbVwFIKhNO9Y), then *Duplicate to your drafts* from the menu next to the file name. Change the variables in `Foundations` first: one edit there recolours every screen.
+Your design can be anything: screenshots or mockups (jpg, png, pdf, svg), a sketch, or a few sentences. The agent reproduces a finished design as closely as GNOME allows, and proposes what a sketch leaves open. **With your own files or words, skip steps 1 and 3.**
+
+**1. Duplicate the drawing** (Figma road). Open the [Figma template](https://www.figma.com/design/VMaZqrMGUSRbVwFIKhNO9Y), then *Duplicate to your drafts* from the menu next to the file name. Change the variables in `Foundations` first: one edit there recolours every screen.
 
 **2. Copy the project.**
 
@@ -50,7 +52,18 @@ sudo apt install python3-pil python3-pytest bubblewrap mutter-dev-bin libgio-2.0
 
 `python3 tools/preview.py`, run inside `my-desktop`, opens the desktop in a window.
 
-**3. Install the skill and connect Figma.** In a terminal:
+**3. Connect Figma to your agent.** Add Figma's MCP server, `https://mcp.figma.com/mcp`, and sign in. [Figma's guide](https://developers.figma.com/docs/figma-mcp-server/) says which agents it accepts and how to add it to each.
+
+**4. Give your agent the skill.** It is a folder, [`skills/gnome-shell-builder`](skills/gnome-shell-builder), in the `SKILL.md` format. Put it where your agent looks for skills, or simply ask, with the agent opened in `my-desktop`:
+
+> Read ../gnome-shell-builder/skills/gnome-shell-builder/SKILL.md and follow it. Build the desktop in ~/my-mockups/*.pdf and make the package.
+
+or `… the desktop I drew in https://www.figma.com/design/…`.
+
+<details>
+<summary>With Claude Code</summary>
+
+In a terminal:
 
 ```bash
 claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp
@@ -67,6 +80,8 @@ Then in Claude Code, opened in `my-desktop`:
 Sign in to Figma from `/mcp`, then ask:
 
 > Build the desktop I drew in https://www.figma.com/design/… and make the package.
+
+</details>
 
 The package adds an entry to the login screen. Ubuntu's own session stays where it was, and [`install.md`](template/docs/install.md) explains how to go back or remove yours.
 
@@ -119,7 +134,7 @@ If an Ubuntu update breaks one of your changes to the Shell's code, the session 
 
 ## The skill
 
-It asks Figma only for what differs from the original, instead of looking at 462 screens. It writes the list of changes in `design/CHANGES.md`, picks the simplest place for each one, builds, and compares the photographs with the drawing. What GNOME cannot do is reported as not possible.
+It is written to spend few tokens: from the Figma template it reads only what differs from the original, instead of looking at 462 screens, installs tested code with one command instead of having the agent read and retype it, and checks many pictures as one. It writes the list of changes in `design/CHANGES.md`, picks the simplest place for each one, builds, and compares the photographs with the drawing. A part drawn from scratch, such as a new control centre or dock, is built on top of the Shell's own controls, so that Wi-Fi, sound and passwords go on working. What GNOME cannot do is reported as not possible.
 
 The drawing is one screen of 1920 × 1080, and the desktop is for any computer. The skill turns measures into rules ("at the bottom, as wide as the screen") and tries the result in ten cases: small, wide, tall, 4K and double screens, large text, Arabic and Hebrew direction, high contrast, other choices in Settings, a computer without battery and Wi-Fi.
 
@@ -129,11 +144,12 @@ It does not install the package, and it leaves your running session alone.
 
 This is version 0.1.
 
-- The code template has 99 tests, and the recipes and tools another 13.
+- Starting from your own pictures, PDF, SVG or words is new and has not been tried on a whole design; the Figma road is the tested one.
+- The skill has been tried with Claude only. Nothing in it is specific to Claude, but other agents are untested.
 - The skill has been tried on a small redesign: new colours, square buttons, a redrawn icon, the clock on the left, the dock at the bottom. With this version Claude Opus built all of it, except a change inside Files that GNOME does not allow. Two runs of an earlier version with a smaller model, Claude Haiku, got the colours right and missed other changes, so the tools now report edits without effect, and the skill asks to see each change in the picture. **Nobody has yet used it on the redesign of a whole desktop.** If you try, [tell me how it went](https://github.com/freddyruf/gnome-shell-builder/issues).
 - The contents of the package and the scripts that start the session are checked by the tests. A real installation followed by a real login has not been tried. Keep Ubuntu's session: it is the way back.
 - Only Ubuntu 26.04 with GNOME Shell 50 is supported.
-- Figma limits how often Claude can read a file, and on free accounts the limit was 20 calls a month in December 2026. Check [the current numbers](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/) before you start.
+- Figma limits how often an agent can read a file, and on free accounts the limit was 20 calls a month in December 2026. Check [the current numbers](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/) before you start.
 - The layout inside an app belongs to the app. You can change its colours, corners, spacing and icons, not where its buttons are.
 
 ## An example

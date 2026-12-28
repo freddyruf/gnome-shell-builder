@@ -4,18 +4,19 @@
 
 Open an issue with the name of the screen in Figma or of the surface (`python3 tools/shoot.py --list`), a picture, and the output of `gnome-shell --version`. Check that the picture shows nothing private.
 
-If you used the skill, `design/CHANGES.md` and the message that Claude gave you help a lot, even when everything worked: nobody has yet reported a whole desktop done with it.
+If you used the skill, `design/CHANGES.md` and the message that your agent gave you help a lot, even when everything worked: nobody has yet reported a whole desktop done with it.
 
 ## A change to the code
 
 ```bash
 cd template && python3 -m pytest     # 10 to 15 minutes
-cd .. && python3 -m pytest tests     # the code recipes of the skill, about 15 minutes
+cd .. && python3 -m pytest tests     # the recipes and scripts of the skill, about 15 minutes
 ```
 
 - The untouched template must look exactly like Ubuntu.
 - The tests must not reach the real session, settings, sound or files of whoever runs them. Use `tools/desktop.py`, which has its own.
-- A new recipe in `skills/gnome-shell-builder/references/recipes.md` needs a line in `CHECKS`, in `tests/test_recipes.py`.
+- A new recipe in `skills/gnome-shell-builder/references/recipes.md` or `rebuild.md` needs a line in `CHECKS`, in `tests/test_recipes.py`.
+- After a change to `read-figma.js`, run `build-reader.sh` next to it.
 - Nothing may depend on the screen, the settings or the apps of one computer: `tools/adapt.py` must still say `fits` in every case, with and without `--stock`.
 - The names of colours, components and surfaces are shared by Figma, the code and the skill. Renaming one means renaming it in all three.
 

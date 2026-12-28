@@ -12,7 +12,7 @@ const quick = Main.panel.statusArea.quickSettings, dates = Main.panel.statusArea
 const component = name => Main.componentManager._ensureComponent(name);
 const top = () => Main.layoutManager.modalDialogGroup.get_children().filter(a => a.visible).at(-1);
 const openMenu = async menu => { if (menu === quick.menu) await laptop(); menu.open(); await until(() => menu.isOpen); await sleep(250); };
-const toggles = () => quick.menu._grid.get_children().filter(a => a.visible);
+const toggles = () => Object.values(quick).flatMap(indicator => indicator?.quickSettingsItems ?? []).filter(a => a.visible);
 const toggle = title => toggles().find(a => a.title?.includes(title));
 const openToggle = async title => { await openMenu(quick.menu); const t = toggle(title); if (!t?.menu) throw new Error(`no menu: ${title}, there are ${toggles().map(a => a.title ?? a.constructor.name)}`); await openMenu(t.menu); };
 // What a laptop shows that a computer without a screen does not have: brightness, keyboard light, apps without a window.
@@ -37,6 +37,8 @@ const showGrid = async () => {
     // Icons slide to a new place even when animations are off.
     await until(() => !Main.overview._overview.controls.appDisplay._grid.get_children().some(icon => icon.get_transition('allocation')));
 };
+// Near the right edge, away from a dock at the bottom: nothing is under the pointer there. `by` makes it a real movement.
+const rest = (by = 0) => { const m = Main.layoutManager.primaryMonitor; return input.move(m.x + m.width - 20 - by, m.y + Math.round(m.height * 5 / 6) - 2 * by); };
 const windows = () => global.get_window_actors().map(a => a.meta_window).filter(w => w.window_type === Meta.WindowType.NORMAL);
 const notify = async (title, body, {app = null, icon = 'dialog-information-symbolic', actions = [], urgent = false, picture = null, name = null} = {}) => {
     const {Source, Notification, Urgency} = await load('ui/messageTray');
@@ -224,7 +226,7 @@ class Surfaces:
             if name == 'lock-notifications':
                 self.js("await notify('Grace Hopper', 'Are you coming tonight?', {app: app('org.gnome.Nautilus')}); await notify('Backup complete', 'Today, 09:30', {name: 'Backups', icon: 'drive-harddisk-symbolic'}); await sleep(200)")
             self.js('''const s = Main.screenShield; s.lock(false); await until(() => Main.sessionMode.isLocked); await sleep(500);
-                await input.move(1890, 880); await until(() => !s._shortLightbox.visible && !s._longLightbox.visible, 1500).catch(() => s._onUserBecameActive()); await sleep(900)''')
+                await rest(10); await until(() => !s._shortLightbox.visible && !s._longLightbox.visible, 1500).catch(() => s._onUserBecameActive()); await sleep(900)''')
             self.js(LOCK[name] or 'return 0')
         elif code:
             self.js((LOGIN if name.startswith('login') else '') + code)
@@ -244,8 +246,8 @@ class Surfaces:
             for (const a of Main.uiGroup.get_children().filter(a => a.visible && a.constructor.name.includes('BoxPointer'))) a._delegate?.close?.(0) ?? a.hide();
             global.window_manager.emit('hide-tile-preview'); Main.uiGroup.get_children().filter(a => a.has_style_class_name?.('dash-label')).forEach(a => a.hide());
             Main.osdWindowManager._osdWindows.forEach(w => w.visible && w._hide()); Main.uiGroup.get_children().filter(a => a.constructor.name.includes('Switcher')).forEach(a => a.destroy());
-            await input.move(1900, 900); await until(() => !Main.osdWindowManager._osdWindows.some(w => w.visible) && !Main.overview.visible && !Main.sessionMode.isLocked && !windows().length); await sleep(300)''')
-        left = self.js('return [...Main.uiGroup.get_children(), ...Main.layoutManager.modalDialogGroup.get_children()].filter(a => a.visible && a.opacity && a.name !== "dashtodockContainer").map(a => `${a.constructor.name} ${a.style_class ?? a.name ?? ""}`)')
+            await rest(); await until(() => !Main.osdWindowManager._osdWindows.some(w => w.visible) && !Main.overview.visible && !Main.sessionMode.isLocked && !windows().length); await sleep(300)''')
+        left = self.js('return [...Main.uiGroup.get_children(), ...Main.layoutManager.modalDialogGroup.get_children()].filter(a => a.visible && a.opacity && a.name !== "dashtodockContainer" && (a.width || a.height || a.get_n_children())).map(a => `${a.constructor.name} ${a.style_class ?? a.name ?? ""}`)')
         if self.empty is None:
             self.empty = set(left)
         elif stays := set(left) - self.empty:

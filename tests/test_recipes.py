@@ -1,15 +1,16 @@
 """The recipes of the skill are code that runs: each one is copied into the template, built, and looked at inside the Shell:
 on the drawn screen, on a small laptop, and on a screen on its side with large text."""
 import importlib
-import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-RECIPES = REPO / 'skills/gnome-shell-builder/references/recipes.md'
+sys.path.insert(0, str(REPO / 'skills/gnome-shell-builder/scripts'))
+import apply  # noqa: E402
 STAGE = 'const at = actor => { const [x, y] = actor.get_transformed_position(), [w, h] = actor.get_transformed_size(); return {x, y, w, h}; };'
 # Recipe → surfaces to open, and what must be true on the desktop.
 CHECKS = {
@@ -23,29 +24,24 @@ CHECKS = {
     'App grid': (['app-grid', 'overview'], 'Main.overview._overview.controls.appDisplay._grid.layoutManager.columnsPerPage === 6'),
     'Created later': (['lock', 'unlock'], 'true'),
     'Pictures': (['desktop'], "Main.panel.get_theme_node().get_background_image() !== null"),
+    'Control centre': (['quick-settings', 'quick-wifi', 'quick-output', 'quick-background-apps', 'quick-power'], "!Main.panel.statusArea.quickSettings.menu._grid.visible && find('.cc-page').visible"),
+    'Dock from nothing': (['desktop', 'overview', 'app-grid', 'app-menu'], "find('.dock-second') !== null && !find('dashtodockBox') && !Main.overview.dash.visible"),
+    'Volume display': (['osd-volume', 'osd-device', 'osd-text'], '!Main.osdWindowManager._osdWindows[0].marks.visible'),
+    'Calendar in one column': (['date-menu', 'date-menu-full', 'date-menu-group'], "at(find('.calendar')).y < at(find('.message-list')).y && at(find('.message-list')).y < at(find('.datemenu-displays-section')).y"),
+    'Fixed composition': (['desktop'], "Main.panel.statusArea.radio.menu.box.get_first_child().width === 520"),
     'Patch': (['app-grid'], "(await load('ui/overviewControls')).SMALL_WORKSPACE_RATIO === 0.10"),
 }
 
 
-def recipes():
-    text = RECIPES.read_text()
-    for part in re.split(r'^## ', text, flags=re.M)[1:]:
-        yield part.split('\n')[0], re.findall(r'^```\w+\n(?:// |# |/\* )([\w./-]+)(?: \*/)?\n(.*?)^```$', part, flags=re.M | re.S)
-
-
-@pytest.mark.parametrize('title, blocks', [pytest.param(*r, id=r[0].replace(' ', '-').lower()) for r in recipes()])
-def test_recipe(title, blocks, tmp_path, monkeypatch):
+@pytest.mark.parametrize('title', [pytest.param(r, id=r.replace(' ', '-').lower()) for r in apply.RECIPES])
+def test_recipe(title, tmp_path, monkeypatch):
     project = tmp_path / 'project'
     shutil.copytree(REPO / 'template', project, ignore=shutil.ignore_patterns('build', 'dist', 'shots', '__pycache__', '.pytest_cache'))
     if title == 'Pictures':
         (project / 'assets/wood.png').write_bytes((REPO / 'tests/wood.png').read_bytes())
-    for name, code in blocks:
-        file = project / name
-        if file.suffix == '.css':
-            code = file.read_text() + code
-        elif file.suffix == '.toml':
-            code = file.read_text().split('[shell]')[0] + code
-        file.write_text(code)
+    for name in apply.apply(title, project):
+        if name.startswith('tests/'):  # a recipe with a test of its own
+            subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', f'--basetemp={tmp_path}/own', name], cwd=project, check=True)
     monkeypatch.syspath_prepend(str(project / 'tools'))
     ours = ('build', 'theme', 'desktop', 'sandbox', 'surfaces', 'shoot', 'adapt')
     for module in ours:

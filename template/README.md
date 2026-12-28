@@ -41,6 +41,7 @@ sudo apt install python3-pil python3-pytest bubblewrap mutter-dev-bin libgio-2.0
 | `python3 tools/shoot.py [names]` | Pictures of the surfaces, light and dark, in `shots/`. `--list` prints the names, `--part` cuts out the menu or dialog, `--stock` shows Ubuntu, in `shots/stock/` |
 | `python3 tools/adapt.py [cases]` | The main surfaces on small, wide, tall, scaled and double screens, with large text, mirrored, in high contrast, with other settings and without battery or Wi-Fi. Lists what is off the screen or cut; pictures in `shots/adapt/`. `--list` prints the cases, `--stock` tries Ubuntu |
 | `python3 tools/compare.py drawing.png real.png out.png` | Drawing, result and difference side by side |
+| `python3 tools/sheet.py shots/*-light.png` | Many pictures in one, to look at them at once |
 | `python3 -m pytest` | Checks the build, the session, the package, opens every surface looking for errors, and repeats the main ones in the cases of `adapt.py` |
 | `python3 tools/package.py` | Makes the `.deb` in `dist/`, without administrator rights |
 

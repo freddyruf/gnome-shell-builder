@@ -146,6 +146,8 @@ export function enable() {
 
 ## Own dock
 
+For a dock that shares nothing with Ubuntu's (blocks, sides, drag and drop) see [rebuild](rebuild.md#dock-from-nothing).
+
 Try the settings above and `shell/css/16-dock.css` first. Write your own only when the design does something Ubuntu's dock cannot, such as sitting inside the top bar. Start from the Shell's `Dash`: favourites, drag and drop, menus, running dots and labels are already in it.
 
 ```toml

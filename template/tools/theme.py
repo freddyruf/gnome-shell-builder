@@ -144,7 +144,9 @@ def without_effect():
                 if winner[0] != value and 'var(' not in value and '!important' not in value and not colours(value):
                     yield one.strip(), name, value, start, winner[1]
     yaru = extract('Yaru/gnome-shell.css')
-    stock, library = {found[:3] for found in beaten(yaru)}, next(Path('/usr/lib/gnome-shell').glob('libst-*.so')).read_bytes()
+    # A line that Ubuntu has, overridden by a later one, is not an edit that failed.
+    stock = {(one.strip(), name, value) for selectors, name, value, _ in declarations(yaru) for one in selectors.split(',')}
+    library = next(Path('/usr/lib/gnome-shell').glob('libst-*.so')).read_bytes()
     known = {name for _, name, _, _ in declarations(yaru)}
     css, starts = '', {}
     for file in sorted((ROOT / 'shell/css').glob('*.css')):

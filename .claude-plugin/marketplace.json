@@ -10,7 +10,7 @@
     {
       "name": "gnome-shell-builder",
       "source": "./",
-      "description": "Turns a GNOME desktop drawn in Figma into an installable Ubuntu session."
+      "description": "Turns a GNOME desktop design (pictures, pdf, svg, words or Figma) into an installable Ubuntu session."
     }
   ]
 }

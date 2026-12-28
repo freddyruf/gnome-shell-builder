@@ -1,7 +1,8 @@
-// Reads a copy of the GNOME Shell Builder template. Set ASK, then pass this whole file as `code` to use_figma. It writes nothing.
+// Reads a copy of the GNOME Shell Builder template; it writes nothing. This is the source: agents send read-figma.min.js (see build-reader.sh),
+// with one line in front of it: const ASK = {what: 'pages'};
 //   {what: 'tokens'}                       colours, sizes, text styles and shadows that differ from Ubuntu's
 //   {what: 'changes', page: 'Shell · Panel menus'} what was edited on a page, layer by layer; a page of components works too
-//   {what: 'pages'}                        which pages were edited, and what on them. When it stops half-way it says how to go on: {what: 'pages', from: 'Files'}
+//   {what: 'pages'}                        the tokens that changed, and which pages were edited, and what on them. When it stops half-way it says how to go on: {what: 'pages', from: 'Files'}
 //   {what: 'node', id: '12:34'}            one layer and what is inside it, in the words of CSS
 const ASK = {what: 'pages'};
 
@@ -106,15 +107,20 @@ if (ASK.what === 'node') {
     const node = await figma.getNodeByIdAsync(ASK.id);
     return node ? short((await layers(node)).map(([path, is]) => `${path}: ${Object.entries(is).map(([k, v]) => `${k} ${v}`).join('; ')}`)) : `There is no layer ${ASK.id}`;
 }
-if (ASK.what === 'tokens') {
+async function changedTokens() {
     const was = read(figma.root, 'tokens'), is = await tokens();
     if (!was) return {note: 'This file does not remember the original values: compare with design/ubuntu.json', all: is};
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     return {changed: Object.fromEntries(Object.entries(is).filter(([n, v]) => n in was && !same(v, was[n]))), new: Object.fromEntries(Object.entries(is).filter(([n]) => !(n in was))), removed: Object.keys(was).filter(n => !(n in is))};
 }
+if (ASK.what === 'tokens') return changedTokens();
 const wrong = [ASK.page, ASK.from].find(name => name && !figma.root.children.some(p => p.name === name));
 if (wrong || !['pages', 'changes'].includes(ASK.what) || ASK.what === 'changes' && !ASK.page) return {error: wrong ? `There is no page "${wrong}"` : 'ASK is not one of the four questions above', pages: figma.root.children.map(p => p.name)};
 const result = {};
+if (ASK.what === 'pages' && !ASK.from) {
+    const t = await changedTokens();
+    if (t.all || [t.changed, t.new].some(o => Object.keys(o).length) || t.removed.length) result.tokens = t;
+}
 const started = Date.now(), pages = figma.root.children.filter(p => ASK.what === 'pages' ? p.name !== 'Cover' : p.name === ASK.page);
 for (const page of pages.slice(Math.max(0, pages.findIndex(p => p.name === ASK.from)))) {
     if (ASK.what === 'pages' && Date.now() - started > 40000) { result['not read yet'] = `ask again with from: '${page.name}'`; break; }

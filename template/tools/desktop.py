@@ -167,7 +167,9 @@ class Desktop:
 
     def errors(self):
         """JavaScript errors the Shell wrote so far."""
-        return [line for line in self.log.read_text(errors='replace').splitlines() if 'JS ERROR' in line or 'SyntaxError' in line]
+        # The last one is the computer out of inotify instances (fs.inotify.max_user_instances), not the design.
+        return [line for line in self.log.read_text(errors='replace').splitlines()
+                if ('JS ERROR' in line or 'SyntaxError' in line) and 'Unable to find default local file monitor type' not in line]
 
 
 class App:
