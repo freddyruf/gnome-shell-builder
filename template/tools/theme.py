@@ -3,6 +3,7 @@
 design/tokens.json is what the design says; design/ubuntu.json is what Ubuntu ships and never changes.
 
     python3 tools/theme.py changed        names whose value differs from Ubuntu's
+    python3 tools/theme.py set shell/accent=#1f5fa8 shell/menu=#ffffff/#1f2a36      one colour, or light/dark; the other lines stay as they are
     python3 tools/theme.py import         rewrites shell/css from the installed Yaru theme (only to follow a new Ubuntu)"""
 import difflib
 import json
@@ -131,6 +132,27 @@ def gtk3_css(css, rules, side):
 def shell_css(scheme, values=None):
     sheets = sorted((ROOT / 'shell/css').glob('*.css'))
     return '\n'.join(resolve(f.read_text(), scheme, values) for f in sheets)
+
+
+def high_contrast():
+    """Ubuntu's own sheet, because the setting belongs to the person, plus the parts it does not know: those that the design adds, in black and white."""
+    names = lambda text: set(re.findall(r'[.#][A-Za-z][\w-]*', text))
+    stock = extract('Yaru/gnome-shell-high-contrast.css')
+    known = names(' '.join(s for sheet in (stock, extract('Yaru/gnome-shell.css')) for s, *_ in declarations(sheet)))
+    out = []
+    for selectors, name, value, _ in declarations(shell_css('dark')):
+        if name == 'box-shadow' and 'inset' not in value:
+            continue
+        for one in (s.strip() for s in selectors.split(',') if names(s) - known):
+            on, near = re.search(r':(checked|selected|active)', one), re.search(r':(hover|focus)', one)
+            ink = ('white' if on else '#404040' if near else 'black') if name.startswith('background') else 'black' if on and name == 'color' else 'white'
+            mine = value
+            for start, end in reversed(colours(value)):
+                if not re.fullmatch(r'transparent|rgba\(.*,\s*0\)', value[start:end]):
+                    mine = mine[:start] + ink + mine[end:]
+            out.append(f'{one} {{ {name}: {mine}; }}')
+    extra = ROOT / 'shell/high-contrast.css'
+    return '\n'.join([stock, "/* The design's own parts. */", *out, extra.read_text() if extra.exists() else ''])
 
 
 def without_effect():
@@ -284,12 +306,25 @@ def import_yaru():
 
 # Two names, one colour: the selector tells them apart.
 HINTS = {'shell/panel': r'#panel', 'shell/panel-text': r'#panel', 'shell/panel-hover': r'#panel', 'shell/panel-pressed': r'#panel', 'shell/panel-pressed-hover': r'#panel',
+         'shell/on-dark': r'^(?!.*(:focus|keyboard-brightness|toggle-switch|monitor-label|break-countdown|window-selector-check))'
+                          r'.*(LookingGlass|lg-|screenshot-ui|switcher|osd-window|-label|caption|keyboard-key|word-suggestions|flashspot|#panel|web-login|progress-bar|number-overlay)',
          'shell/dock': r'dash', 'shell/calendar': r'calendar', 'shell/dialog': r'\.(modal|run)-dialog'}
 
 if __name__ == '__main__':
     match sys.argv[1:]:
         case ['changed']:
             print('\n'.join(f'{n}: {" / ".join(v)}' for n, v in changed().items()) or 'Nothing: this is Ubuntu as it ships.')
+        case ['set', first, *more]:
+            file = ROOT / 'design/tokens.json'
+            text = file.read_text()
+            for name, _, value in (one.partition('=') for one in (first, *more)):
+                both = [v.lower() + 'ff' * (len(v) == 7) for v in (value.split('/') * 2)[:2]]
+                if not all(re.fullmatch('#[0-9a-f]{8}', v) for v in both):
+                    sys.exit(f'{name}: {value} is not #rrggbb, #rrggbbaa or light/dark')
+                text, found = re.subn(rf'^(  "{re.escape(name)}": )\[.*?\]', rf'\1{json.dumps(both)}', text, flags=re.M)
+                if not found:
+                    sys.exit(f'{name} is not in design/tokens.json')
+            file.write_text(text)
         case ['import']:
             import_yaru()
         case _:

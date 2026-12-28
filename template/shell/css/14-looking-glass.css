@@ -12,9 +12,9 @@
 .lg-dialog .actor-link {
   color: light-dark(st-darken(var(--shell-menu), 20%), st-darken(var(--shell-text), 20%)); }
   .lg-dialog .actor-link:hover {
-    color: var(--shell-on-accent); }
+    color: var(--shell-on-dark); }
   .lg-dialog .actor-link:active {
-    color: var(--shell-on-accent); }
+    color: var(--shell-on-dark); }
   .lg-dialog .actor-link StIcon {
     icon-size: 12px; }
 
@@ -23,7 +23,7 @@
 
 #LookingGlassDialog {
   background-color: rgba(47, 47, 47, 0.98);
-  color: var(--shell-on-accent);
+  color: var(--shell-on-dark);
   border-radius: 16px;
   margin-top: 4px;
   border: 2px solid transparent;
@@ -48,7 +48,7 @@
     -minimum-hpadding: 12px;
     padding: 6px 12px; }
     #LookingGlassDialog .notebook-tab:selected {
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       background-color: light-dark(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 9%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 9%)); }
       #LookingGlassDialog .notebook-tab:selected:hover {
         background-color: light-dark(st-lighten(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 9%), 4%)); }
@@ -57,7 +57,7 @@
 
 #LookingGlassPropertyInspector {
   background-color: var(--shell-osd);
-  color: var(--shell-on-accent);
+  color: var(--shell-on-dark);
   border-radius: 16px;
   border: 1px solid var(--shell-dark-border);
   padding: 12px; }
@@ -82,7 +82,7 @@
   padding: 6px;
   spacing: 6px; }
   #LookingGlassWindows .lg-window {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: light-dark(st-mix(var(--shell-menu), var(--shell-osd), 12%), st-mix(var(--shell-text), var(--shell-osd), 9%));
     margin: 0;
     padding: 12px; }
@@ -92,13 +92,13 @@
   spacing: 6px; }
 
 #LookingGlassExtensions .lg-extension {
-  color: var(--shell-on-accent);
+  color: var(--shell-on-dark);
   background-color: light-dark(st-mix(var(--shell-menu), var(--shell-osd), 12%), st-mix(var(--shell-text), var(--shell-osd), 9%));
   margin: 0;
   spacing: 4px;
   padding: 12px; }
   #LookingGlassExtensions .lg-extension .lg-extension-name {
-    color: var(--shell-on-accent) !important; }
+    color: var(--shell-on-dark) !important; }
   #LookingGlassExtensions .lg-extension .lg-extension-meta {
     spacing: 12px; }
 

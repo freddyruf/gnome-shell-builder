@@ -7,12 +7,23 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 
+def enlarged(image, size, empty):
+    sheet = Image.new('RGB', size, empty)
+    sheet.paste(image)
+    return sheet
+
+
 def compare(drawing, real, out=None):
     a, b = (Image.open(f).convert('RGB') for f in (drawing, real))
     if a.size != b.size:
-        scale = b.width / a.width
-        print(f'sizes differ: {a.size} drawn, {b.size} real' + (f' (drawing shown at {scale:.2f}×)' if abs(scale - 1) > .01 else ''))
-        a = a.resize((b.width, round(a.height * scale)), Image.Resampling.LANCZOS).crop((0, 0, b.width, b.height))
+        print(f'sizes differ: {a.width}x{a.height} drawn, {b.width}x{b.height} real', end='')
+        if abs(a.width * b.height / a.height / b.width - 1) < .01:
+            print(f', drawing shown at {b.width / a.width:.2f}×')
+            a = a.resize(b.size, Image.Resampling.LANCZOS)
+        else:  # nothing is cut away: what only one of the two has counts as different
+            print(f'. For a whole screen take the picture again with shoot.py --size {a.width}x{a.height}')
+            size = max(a.width, b.width), max(a.height, b.height)
+            a, b = enlarged(a, size, 'black'), enlarged(b, size, 'white')
     marks = ImageChops.difference(a, b).convert('L').point(lambda v: 255 if v > 24 else 0)
     share = marks.histogram()[255] / (b.width * b.height)
     print(f'{share:.2%} of the pixels differ' + (f', between {marks.getbbox()[:2]} and {marks.getbbox()[2:]}' if share else ''))

@@ -40,7 +40,7 @@ const [serial, [[[connector], [[mode]]]]] = (await call('GetCurrentState', null)
 await call('ApplyMonitorsConfig', new GLib.Variant('(uua(iiduba(ssa{sv}))a{sv})', [serial, 1, [[0, 0, 2, 0, true, [[connector, mode, {}]]]], {}]));
 await until(() => Main.layoutManager.primaryMonitor.width === 1920); await sleep(500)'''
 
-# Buttons and texts that are off the screen, texts that are cut. Lists scroll and workspaces lie next to the screen: their place says nothing.
+# Buttons and texts that are off the screen, texts that are cut, buttons that work while the screen is locked. Lists scroll and workspaces lie next to the screen: their place says nothing.
 MISFITS = '''const found = new Set(), screens = Main.layoutManager.monitors;
 const box = a => { const e = a.get_transformed_extents(); return [e.origin.x, e.origin.y, e.origin.x + e.size.width, e.origin.y + e.size.height]; };
 const inside = ([a, b, c, d], [e, f, g, h]) => a >= e - 1 && b >= f - 1 && c <= g + 1 && d <= h + 1;
@@ -58,7 +58,17 @@ const look = (actor, place, app) => {
     }
     actor.get_children().forEach(child => look(child, place, app));
 };
-look(Main.layoutManager.uiGroup, true, false); return [...found]'''
+look(Main.layoutManager.uiGroup, true, false);
+if (Main.sessionMode.isLocked) {  // a part of yours that stands above the lock screen works without a password
+    const {screenShieldGroup, keyboardBox} = Main.layoutManager, shells = Object.values(Main.sessionMode.panel).flat().map(role => Main.panel.statusArea[role]);
+    const press = actor => {
+        if (!actor.mapped || !actor.opacity || [screenShieldGroup, keyboardBox, ...shells].includes(actor)) return;
+        if (actor.reactive && (actor instanceof St.Button || actor.menu)) found.add(`works on the lock screen, without a password: ${name(actor)}`);
+        actor.get_children().forEach(press);
+    };
+    press(Main.layoutManager.uiGroup);
+}
+return [...found]'''
 
 
 def misfits(desktop):
@@ -93,7 +103,10 @@ if __name__ == '__main__':
         sys.exit(f'Unknown: {", ".join(unknown)}. See --list')
     failed = False
     with tempfile.TemporaryDirectory(prefix='gsb-') as folder:
-        design = None if given.stock else build.build(Path(folder) / 'design')
+        try:
+            design = None if given.stock else build.build(Path(folder) / 'design')
+        except build.Changed as problem:
+            sys.exit(f'Not built: {problem}')
         for case in given.cases or CASES:
             wrong = adapt(case, design, given.out or build.ROOT / 'shots' / ('stock/adapt' if given.stock else 'adapt'))
             print(f'{case}: {"fits" if not wrong else ""}', *wrong, sep='\n    ', flush=True)

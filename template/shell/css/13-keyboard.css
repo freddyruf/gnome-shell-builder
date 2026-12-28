@@ -17,7 +17,7 @@
   font-weight: bold;
   border-radius: 0.546em;
   box-shadow: 0 1px 0 0 light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2));
-  color: var(--shell-on-accent);
+  color: var(--shell-on-dark);
   background-color: var(--shell-keyboard-key); }
   .keyboard-key:focus {
     color: var(--shell-text);
@@ -26,38 +26,38 @@
     .keyboard-key:focus:hover {
       background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 4%), 5%)); }
   .keyboard-key:hover {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 4%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 4%)); }
   .keyboard-key:active {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%)); }
     .keyboard-key:active:hover {
       background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%), 4%)); }
     .keyboard-key:active:focus {
       background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%), 5%)); }
   .keyboard-key:checked {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%)); }
     .keyboard-key:checked:hover {
       background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%), 4%)); }
     .keyboard-key:checked:active {
       background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), 9%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%), 9%)); }
   .keyboard-key.default-key {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: var(--shell-keyboard-key-dark);
     border: none; }
     .keyboard-key.default-key:hover {
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       background-color: light-dark(st-darken(st-mix(var(--shell-menu), #303030, 12%), 4%), st-lighten(st-mix(var(--shell-text), #333333, 9%), 4%)); }
     .keyboard-key.default-key:active {
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       background-color: light-dark(st-darken(st-mix(var(--shell-menu), #303030, 12%), 9%), st-lighten(st-mix(var(--shell-text), #333333, 9%), 9%)); }
       .keyboard-key.default-key:active:hover {
         background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #303030, 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #333333, 9%), 9%), 4%)); }
       .keyboard-key.default-key:active:focus {
         background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-menu), #303030, 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), #333333, 9%), 9%), 5%)); }
     .keyboard-key.default-key:checked {
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       background-color: light-dark(st-darken(st-mix(var(--shell-menu), #303030, 12%), 8%), st-lighten(st-mix(var(--shell-text), #333333, 9%), 8%)); }
       .keyboard-key.default-key:checked:hover {
         background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #303030, 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #333333, 9%), 8%), 4%)); }
@@ -95,7 +95,7 @@
   spacing: 12px;
   min-height: 17pt;
   padding: 12px;
-  color: var(--shell-on-accent); }
+  color: var(--shell-on-dark); }
   .word-suggestions StButton {
     margin: 0 3px;
     min-width: 32px;
@@ -113,17 +113,17 @@
       .word-suggestions StButton:focus:hover {
         background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-text), var(--shell-menu), 12%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-menu), 9%), 4%), 5%)); }
     .word-suggestions StButton:hover {
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 4%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 4%)); }
     .word-suggestions StButton:active {
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%)); }
       .word-suggestions StButton:active:hover {
         background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%), 4%)); }
       .word-suggestions StButton:active:focus {
         background-color: light-dark(st-mix(var(--shell-accent), st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 9%), 5%)); }
     .word-suggestions StButton:checked {
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       background-color: light-dark(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%)); }
       .word-suggestions StButton:checked:hover {
         background-color: light-dark(st-darken(st-darken(st-mix(var(--shell-menu), #4d4d4d, 12%), 8%), 4%), st-lighten(st-lighten(st-mix(var(--shell-text), #4d4d4d, 9%), 8%), 4%)); }

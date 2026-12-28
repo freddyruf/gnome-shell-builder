@@ -1,4 +1,6 @@
-"""Many pictures in one, small enough to look at once: python3 tools/sheet.py shots/*-light.png [-o shots/sheet.jpg]"""
+"""Many pictures in one, small enough to look at once: python3 tools/sheet.py shots/*-light.png [-o shots/sheet.jpg]
+
+More than twenty become several sheets: in a longer one the texts would be too small to judge."""
 import argparse
 from pathlib import Path
 
@@ -29,4 +31,6 @@ if __name__ == '__main__':
     parser.add_argument('files', nargs='+')
     parser.add_argument('-o', '--out', default='shots/sheet.jpg')
     a = parser.parse_args()
-    print(sheet(a.files, a.out))
+    for i in range(0, len(a.files), 20):
+        out = Path(a.out)
+        print(sheet(a.files[i:i + 20], out.with_stem(f'{out.stem}-{i // 20 + 1}') if len(a.files) > 20 else out))

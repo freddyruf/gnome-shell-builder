@@ -29,7 +29,7 @@
 
 `{what: 'pages'}` reads for about 40 seconds, then stops and says where: `"not read yet": "ask again with from: 'Files'"`. Repeat with `{what: 'pages', from: 'Files'}` until the line is gone.
 
-`{what: 'changes'}` gives for each component the layers that differ: `"radius": "999 → 12"`, `"padding": "12 → 8 16"`, `{"new": {…}}` for a layer that was not there, `"removed"`. For a screen it lists the changed layers as they look now, and `"layers before and now": "41 → 43"`: the old values are in the component, or in the stock picture (`shoot.py --stock`). How the words translate:
+`{what: 'changes'}` gives for each component the layers that differ: `"radius": "999 → 12"`, `"padding": "12 → 8 16"`, `{"new": {…}}` for a layer that was not there, `"removed"`, `"changed place"` for one that passed in front of another. For a screen it lists the changed layers as they look now, and `"layers before and now": "41 → 43"`: the old values are in the component, or in the stock picture (`shoot.py --stock`). How the words translate:
 
 | In the answer | In St's CSS |
 |---|---|
@@ -47,6 +47,8 @@
 | `background derived/e4e4e4-d34615` | a colour that Ubuntu computes from others, named after its light and dark value: it has no token, the state of the part gives it. When it is new in the drawing, write the two colours as `light-dark(#e4e4e4, #d34615)` |
 
 A component with many variants reports the same change many times. Read it as one: the rule goes on the class, and the states only get what is different in them.
+
+When the accent changed, some screens may still show parts in the old one, such as the divider of a split button: they are such mixtures, and Figma does not mix them again. Follow the new accent.
 
 If the answer is cut, ask for one component at a time with `{what: 'node', id: '…'}`.
 

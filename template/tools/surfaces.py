@@ -84,7 +84,9 @@ SURFACES = {
         Main.overview.searchEntry.set_text('xyzzy'); await sleep(1500);
         const r = Main.overview._overview.controls._searchController._searchResults; r._startingSearch = false; r._providers.forEach(p => (p.searchInProgress = false)); r._updateSearchProgress(); await sleep(200)''', None),
     'app-menu': ('App menu in the dock', 'Desktop and overview', '''const files = () => find(a => a._dot && a.mapped && a.app?.get_name() === 'Files'); await until(files); files().popupMenu(); await sleep(400)''', None),
-    'dock-label': ('Dock label', 'Desktop and overview', '''find(a => a.showLabel && a._labelText && a.mapped).showLabel(); await sleep(400)''', None),
+    'dock-label': ('Dock label', 'Desktop and overview', '''const item = find(a => a.showLabel && a._labelText && a.mapped);
+        if (item) item.showLabel(); else { const icon = find(a => a._dot && a.mapped); icon.hover = false; icon.hover = true; }  // a dock of yours shows it under the pointer
+        await sleep(400)''', None),
     'desktop-menu': ('Desktop menu', 'Desktop and overview', '''const bg = Main.layoutManager._bgManagers[0].backgroundActor;
         Main.layoutManager.setDummyCursorGeometry(960, 420, 0, 0); bg._backgroundMenu.open(); await sleep(300)''', None),
     'window-menu': ('Window menu', 'Desktop and overview', '''const w = windows()[0], r = w.get_frame_rect(); Main.wm._windowMenuManager.showWindowMenuForWindow(w, Meta.WindowMenuType.WM, {x: r.x + 20, y: r.y + 20, width: 0, height: 0}); await sleep(300)''', None),
@@ -216,7 +218,7 @@ class Surfaces:
         """A plain window, so that the surfaces about windows have one."""
         before = self.js('return windows().length')
         self.desktop.run('gjs', '-m', f'{INSIDE}/window.js', app, title)
-        self.js(f'await until(() => windows().length > {before}, 15000); await sleep(500)')
+        self.js(f'await until(() => windows().length > {before}, 45000); await sleep(500)', timeout=60)
 
     def open(self, name):
         title, group, code, actor = SURFACES[name]

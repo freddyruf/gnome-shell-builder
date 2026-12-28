@@ -36,16 +36,25 @@ def available():
     return int(re.search(r'MemAvailable:\s+(\d+)', Path('/proc/meminfo').read_text())[1]) // 1024
 
 
+open_here = 0  # desktops of this program
+
+
 @contextlib.contextmanager
 def slot(room=int(os.environ.get('GSB_MEMORY', 2000))):
-    """One test Shell at a time on the whole computer, and only while `room` MB are free: a Shell takes about 600 MB and a quarter of
+    """One program with test Shells at a time on the whole computer, and only while `room` MB are free: a Shell takes about 600 MB and a quarter of
     the user's inotify instances. If memory runs out all the same, the kernel must stop the test and not the programs that are open."""
     Path('/proc/self/oom_score_adj').write_text('1000')
     with open(Path(os.environ.get('XDG_RUNTIME_DIR', tempfile.gettempdir())) / 'gnome-shell-builder', 'w') as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
+        global open_here
+        if not open_here:  # or it would wait for itself
+            fcntl.flock(f, fcntl.LOCK_EX)
         while available() < room:
             time.sleep(2)
-        yield
+        open_here += 1
+        try:
+            yield
+        finally:
+            open_here -= 1
 
 
 class Desktop:

@@ -5,7 +5,7 @@ Maintainer: @MAINTAINER@
 Installed-Size: @SIZE@
 Section: gnome
 Priority: optional
-Depends: gnome-shell (>= @GNOME@~), gnome-shell (<< @NEXT@~), gnome-shell-ubuntu-extensions, gnome-session-bin, ubuntu-session, yaru-theme-gnome-shell, yaru-theme-gtk, dconf-cli, dconf-gsettings-backend, libglib2.0-bin, python3 (>= 3.12), python3-gi
+Depends: gnome-shell (>= @GNOME@~), gnome-shell (<< @NEXT@~), gnome-shell-ubuntu-extensions, gnome-session-bin, ubuntu-session, yaru-theme-gnome-shell, yaru-theme-gtk, yaru-theme-icon, dconf-cli, dconf-gsettings-backend, libglib2.0-bin, python3 (>= 3.12), python3-gi
 Description: @DESCRIPTION@
  Adds the session "@NAME@" to the login screen: GNOME Shell with another look.
  .

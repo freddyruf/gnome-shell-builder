@@ -47,7 +47,7 @@
       background-color: transparent;
       border-radius: 999px;
       font-weight: bold;
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       box-shadow: inset 0 0 0 100px var(--shell-recording); }
       #panel .panel-button.screen-recording-indicator:focus, #panel .panel-button.screen-recording-indicator:hover {
         box-shadow: inset 0 0 0 100px light-dark(#b01326, #de1930); }
@@ -61,7 +61,7 @@
       background-color: transparent;
       border-radius: 999px;
       font-weight: bold;
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       box-shadow: inset 0 0 0 100px var(--shell-sharing); }
       #panel .panel-button.screen-sharing-indicator:focus, #panel .panel-button.screen-sharing-indicator:hover {
         box-shadow: inset 0 0 0 100px light-dark(#c34113, #ec6d40); }
@@ -106,7 +106,7 @@
       background-color: transparent;
       border-radius: 999px;
       font-weight: bold;
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       box-shadow: inset 0 0 0 100px var(--shell-recording); }
       #panel:overview .panel-button.screen-recording-indicator:focus, #panel:overview .panel-button.screen-recording-indicator:hover, #panel.unlock-screen .panel-button.screen-recording-indicator:focus, #panel.unlock-screen .panel-button.screen-recording-indicator:hover, #panel.login-screen .panel-button.screen-recording-indicator:focus, #panel.login-screen .panel-button.screen-recording-indicator:hover {
         box-shadow: inset 0 0 0 100px light-dark(#b01326, #de1930); }
@@ -120,7 +120,7 @@
       background-color: transparent;
       border-radius: 999px;
       font-weight: bold;
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       box-shadow: inset 0 0 0 100px var(--shell-sharing); }
       #panel:overview .panel-button.screen-sharing-indicator:focus, #panel:overview .panel-button.screen-sharing-indicator:hover, #panel.unlock-screen .panel-button.screen-sharing-indicator:focus, #panel.unlock-screen .panel-button.screen-sharing-indicator:hover, #panel.login-screen .panel-button.screen-sharing-indicator:focus, #panel.login-screen .panel-button.screen-sharing-indicator:hover {
         box-shadow: inset 0 0 0 100px light-dark(#c34113, #ec6d40); }
@@ -134,7 +134,7 @@
     background-color: transparent;
     border-radius: 999px;
     font-weight: bold;
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     box-shadow: inset 0 0 0 100px transparent; }
     #panel.unlock-screen .panel-button:focus, #panel.unlock-screen .panel-button:hover, #panel.login-screen .panel-button:focus, #panel.login-screen .panel-button:hover {
       box-shadow: inset 0 0 0 100px light-dark(rgba(255, 255, 255, 0.17), st-transparentize(var(--shell-text), 0.83)); }
@@ -148,7 +148,7 @@
       background-color: transparent;
       border-radius: 999px;
       font-weight: bold;
-      color: var(--shell-on-accent);
+      color: var(--shell-on-dark);
       box-shadow: inset 0 0 0 100px transparent;
       background: none !important;
       box-shadow: none !important;

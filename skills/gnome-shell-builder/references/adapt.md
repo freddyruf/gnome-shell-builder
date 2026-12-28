@@ -34,9 +34,9 @@ These are chosen in Settings. The design may propose a default in `session/defau
 | Setting | What it asks of your code |
 |---|---|
 | Light or dark style | tokens, which have both values. No fixed colours in CSS or JavaScript |
-| Accent colour | while `shell/accent` and `accent/*` have Ubuntu's values, the colour chosen in Settings applies: use `var(--shell-accent)` for what is selected. An accent drawn in another colour replaces everybody's choice. Say so, and offer the nearest of the nine names as `accent-color` default |
+| Accent colour | while `shell/accent` and `accent/*` have Ubuntu's values, the colour chosen in Settings applies: use `var(--shell-accent)` for what is selected. An accent drawn in another colour replaces everybody's choice. Say so. Apps take their accent from Settings: when the drawing changes it in the apps too, offer the nearest of the nine names as `accent-color` default |
 | Text size | `em` for heights; no fixed height around a text |
-| High contrast | stays Ubuntu's: parts you add need a border or a background there too |
+| High contrast | stays Ubuntu's. The build adds the parts that only your design has, with their sizes, in black and white. A part of Ubuntu that you moved or resized may need its new size there too: write it in `shell/high-contrast.css`, without colours. Look at the picture |
 | Reduce motion | `actor.ease()` respects it, your own timers do not |
 | Dock: side, size of the icons, hiding | rules for `.top`, `.right`, `.bottom` and `.left`; positions from the real size of the dock |
 | Clock: weekday, seconds, 12 or 24 hours; battery percentage | the bar has room for the longest text |
@@ -70,7 +70,7 @@ The package goes to other people. Leave out what is true only here:
 ## Check it
 
 ```bash
-python3 tools/adapt.py                      # ten cases, about five minutes
+python3 tools/adapt.py                      # ten cases, ten minutes or more
 python3 tools/adapt.py small large-text     # while you work on one part
 ```
 

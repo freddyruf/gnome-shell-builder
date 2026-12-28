@@ -31,6 +31,7 @@ States: `:hover`, `:focus`, `:active` and `:checked` (menu open). On the overvie
 | Dock | `#dash .dash-background` | 12, 16 | extension `ubuntu-dock@ubuntu.com`: `docking.js` | desktop |
 | Dock Icon | `#dash .dash-item-container .overview-tile` | 12, 16 | `appIcons.js`; dots in `appIconIndicators.js` | desktop |
 | Dock App Grid | `#dash .show-apps` | 12, 16 | icon: `icons/symbolic/view-app-grid-ubuntu-symbolic.svg` | desktop |
+| Line between groups | `#dash .dash-separator` | 12, 16: copy the longest selector there | | desktop |
 | Dock Label | `.dash-label` | 12, 16 | | dock-label |
 
 `16-dock.css` belongs to the extension and repeats most rules for each side of the screen (`.left`, `.right`, `.top`, `.bottom`) and for `.extended`, `.shrink`, `.fixed`. Find the side the design uses. Position, size, length, drives, trash and transparency are settings, not CSS: see [recipes](recipes.md#settings).
@@ -158,6 +159,8 @@ Notifications on the lock screen: `.unlock-dialog-notifications-container`. The 
 | `shell/*` | The Shell |
 | `accent/*` | The accent colour in apps. In the Shell it is `shell/accent`, `shell/on-accent`. Left as they are, both follow the colour chosen in Settings |
 | `app/*`, `text/*`, `fill/*`, `border/*`, `tint/*` | GTK 4 and GTK 3 apps |
+
+`shell/on-accent` is the text on the accent colour, `shell/on-dark` the white text of the dark surfaces: tooltips, volume display, screenshot tool, on-screen keyboard. A light design changes the second one together with `shell/dark-text`. In Figma both are `shell/on-accent`.
 
 A `dark-` prefix (`shell/dark-entry`) marks parts that stay dark in both styles: overview, lock screen, on-screen displays.
 

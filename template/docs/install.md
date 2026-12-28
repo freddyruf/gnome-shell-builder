@@ -12,7 +12,7 @@ sudo apt install ./dist/my-shell_0.1.0_all.deb
 
 Then log out, choose your name, press the cog at the bottom right, pick the new session and type your password. Ubuntu remembers the choice.
 
-The first time, the session copies your Ubuntu settings (keyboard, mouse, dock apps, dark style) and adds its own look. After that the two sessions have separate settings. Documents, apps and passwords are the same in both.
+The first time, the session copies your Ubuntu settings (keyboard, mouse, dock apps, dark style) and adds its own look. After that the two sessions have separate settings. A newer version of the desktop changes only the settings it did not decide before. Documents, apps and passwords are the same in both.
 
 ## Go back to Ubuntu
 
@@ -20,7 +20,7 @@ Log out, press the cog, choose **Ubuntu**.
 
 ## When something goes wrong
 
-**The session closes and the login screen comes back.** Choose Ubuntu from the cog. After two failed starts in a row the new session opens with Ubuntu's look and a notification.
+**The session closes and the login screen comes back.** Choose Ubuntu from the cog. After it has closed by itself twice in a row the new session opens with Ubuntu's look and a notification.
 
 **A notification says the desktop is not active.** Ubuntu updated the Shell and this version does not fit it yet. You can keep working. To make it try again:
 
@@ -53,6 +53,8 @@ Your settings for that session stay. To delete them too:
 ```bash
 rm -rf ~/.config/dconf/my-shell ~/.local/state/my-shell ~/.cache/my-shell
 ```
+
+While your session is open, `~/.config/gtk-4.0/gtk.css` has one more line, marked `/* my-shell */`. It goes away at logout. If the computer was switched off without a logout it can stay: it has no effect, and you can delete it.
 
 ## Login screen (optional)
 

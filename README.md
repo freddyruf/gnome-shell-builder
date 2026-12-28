@@ -47,14 +47,14 @@ Your design can be anything: screenshots or mockups (jpg, png, pdf, svg), a sket
 ```bash
 git clone https://github.com/freddyruf/gnome-shell-builder
 cp -r gnome-shell-builder/template my-desktop
-sudo apt install python3-pil python3-pytest bubblewrap mutter-dev-bin libgio-2.0-dev-bin dconf-cli
+sudo apt install git python3-pil python3-pytest bubblewrap mutter-dev-bin libgio-2.0-dev-bin dconf-cli
 ```
 
 `python3 tools/preview.py`, run inside `my-desktop`, opens the desktop in a window.
 
-**3. Connect Figma to your agent.** Add Figma's MCP server, `https://mcp.figma.com/mcp`, and sign in. [Figma's guide](https://developers.figma.com/docs/figma-mcp-server/) says which agents it accepts and how to add it to each.
+**3. Connect Figma to your agent.** Figma has a connector for agents (an "MCP server") at `https://mcp.figma.com/mcp`: add it to your agent and sign in. [Figma's guide](https://developers.figma.com/docs/figma-mcp-server/) says which agents it accepts and how to add it to each.
 
-**4. Give your agent the skill.** It is a folder, [`skills/gnome-shell-builder`](skills/gnome-shell-builder), in the `SKILL.md` format. Put it where your agent looks for skills, or simply ask, with the agent opened in `my-desktop`:
+**4. Give your agent the skill.** It is a folder, [`skills/gnome-shell-builder`](skills/gnome-shell-builder), with a text file of instructions, `SKILL.md`, that most agents can use. Put it where your agent looks for skills, or simply ask, with the agent opened in `my-desktop`:
 
 > Read ../gnome-shell-builder/skills/gnome-shell-builder/SKILL.md and follow it. Build the desktop in ~/my-mockups/*.pdf and make the package.
 
@@ -99,7 +99,7 @@ The package adds an entry to the login screen. Ubuntu's own session stays where 
 | Icons | 421 |
 | Colours | 169 variables, light and dark |
 
-The screens were read from the running programs, widget by widget, and then compared with their screenshots. In 449 of the 468 pictures compared, at most 2 % of the area looks different (the median is 0.4 %). Both pictures are slightly blurred before the comparison, because Figma and Ubuntu never put a letter on exactly the same pixels.
+The screens were read from the running programs, widget by widget, and then compared with their screenshots. 468 pictures were compared, some of them of the same screen in the dark style. In 449 of them at most 2 % of the area looks different (the median is 0.4 %). Both pictures are slightly blurred before the comparison, because Figma and Ubuntu never put a letter on exactly the same pixels.
 
 ![The Files window: Figma on the left, Ubuntu in the middle, the pixels that differ in red on the right](images/comparison.png)
 
@@ -126,7 +126,7 @@ The tests run the real GNOME Shell where nobody sees it: no window, an empty hom
 ```bash
 python3 tools/shoot.py quick-settings    # two pictures in shots/
 python3 tools/adapt.py                   # other screens, large text, right to left, other settings
-python3 -m pytest                        # everything, 10 to 15 minutes
+python3 -m pytest                        # everything, 15 to 20 minutes
 python3 tools/package.py                 # the .deb, without administrator rights
 ```
 
@@ -144,10 +144,14 @@ It does not install the package, and it leaves your running session alone.
 
 This is version 0.1.
 
-- Starting from your own pictures, PDF, SVG or words is new and has not been tried on a whole design; the Figma road is the tested one.
-- The skill has been tried with Claude only. Nothing in it is specific to Claude, but other agents are untested.
-- The skill has been tried on a small redesign: new colours, square buttons, a redrawn icon, the clock on the left, the dock at the bottom. With this version Claude Opus built all of it, except a change inside Files that GNOME does not allow. Two runs of an earlier version with a smaller model, Claude Haiku, got the colours right and missed other changes, so the tools now report edits without effect, and the skill asks to see each change in the picture. **Nobody has yet used it on the redesign of a whole desktop.** If you try, [tell me how it went](https://github.com/freddyruf/gnome-shell-builder/issues).
-- The contents of the package and the scripts that start the session are checked by the tests. A real installation followed by a real login has not been tried. Keep Ubuntu's session: it is the way back.
+- Three independent trials with Claude Sonnet, one for each way to start, all three up to a package:
+  - a Figma file with nine changes: all built, except a change inside Files that GNOME does not allow;
+  - an SVG, a JPG, a PDF and a PNG of a desktop with another bar, dock, control centre, calendar and volume display: built, with 1 to 4 % of the pixels different from the drawings, partly because the drawings had other apps and dates;
+  - ten sentences, "like an old paper notebook": built. The agent chose what the sentences did not say, so expect to correct it.
+- Each trial took about an hour and read a few hundred thousand tokens. Most of the hour is the test desktop opening every screen.
+- Smaller models do less well: Claude Haiku, with an earlier version, got the colours right and missed other changes.
+- Agents other than Claude have not been tried. Nothing in the skill is specific to Claude. If you use another one, [tell me how it went](https://github.com/freddyruf/gnome-shell-builder/issues).
+- The contents of the package and the scripts that start the session are checked by the tests. **A real installation followed by a real login has not been tried.** Keep Ubuntu's session: it is the way back.
 - Only Ubuntu 26.04 with GNOME Shell 50 is supported.
 - Figma limits how often an agent can read a file, and on free accounts the limit was 20 calls a month in December 2026. Check [the current numbers](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/) before you start.
 - The layout inside an app belongs to the app. You can change its colours, corners, spacing and icons, not where its buttons are.

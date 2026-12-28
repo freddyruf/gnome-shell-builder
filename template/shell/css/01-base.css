@@ -362,7 +362,7 @@ StEntry {
 .dash-label, .window-caption, .screenshot-ui-tooltip {
   background-color: var(--shell-tooltip);
   border: 1px solid var(--shell-dark-border);
-  color: var(--shell-on-accent);
+  color: var(--shell-on-dark);
   border-radius: 999px;
   padding: 6px 12px;
   text-align: center; }
@@ -412,7 +412,7 @@ StEntry {
 
 /* OSD Elements */
 #LookingGlassDialog, .screenshot-ui-panel, .workspace-switcher, .switcher-list, .resize-popup, .osd-window {
-  color: var(--shell-on-accent);
+  color: var(--shell-on-dark);
   background-color: var(--shell-osd);
   border: 1px solid light-dark(rgba(255, 255, 255, 0.02), st-transparentize(var(--shell-text), 0.98));
   border-radius: 999px;
@@ -423,7 +423,7 @@ StEntry {
   color: light-dark(rgba(255, 255, 255, 0.7), st-transparentize(var(--shell-text), 0.3)); }
   .lg-dialog StEntry:hover {
     background-color: light-dark(#525252, #4c4c4c);
-    color: var(--shell-on-accent); }
+    color: var(--shell-on-dark); }
   .lg-dialog StEntry:focus {
     box-shadow: inset 0 0 0 2px var(--shell-focus-ring) !important;
     background-color: light-dark(st-mix(var(--shell-accent), #484848, 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), #424242, 5%));
@@ -436,7 +436,7 @@ StEntry {
 
 #LookingGlassDebugFlags .lg-debug-flag-button, #LookingGlassPropertyInspector .lg-obj-inspector-close-button,
 #LookingGlassPropertyInspector .lg-obj-inspector-button, #LookingGlassDialog > #Toolbar .lg-toolbar-button {
-  color: var(--shell-on-accent);
+  color: var(--shell-on-dark);
   background-color: light-dark(st-mix(var(--shell-menu), var(--shell-osd), 12%), st-mix(var(--shell-text), var(--shell-osd), 9%)); }
   #LookingGlassDebugFlags .lg-debug-flag-button:focus, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:focus,
   #LookingGlassPropertyInspector .lg-obj-inspector-button:focus, #LookingGlassDialog > #Toolbar .lg-toolbar-button:focus {
@@ -448,11 +448,11 @@ StEntry {
       background-color: light-dark(st-mix(var(--shell-accent), st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 4%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 4%), 5%)); }
   #LookingGlassDebugFlags .lg-debug-flag-button:hover, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:hover,
   #LookingGlassPropertyInspector .lg-obj-inspector-button:hover, #LookingGlassDialog > #Toolbar .lg-toolbar-button:hover {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: light-dark(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 4%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 4%)); }
   #LookingGlassDebugFlags .lg-debug-flag-button:active, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:active,
   #LookingGlassPropertyInspector .lg-obj-inspector-button:active, #LookingGlassDialog > #Toolbar .lg-toolbar-button:active {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: light-dark(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 9%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 9%)); }
     #LookingGlassDebugFlags .lg-debug-flag-button:active:hover, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:active:hover,
     #LookingGlassPropertyInspector .lg-obj-inspector-button:active:hover, #LookingGlassDialog > #Toolbar .lg-toolbar-button:active:hover {
@@ -462,7 +462,7 @@ StEntry {
       background-color: light-dark(st-mix(var(--shell-accent), st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 9%), 5%)); }
   #LookingGlassDebugFlags .lg-debug-flag-button:checked, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:checked,
   #LookingGlassPropertyInspector .lg-obj-inspector-button:checked, #LookingGlassDialog > #Toolbar .lg-toolbar-button:checked {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: light-dark(st-lighten(st-mix(var(--shell-menu), var(--shell-osd), 12%), 8%), st-lighten(st-mix(var(--shell-text), var(--shell-osd), 9%), 8%)); }
     #LookingGlassDebugFlags .lg-debug-flag-button:checked:hover, #LookingGlassPropertyInspector .lg-obj-inspector-close-button:checked:hover,
     #LookingGlassPropertyInspector .lg-obj-inspector-button:checked:hover, #LookingGlassDialog > #Toolbar .lg-toolbar-button:checked:hover {
@@ -476,7 +476,7 @@ StEntry {
     background-color: light-dark(st-darken(st-mix(var(--shell-menu), var(--shell-osd), 12%), 3%), st-darken(st-mix(var(--shell-text), var(--shell-osd), 9%), 3%)); }
 
 #LookingGlassDialog .notebook-tab, .screenshot-ui-show-pointer-button, .screenshot-ui-type-button {
-  color: var(--shell-on-accent);
+  color: var(--shell-on-dark);
   background-color: var(--shell-osd); }
   #LookingGlassDialog .notebook-tab:focus, .screenshot-ui-show-pointer-button:focus, .screenshot-ui-type-button:focus {
     color: var(--shell-on-accent);
@@ -485,17 +485,17 @@ StEntry {
     #LookingGlassDialog .notebook-tab:focus:hover, .screenshot-ui-show-pointer-button:focus:hover, .screenshot-ui-type-button:focus:hover {
       background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-osd), 7%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-osd), 7%), 5%)); }
   #LookingGlassDialog .notebook-tab:hover, .screenshot-ui-show-pointer-button:hover, .screenshot-ui-type-button:hover {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: st-lighten(var(--shell-osd), 7%); }
   #LookingGlassDialog .notebook-tab:active, .screenshot-ui-show-pointer-button:active, .screenshot-ui-type-button:active {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: st-lighten(var(--shell-osd), 9%); }
     #LookingGlassDialog .notebook-tab:active:hover, .screenshot-ui-show-pointer-button:active:hover, .screenshot-ui-type-button:active:hover {
       background-color: st-lighten(st-lighten(var(--shell-osd), 9%), 7%); }
     #LookingGlassDialog .notebook-tab:active:focus, .screenshot-ui-show-pointer-button:active:focus, .screenshot-ui-type-button:active:focus {
       background-color: light-dark(st-mix(var(--shell-accent), st-lighten(var(--shell-osd), 9%), 5%), st-mix(st-mix(var(--shell-accent), var(--shell-text), 60%), st-lighten(var(--shell-osd), 9%), 5%)); }
   #LookingGlassDialog .notebook-tab:checked, .screenshot-ui-show-pointer-button:checked, .screenshot-ui-type-button:checked {
-    color: var(--shell-on-accent);
+    color: var(--shell-on-dark);
     background-color: st-lighten(var(--shell-osd), 8%); }
     #LookingGlassDialog .notebook-tab:checked:hover, .screenshot-ui-show-pointer-button:checked:hover, .screenshot-ui-type-button:checked:hover {
       background-color: st-lighten(st-lighten(var(--shell-osd), 8%), 7%); }

@@ -81,7 +81,9 @@ To move it to the bottom:
 
 ```js
 // shell/js/bottom-panel.js
+import {InjectionManager} from '../../extensions/extension.js';
 import * as Main from '../main.js';
+import {UnlockDialog} from '../unlockDialog.js';
 
 export function bottomPanel() {
     const {layoutManager} = Main;
@@ -95,6 +97,11 @@ export function bottomPanel() {
     layoutManager.connect('monitors-changed', place);
     panelBox.connect('notify::height', place);
     place();
+    // The lock screen leaves room for a bar at the top only: its buttons at the bottom would lie under this one.
+    new InjectionManager().overrideMethod(UnlockDialog.prototype, '_init', original => function (...args) {
+        original.apply(this, args);
+        this._stack.get_parent().get_constraints()[0].work_area = true;
+    });
 }
 ```
 
@@ -129,6 +136,10 @@ export function note() {
     button.menu.addAction('Clear', () => entry.set_text(''));
     button.menu.connect('open-state-changed', (_menu, open) => open && entry.grab_key_focus());
     Main.panel.addToStatusArea('note', button, 0, 'right');  // role, button, position, box
+    // The bar is on the lock screen too: without this, whoever passes by reads the note.
+    const lock = () => { button.container.visible = !Main.sessionMode.isLocked; };  // braces: a handler that returns true stops the ones after it
+    Main.sessionMode.connect('updated', lock);
+    lock();
     return button;
 }
 ```
@@ -180,11 +191,18 @@ export function dock() {
         const height = Math.round(Math.min(HEIGHT * theme.scale_factor, monitor.height * HEIGHT / 1080));
         dash.setMaxSize(monitor.width, height);
         box.set_size(monitor.width, height);
-        box.set_position(monitor.x, monitor.y + monitor.height - height);
+        const {panelBox} = layoutManager, bar = panelBox.y > monitor.y ? panelBox.height : 0;  // a bar that was moved to the bottom
+        box.set_position(monitor.x, monitor.y + monitor.height - bar - height);
     };
     layoutManager.connect('monitors-changed', place);
+    layoutManager.panelBox.connect('notify::allocation', place);
     theme.connect('notify::scale-factor', place);
     place();
+
+    // What is added to the desktop stands above the lock screen, and would open apps there.
+    const lock = () => { box.visible = !Main.sessionMode.isLocked; };  // braces: a handler that returns true stops the ones after it
+    Main.sessionMode.connect('updated', lock);
+    lock();
 
     // The grid button only changes its own state: opening the grid is the overview's job.
     dash.showAppsButton.connect('notify::checked', button => {
@@ -294,8 +312,10 @@ export function enable() {
         for (const window of Main.osdWindowManager._osdWindows)
             window.y_align = Clutter.ActorAlign.START;
     });
-    // Notifications at the right.
-    Main.messageTray.bannerAlignment = Clutter.ActorAlign.END;
+    // Notifications at the right. At every lock and unlock the bar puts them back where its clock is: here it cannot.
+    const {messageTray} = Main;
+    messageTray.bannerAlignment = Clutter.ActorAlign.END;
+    Object.defineProperty(messageTray, 'bannerAlignment', {get: () => Clutter.ActorAlign.END, set: () => {}});
 }
 ```
 
@@ -303,6 +323,8 @@ export function enable() {
 /* shell/css/08-osd.css */
 .osd-window { margin-top: 3em; }
 ```
+
+Notifications at the bottom: `messageTray._bannerBin.y_align = Clutter.ActorAlign.END`.
 
 ## App grid
 
@@ -351,6 +373,8 @@ export function enable() {
     });
 }
 ```
+
+`UnlockDialog` itself is only as big as the clock and the password. A colour or a picture for the whole lock screen goes on `#lockDialogGroup`, and `this._backgroundGroup.hide()` takes the blurred wallpaper away.
 
 Leave the password logic alone (`gdm/authPrompt.js`, `gdm/util.js`): change where it is and how it looks, never what it does.
 

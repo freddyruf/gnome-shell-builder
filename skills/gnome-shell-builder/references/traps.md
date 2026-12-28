@@ -28,7 +28,21 @@ St, the toolkit of the Shell, reads a small part of CSS. What it does not know i
 
 `em` follows the font size of the element, which follows the user's text size. `px` follows the scale of the screen. Heights that contain text belong in `em`, or large text is cut. On Ubuntu the size of a monitor in JavaScript already takes the scale into account: a 4K screen at 200 % is 1920 × 1080 there.
 
+A selector with two classes beats one with one class, also inside a list: after Ubuntu's `.message-view .message, .message { … }` your `.message { … }` loses in the message view. Repeat the whole list.
+
+A border on one side of a rounded box comes out wrong. Use an inner shadow: `box-shadow: inset 5px 0 0 0 var(--shell-accent)`.
+
 Borders are drawn inside the size and `border-radius` cuts the background but not the children: a child in the corner needs a radius of its own, or `clip_to_allocation`.
+
+### A design that is light everywhere
+
+In Ubuntu the bar, the overview, the tooltips, the volume display and the lock screen are dark in both styles, and their sheets say so in three ways. Look for all three, or white text stays on white paper:
+
+1. tokens: `shell/on-dark`, `shell/dark-*`, `shell/panel*`, `shell/osd`, `shell/overview`, `shell/search-card`, `shell/tooltip`, `shell/window-button*`, `shell/keyboard-*`;
+2. colours without a name: `grep -nE '#[0-9a-f]{3,8}|rgba?\(' shell/css/*.css`;
+3. formulas made for a dark ground, such as `st-lighten(var(--shell-osd), 7%)`: on a light one use `st-darken`.
+
+The lock screen always reads the dark sheet: give the dark values of these tokens the light colours too. `shoot.py` reports the texts that cannot be read.
 
 ## Nothing happens
 
@@ -59,6 +73,8 @@ Imports are relative to `ui/design/`: `'../main.js'` for `ui/main.js`, `'../../m
 
 - `enable()` runs once, after `overview.init()` and before the first frame. The panel exists, its extensions do not: Ubuntu's dock and the tray icons arrive later. For those wait for `Main.layoutManager` `startup-complete`.
 - An error inside `enable()` stops the rest of it. Put independent changes in separate files and call them one by one.
+- A handler that returns `true` stops the ones after it, and `() => (a.visible = b)` returns what it assigns. On signals of the Shell, such as `updated` of `Main.sessionMode`, write braces: `() => { a.visible = b; }`.
+- Some files of `ui/` import each other, and the Shell stops at the start with `Source before initialization`. Do not import `ui/messageList.js` for its classes: recognise a message by what it has. For the dock's parts import `'../dash.js'` first.
 - Disconnect or use `connectObject(…, this)` for signals of objects that outlive yours: menus are rebuilt many times, and handlers that stay slow the Shell down over days.
 - `destroy()` on a part of the Shell breaks the code that updates it. Hide it, and hide it again on `notify::visible`.
 - Never run slow or blocking code: the Shell draws the whole screen in the same thread. Files and processes only with the `_async` functions.

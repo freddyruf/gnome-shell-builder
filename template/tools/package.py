@@ -30,6 +30,14 @@ def shell_version():
     return int(re.search(r'\d+', text)[0])
 
 
+def taken():
+    """The id becomes a package and folders of the system: it must not be somebody else's."""
+    if Path(f'/{HOME}/project.toml').exists():  # an older version of ours
+        return False
+    known = shutil.which('apt-cache') and subprocess.run(['apt-cache', 'show', ID], capture_output=True, check=False).returncode == 0
+    return known or any(Path(folder, ID).exists() for folder in ('/usr/share', '/usr/libexec', '/var/lib'))
+
+
 def contents(root):
     home = root / HOME
     for part in ('project.toml', 'design/tokens.json', 'design/ubuntu.json', 'shell', 'gtk', 'icons', 'assets', 'session'):
@@ -55,6 +63,8 @@ def write(target, text):
 
 
 def package(out):
+    if taken():
+        raise SystemExit(f'project.toml: "{ID}" is already the name of a program or package of Ubuntu, choose another id')
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
@@ -74,7 +84,14 @@ def package(out):
 
 if __name__ == '__main__':
     try:
-        print(package(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'dist'))
+        deb = package(sys.argv[1] if len(sys.argv) > 1 else ROOT / 'dist').resolve()
+        print(f"""{deb}
+
+Install:  sudo apt install '{deb}'
+          then log out, press the cog at the bottom right, choose {project()['name']}
+Go back:  log out, press the cog, choose Ubuntu
+Remove:   from the Ubuntu session: sudo apt remove {ID}
+More, also for when something goes wrong: docs/install.md, with {ID} in place of my-shell""")
         if ID == 'my-shell' or 'you@example.com' in project()['maintainer']:
             print('project.toml still has the names of the template: id, name, description, maintainer', file=sys.stderr)
     except build.Changed as problem:

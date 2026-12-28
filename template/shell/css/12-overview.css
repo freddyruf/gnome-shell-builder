@@ -509,7 +509,7 @@
   background-color: var(--shell-shade); }
 
 .flashspot {
-  background-color: var(--shell-on-accent); }
+  background-color: var(--shell-on-dark); }
 
 .hidden {
   color: transparent; }

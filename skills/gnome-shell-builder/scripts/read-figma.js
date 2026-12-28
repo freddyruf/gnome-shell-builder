@@ -1,7 +1,7 @@
 // Reads a copy of the GNOME Shell Builder template; it writes nothing. This is the source: agents send read-figma.min.js (see build-reader.sh),
 // with one line in front of it: const ASK = {what: 'pages'};
 //   {what: 'tokens'}                       colours, sizes, text styles and shadows that differ from Ubuntu's
-//   {what: 'changes', page: 'Shell · Panel menus'} what was edited on a page, layer by layer; a page of components works too
+//   {what: 'changes', page: 'Shell · Panel menus'} what was edited on a page, layer by layer; a page of components works too, and several: page: ['Files', 'Icons']
 //   {what: 'pages'}                        the tokens that changed, and which pages were edited, and what on them. When it stops half-way it says how to go on: {what: 'pages', from: 'Files'}
 //   {what: 'node', id: '12:34'}            one layer and what is inside it, in the words of CSS
 const ASK = {what: 'pages'};
@@ -72,6 +72,12 @@ async function layers(node, path = '') {
 }
 const digest = text => { let h = 5381; for (let i = 0; i < text.length; i++) h = (h * 33 ^ text.charCodeAt(i)) >>> 0; return h.toString(36); };
 
+// Two lists of the same things in another order: which one passed in front.
+function moved(before, after, name = p => p) {
+    const old = before.filter(p => after.includes(p)), now = after.filter(p => before.includes(p)), at = now.findIndex((p, i) => p !== old[i]);
+    return at < 0 ? {} : {'changed place': `${name(now[at])}, now in front of ${name(old[at])}: look at the screenshot`};
+}
+
 function difference(before, after) {
     const old = new Map(before), now = new Map(after), out = {};
     for (const [path, is] of now) {
@@ -81,14 +87,12 @@ function difference(before, after) {
         else if (props.length) out[path] = Object.fromEntries(props.map(k => [k, `${was[k] ?? 'none'} → ${is[k] ?? 'none'}`]));
     }
     for (const path of old.keys()) if (!now.has(path)) out[path] = 'removed';
-    const order = list => list.map(([p]) => p).filter(p => old.has(p) && now.has(p)).join('|');
-    if (order(before) !== order(after)) out.order = 'some layers changed place: look at the screenshot';
-    return out;
+    return {...out, ...moved([...old.keys()], [...now.keys()])};
 }
 
 async function tokens() {
     const out = {};
-    const plain = async (v, mode) => { let value = v.valuesByMode[mode] ?? Object.values(v.valuesByMode)[0]; while (value?.type === 'VARIABLE_ALIAS') { const other = variables.get(value.id); value = Object.values(other.valuesByMode)[Math.min(Object.keys(v.valuesByMode).indexOf(mode), Object.keys(other.valuesByMode).length - 1)]; } return typeof value === 'object' ? hex(value) : value; };
+    const plain = async (v, mode) => { let value = v.valuesByMode[mode] ?? Object.values(v.valuesByMode)[0]; while (value?.type === 'VARIABLE_ALIAS') { const other = variables.get(value.id) ?? await figma.variables.getVariableByIdAsync(value.id); if (!other) return `library variable ${value.id}`; value = Object.values(other.valuesByMode)[Math.min(Object.keys(v.valuesByMode).indexOf(mode), Object.keys(other.valuesByMode).length - 1)]; } return typeof value === 'object' ? hex(value) : value; };
     for (const c of await figma.variables.getLocalVariableCollectionsAsync())
         for (const id of c.variableIds) { const v = variables.get(id), all = []; for (const m of c.modes) all.push(await plain(v, m.modeId)); out[v.name] = all.length > 1 ? all : all[0]; }
     for (const s of await figma.getLocalTextStylesAsync()) out[`text style: ${s.name}`] = `${s.fontName.family} ${s.fontName.style} ${round(s.fontSize)}`;
@@ -114,14 +118,14 @@ async function changedTokens() {
     return {changed: Object.fromEntries(Object.entries(is).filter(([n, v]) => n in was && !same(v, was[n]))), new: Object.fromEntries(Object.entries(is).filter(([n]) => !(n in was))), removed: Object.keys(was).filter(n => !(n in is))};
 }
 if (ASK.what === 'tokens') return changedTokens();
-const wrong = [ASK.page, ASK.from].find(name => name && !figma.root.children.some(p => p.name === name));
-if (wrong || !['pages', 'changes'].includes(ASK.what) || ASK.what === 'changes' && !ASK.page) return {error: wrong ? `There is no page "${wrong}"` : 'ASK is not one of the four questions above', pages: figma.root.children.map(p => p.name)};
+const wanted = [].concat(ASK.page ?? []), wrong = [...wanted, ASK.from].find(name => name && !figma.root.children.some(p => p.name === name));
+if (wrong || !['pages', 'changes'].includes(ASK.what) || ASK.what === 'changes' && !wanted.length) return {error: wrong ? `There is no page "${wrong}"` : 'ASK is not one of the four questions above', pages: figma.root.children.map(p => p.name)};
 const result = {};
 if (ASK.what === 'pages' && !ASK.from) {
     const t = await changedTokens();
     if (t.all || [t.changed, t.new].some(o => Object.keys(o).length) || t.removed.length) result.tokens = t;
 }
-const started = Date.now(), pages = figma.root.children.filter(p => ASK.what === 'pages' ? p.name !== 'Cover' : p.name === ASK.page);
+const started = Date.now(), pages = figma.root.children.filter(p => ASK.what === 'pages' ? p.name !== 'Cover' : wanted.includes(p.name));
 for (const page of pages.slice(Math.max(0, pages.findIndex(p => p.name === ASK.from)))) {
     if (ASK.what === 'pages' && Date.now() - started > 40000) { result['not read yet'] = `ask again with from: '${page.name}'`; break; }
     await page.loadAsync();
@@ -129,11 +133,11 @@ for (const page of pages.slice(Math.max(0, pages.findIndex(p => p.name === ASK.f
     for (const node of drawn(page)) {
         const now = await layers(node), is = marks(now), before = read(node, 'marks'), full = read(node, 'layers');
         if (before?.join() === is.join() && was.includes(node.name)) continue;
-        const edited = () => ({...Object.fromEntries(now.filter((_, i) => !before.includes(is[i]))), 'layers before and now': `${before.length} → ${is.length}`});  // new, changed or moved: this is how they look now
+        const edited = () => ({...Object.fromEntries(now.filter((_, i) => !before.includes(is[i]))), 'layers before and now': `${before.length} → ${is.length}`, ...moved(before, is, mark => now[is.indexOf(mark)][0])});  // new, changed or moved: this is how they look now
         out[node.name] = {id: node.id, ...(ASK.what === 'pages' ? {} : {is: !before ? 'new' : full ? difference(full, now) : edited()})};
     }
     const gone = was.filter(n => !drawn(page).some(d => d.name === n));
     if (ASK.what === 'pages') { if (Object.keys(out).length || gone.length) result[page.name] = {edited: Object.entries(out).map(([n, {id}]) => `${n} (${id})`), removed: gone}; }
-    else Object.assign(result, out, gone.length ? {removed: gone} : {});
+    else { const all = {...out, ...(gone.length ? {removed: gone} : {})}; if (wanted.length < 2) Object.assign(result, all); else if (Object.keys(all).length) result[page.name] = all; }
 }
-return short(Object.keys(result).length ? result : `Nothing changed${ASK.page ? ` on ${ASK.page}` : ''}`);
+return short(Object.keys(result).length ? result : `Nothing changed${wanted.length ? ` on ${wanted.join(', ')}` : ''}`);

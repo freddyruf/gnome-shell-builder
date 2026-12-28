@@ -254,9 +254,12 @@ export function controlCentre(quick) {
         });
     };
     function arrange() {
+        const focused = global.stage.key_focus;  // Bluetooth may come or go while somebody is using the keys
         tiles.remove_all_children();
         [...dressed].filter(([item, mine]) => item.visible && mine !== item && !item.slider)
             .forEach(([, mine], i) => layout.attach(mine, i % COLUMNS, Math.floor(i / COLUMNS), 1, 1));
+        if (focused && tiles.contains(focused))
+            focused.grab_key_focus();
     }
     const dressAll = () => {
         engine.get_children().filter(item => (item.slider || item.title !== undefined || item === system) && !dressed.has(item)).forEach(dress);
@@ -468,6 +471,10 @@ class Dock {
         this.actor = new St.Bin({name: 'dock', style_class: {[Side.BOTTOM]: 'bottom', [Side.LEFT]: 'left', [Side.RIGHT]: 'right'}[side], child: row});
         Main.layoutManager.addChrome(this.actor, {affectsStruts: true, trackFullscreen: true});
         Main.ctrlAltTabManager.addGroup(this.actor, _('Dash'), 'user-bookmarks-symbolic');
+        // What is added to the desktop stands above the lock screen, and would open apps there.
+        const lock = () => { this.actor.visible = !Main.sessionMode.isLocked; };  // braces: a handler that returns true stops the ones after it
+        Main.sessionMode.connectObject('updated', lock, this);
+        lock();
         favorites.connectObject('changed', () => this.fill(), this);
         system.connectObject('app-state-changed', () => this.fill(), 'installed-changed', () => this.fill(), this);
         this.fill();
@@ -482,6 +489,7 @@ class Dock {
                 this.icons.delete(app);
             }
         }
+        const focused = global.stage.key_focus;
         this.apps.remove_all_children();  // the icons stay alive: one of them may have its menu open
         const {monitor, side} = this, length = (side === Side.BOTTOM ? monitor.width : monitor.height) / scale();
         const size = SIZES.find(s => s <= this.wanted && (apps.length + 2) * (s + ROOM) <= length) ?? SIZES.at(-1);
@@ -491,19 +499,22 @@ class Dock {
             this.icons.get(app).icon.setIconSize(size);
             this.apps.add_child(this.icons.get(app));
         }
+        if (focused && this.apps.contains(focused))
+            focused.grab_key_focus();
         this.gridButton.child.icon_size = size / 2;
         this.gridButton.set_size((size + ROOM) * scale(), (size + ROOM) * scale());
         this.place();
     }
 
     place() {
-        const {actor, monitor, side} = this;
+        const {actor, monitor, side} = this, {panelBox, primaryMonitor} = Main.layoutManager;
+        const bar = monitor === primaryMonitor ? panelBox.height : 0, low = panelBox.y > monitor.y;  // the bar may have been moved to the bottom
         if (side === Side.BOTTOM) {
             actor.width = monitor.width;
-            actor.set_position(monitor.x, monitor.y + monitor.height - actor.get_preferred_height(monitor.width)[1]);
+            actor.set_position(monitor.x, monitor.y + monitor.height - (low ? bar : 0) - actor.get_preferred_height(monitor.width)[1]);
         } else {
-            const top = monitor === Main.layoutManager.primaryMonitor ? Main.layoutManager.panelBox.height : 0;
-            actor.height = monitor.height - top;
+            const top = low ? 0 : bar;
+            actor.height = monitor.height - bar;
             actor.set_position(side === Side.LEFT ? monitor.x : monitor.x + monitor.width - actor.get_preferred_width(-1)[1], monitor.y + top);
         }
     }
@@ -537,6 +548,7 @@ class Dock {
     }
 
     destroy() {
+        Main.sessionMode.disconnectObject(this);
         favorites.disconnectObject(this);
         system.disconnectObject(this);
         this.icons.forEach(icon => icon.destroy());
@@ -556,6 +568,7 @@ export function dock() {
     for (const key of ['dock-position', 'multi-monitor', 'dash-max-icon-size'])
         settings.connect(`changed::${key}`, build);
     layoutManager.connect('monitors-changed', build);
+    layoutManager.panelBox.connect('notify::allocation', () => docks.forEach(one => one.place()));
     St.ThemeContext.get_for_stage(global.stage).connect('notify::scale-factor', build);
     build();
 
@@ -586,7 +599,7 @@ export function enable() {
 .dock-block { background-color: var(--shell-menu); border-radius: 18px; padding: 6px; spacing: 0; }
 .dock-block .overview-tile { padding: 8px; border-radius: 12px; }
 .dock-second { background-color: var(--shell-accent); }
-.dock-grid { color: var(--shell-on-accent); border-radius: 12px; }
+.dock-grid { color: var(--shell-on-dark); border-radius: 12px; }
 .dock-grid:hover, .dock-grid:focus { background-color: var(--shell-accent-hover); }
 ```
 
@@ -620,6 +633,18 @@ def test_windows_do_not_end_up_under_it(surfaces):
     top = surfaces.desktop.js("find('.dock-apps').get_transformed_position()[1]")
     back(surfaces.desktop)
     assert area <= top
+
+
+def test_nobody_opens_apps_on_the_lock_screen(surfaces):
+    surfaces.open('lock')
+    assert not surfaces.desktop.js("return find('#dock').visible")
+    surfaces.reset()
+    assert surfaces.desktop.js("return find('#dock').visible")
+
+
+def test_the_keys_stay_where_they_were(surfaces):
+    assert surfaces.desktop.js("""const icon = find('.dock-apps').get_children()[1]; icon.grab_key_focus();
+        (await load('ui/appFavorites')).getAppFavorites().emit('changed'); return global.stage.key_focus === icon""")
 
 
 def test_dragging_changes_the_order(surfaces):
@@ -810,6 +835,10 @@ export function enable() {
             place(new St.Button({style_class: 'radio-key', can_focus: true, label: String(i + 1)}), 24 + i * 80, 170, 72, 66);
     }));
     Main.panel.addToStatusArea('radio', button, 0, 'right');
+    // The bar is on the lock screen too.
+    const lock = () => { button.container.visible = !Main.sessionMode.isLocked; };  // braces: a handler that returns true stops the ones after it
+    Main.sessionMode.connect('updated', lock);
+    lock();
 }
 ```
 
@@ -853,5 +882,5 @@ Check each of these on every rebuilt part. They are never in the drawing.
 - **Wheel, touch, right click, long press, middle click**: Ubuntu's part had them.
 - **Things that come and go**: a Bluetooth adapter, a second screen, an app installed now, a microphone only while it records.
 - **Extensions.** They look for the Shell's objects: leave them where they are, even hidden.
-- **The lock screen.** The bar is shown there too: open your panel with the screen locked, and offer nothing that needs a password.
+- **The lock screen.** The bar is shown there too, and everything added with `addChrome` stands above it: a dock left there opens apps without a password. Hide each part of yours while `Main.sessionMode.isLocked`, as the recipes do. `tools/adapt.py` reports buttons it can press there.
 - **Memory.** What you connect, you disconnect. Open and close the panel fifty times and look at `global.stage` with `tree()`: the number of actors must not grow.

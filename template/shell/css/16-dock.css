@@ -1462,8 +1462,8 @@
      */
   -progress-bar-track-background: rgba(0, 0, 0, 0.45);
   -progress-bar-track-border: rgba(0, 0, 0, 0.7);
-  -progress-bar-background: var(--shell-on-accent);
-  -progress-bar-border: var(--shell-on-accent); }
+  -progress-bar-background: var(--shell-on-dark);
+  -progress-bar-border: var(--shell-on-dark); }
 
 #overview .progress-bar,
 .apps-scroll-view .progress-bar {
@@ -1502,7 +1502,7 @@
 .overview-tile .number-overlay,
 .grid-search-result .number-overlay,
 .icon-grid .number-overlay {
-  color: var(--shell-on-accent);
+  color: var(--shell-on-dark);
   background-color: rgba(0, 0, 0, 0.8);
   text-align: center; }
 

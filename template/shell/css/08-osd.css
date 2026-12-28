@@ -18,7 +18,7 @@
     min-width: 160px;
     -barlevel-height: 6px;
     -barlevel-background-color: light-dark(rgba(255, 255, 255, 0.3), st-transparentize(var(--shell-text), 0.9));
-    -barlevel-active-background-color: var(--shell-on-accent);
+    -barlevel-active-background-color: var(--shell-on-dark);
     -barlevel-overdrive-color: var(--shell-overdrive);
     -barlevel-overdrive-separator-width: 3px; }
     .osd-window .level:first-child {

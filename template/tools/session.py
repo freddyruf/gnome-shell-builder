@@ -11,6 +11,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import build
@@ -20,6 +21,7 @@ ID = project()['id']
 SYSTEM = Path(os.environ.get('DESIGN_SYSTEM', f'/var/lib/{ID}'))
 IMPORT = re.compile(rf'@import url\("[^"]*"\); /\* {re.escape(ID)} \*/\n?')
 TRIES = 2
+SETTLED = 20  # seconds after which a start counts as good
 
 
 def folder(variable, fallback):
@@ -103,12 +105,12 @@ def choose():
         name, _, times = read(state() / 'starts').partition(' ')
         times = int(times) if name == chosen.name and times.isdigit() else 0
         if times >= TRIES:
-            chosen, why = None, f'{project()["name"]} did not start twice in a row.'
+            chosen, why = None, f'{project()["name"]} closed by itself twice in a row.'
         else:
             (state() / 'starts').write_text(f'{chosen.name} {times + 1}')
     (runtime() / 'why').write_text(why)
     values = {'DESIGN_BUILD': chosen or '', 'DESIGN_DATA': chosen / 'share' if chosen else ''}
-    for job in (own_settings, lambda: chosen and theme_on(chosen)):
+    for job in (own_settings, lambda: theme_on(chosen) if chosen else theme_off()):
         try:
             if job() == 'profile':
                 values['DCONF_PROFILE'] = ID
@@ -118,13 +120,19 @@ def choose():
 
 
 def started():
-    if os.environ.get('DESIGN_BUILD'):
-        (state() / 'starts').unlink(missing_ok=True)
-    elif os.fork() == 0:  # systemd counts the Shell as started when we finish: the notice can wait
+    if os.fork() == 0:  # systemd counts the Shell as started when we finish: the rest can wait
         try:
-            notify(f"{read(runtime() / 'why')}\nFor now you see Ubuntu's look. Apps and files work as always.")
+            if os.environ.get('DESIGN_BUILD'):
+                time.sleep(SETTLED)  # a Shell that breaks right after the start takes this process with it, and the start does not count
+                settled()
+            else:
+                notify(f"{read(runtime() / 'why')}\nFor now you see Ubuntu's look. Apps and files work as always.")
         finally:
             os._exit(0)
+
+
+def settled():
+    (state() / 'starts').unlink(missing_ok=True)
 
 
 def notify(text):
@@ -137,6 +145,8 @@ def notify(text):
 
 def stopped():
     theme_off()
+    if os.environ.get('SERVICE_RESULT') == 'success':  # from systemd: a normal logout
+        settled()
 
 
 # Settings -------------------------------------------------------------------------------------------------------------
@@ -156,12 +166,19 @@ def our_keys():
 
 def own_settings():
     """The first time, the session starts from a copy of the user's Ubuntu settings without the ones the design decides.
-    From then on the two sessions are independent."""
+    From then on the two sessions are independent; a new version of the design takes only the settings it did not decide before."""
     store = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home() / '.config') / 'dconf' / ID
-    if store.exists():
-        return 'profile'
+    keys, decided = our_keys(), state() / 'decided'
     env = {k: v for k, v in os.environ.items() if k != 'DCONF_PROFILE'}
-    keys, group, lines = our_keys(), '/', []
+    if store.exists():
+        before = set(read(decided).split()) if decided.exists() else keys
+        env['DCONF_PROFILE'], keys = ID, keys - before
+        if not keys:
+            decided.write_text('\n'.join(sorted(before)))
+            return 'profile'
+    else:
+        before = set()
+    group, lines = '/', []
     for line in subprocess.run(['dconf', 'dump', '/'], env=env, check=True, capture_output=True, text=True).stdout.splitlines():
         if line.startswith('['):
             group = f"/{line[1:-1].strip('/')}/".replace('//', '/')
@@ -174,10 +191,12 @@ def own_settings():
     store.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(['dconf', 'compile', store, source], check=True)
     shutil.rmtree(source)
+    decided.write_text('\n'.join(sorted(before | keys)))
     return 'profile'
 
 
 # GTK 4 apps read only ~/.config/gtk-4.0/gtk.css: one marked line goes in at login and out at logout.
+# It goes through the runtime folder, which is empty after a restart: after a power cut the line leads nowhere, and Ubuntu looks like Ubuntu.
 
 def user_css():
     return Path(os.environ.get('XDG_CONFIG_HOME') or Path.home() / '.config') / 'gtk-4.0/gtk.css'
@@ -186,10 +205,14 @@ def user_css():
 def theme_on(chosen):
     file = user_css()
     file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(f'@import url("{(chosen / "gtk-4.0.css").as_uri()}"); /* {ID} */\n' + IMPORT.sub('', read(file)))
+    link = runtime() / 'build'
+    link.unlink(missing_ok=True)
+    link.symlink_to(chosen)
+    file.write_text(f'@import url("{(link / "gtk-4.0.css").as_uri()}"); /* {ID} */\n' + IMPORT.sub('', read(file)))
 
 
 def theme_off():
+    (runtime() / 'build').unlink(missing_ok=True)
     text = read(user_css())
     rest = IMPORT.sub('', text)
     if rest != text:

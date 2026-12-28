@@ -38,8 +38,8 @@ sudo apt install python3-pil python3-pytest bubblewrap mutter-dev-bin libgio-2.0
 |---|---|
 | `python3 tools/build.py` | Builds everything in `build/`. Stops with a clear message when a patch no longer fits the installed Shell |
 | `python3 tools/preview.py` | Your desktop in a window, with its own home folder. `--stock` shows Ubuntu |
-| `python3 tools/shoot.py [names]` | Pictures of the surfaces, light and dark, in `shots/`. `--list` prints the names, `--part` cuts out the menu or dialog, `--stock` shows Ubuntu, in `shots/stock/` |
-| `python3 tools/adapt.py [cases]` | The main surfaces on small, wide, tall, scaled and double screens, with large text, mirrored, in high contrast, with other settings and without battery or Wi-Fi. Lists what is off the screen or cut; pictures in `shots/adapt/`. `--list` prints the cases, `--stock` tries Ubuntu |
+| `python3 tools/shoot.py [names]` | Pictures of the surfaces, light and dark, in `shots/`. `--list` prints the names, `--part` cuts out the menu or dialog, `--size 1440x900` is another screen, `--stock` shows Ubuntu, in `shots/stock/`. Reports texts that cannot be read |
+| `python3 tools/adapt.py [cases]` | The main surfaces on small, wide, tall, scaled and double screens, with large text, mirrored, in high contrast, with other settings and without battery or Wi-Fi. Lists what is off the screen, cut, unreadable, or works while the screen is locked; pictures in `shots/adapt/`. `--list` prints the cases, `--stock` tries Ubuntu |
 | `python3 tools/compare.py drawing.png real.png out.png` | Drawing, result and difference side by side |
 | `python3 tools/sheet.py shots/*-light.png` | Many pictures in one, to look at them at once |
 | `python3 -m pytest` | Checks the build, the session, the package, opens every surface looking for errors, and repeats the main ones in the cases of `adapt.py` |
@@ -69,7 +69,7 @@ Each test Shell takes about 600 MB of memory, so they run one at a time and wait
 
 ## After an Ubuntu update
 
-The package builds the desktop from the Shell installed on each computer, at installation and again whenever apt updates the Shell. If a required patch no longer fits, or the session fails to start twice in a row, the user gets Ubuntu's Shell and a notification that says why. Installing, going back and removing are described in [`docs/install.md`](docs/install.md), which you can hand to whoever uses your desktop.
+The package builds the desktop from the Shell installed on each computer, at installation and again whenever apt updates the Shell. If a required patch no longer fits, or the session closes by itself twice in a row, the user gets Ubuntu's Shell and a notification that says why. Installing, going back and removing are described in [`docs/install.md`](docs/install.md), which you can hand to whoever uses your desktop.
 
 ## Licence
 

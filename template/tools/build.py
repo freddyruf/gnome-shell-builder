@@ -9,6 +9,7 @@ Nothing outside the folder changes. Inside it:
     assets/        your pictures"""
 import functools
 import json
+import posixpath
 import re
 import runpy
 import shutil
@@ -44,7 +45,14 @@ def project():
         raise SystemExit('project.toml: id takes lowercase letters, digits and dashes, and starts with a letter')
     if data['id'] in ('ubuntu', 'gnome', 'gdm', 'user', 'classic'):
         raise SystemExit(f'project.toml: "{data["id"]}" is already the name of a session')
-    return {**data, 'desktop': re.sub(r'\W', '', data['name'])}
+    desktop = re.sub(r'\W', '', data['name'])
+    if desktop.lower() in ('', 'ubuntu', 'gnome', 'unity'):  # its settings would reach a session that is not ours, or none
+        raise SystemExit(f'project.toml: "{data["name"]}" needs letters or digits, and must not be the name of another desktop')
+    if broken := [key for key in ('name', 'version', 'description', 'maintainer') if not data[key].strip() or not data[key].isprintable()]:
+        raise SystemExit(f'project.toml: {broken[0]} must be one line of text')
+    if not re.fullmatch(r'\d[\w.+~-]*', data['version'], re.A):
+        raise SystemExit('project.toml: version starts with a digit, for example "0.1.0"')
+    return {**data, 'desktop': desktop}
 
 
 def fill(text, **more):
@@ -66,7 +74,7 @@ def library():
 def stock(name):
     """A file of the installed Shell, for example 'ui/panel.js'."""
     result = subprocess.run(['gresource', 'extract', library(), f'/org/gnome/shell/{name}'], capture_output=True, text=True, check=False)
-    if result.returncode:
+    if not result.stdout:  # gresource does not fail when there is no such file
         raise Changed(f'the Shell no longer has {name}')
     return result.stdout
 
@@ -92,10 +100,27 @@ def patches():
     return runpy.run_path(str(ROOT / 'shell/patches.py'))
 
 
-def check(overlay):
-    for name, value in theme.tokens().items():
+def check_tokens():
+    try:
+        tokens = theme.tokens()
+    except ValueError as problem:
+        raise Changed(f'design/tokens.json: {problem}') from None
+    if missing := set(theme.tokens('ubuntu')) - set(tokens):
+        raise Changed(f'design/tokens.json: {", ".join(sorted(missing))} missing. To leave a colour as it is, keep the line of design/ubuntu.json')
+    for name, value in tokens.items():
         if not (isinstance(value, list) and len(value) == 2 and all(re.fullmatch(r'#([0-9a-fA-F]{2}){3,4}', str(v)) for v in value)):
             raise Changed(f'design/tokens.json: {name} is {json.dumps(value)}, not two colours like "#1f5fa8", light and dark')
+
+
+def check(overlay):
+    for file in (overlay / 'ui/design').rglob('*.js'):
+        for name in re.findall(r'''^\s*(?:import|export)\b[^'"\n]*['"](\.[^'"]+)['"]''', file.read_text(), re.M):
+            target = posixpath.normpath(posixpath.join(file.parent.relative_to(overlay).as_posix(), name))
+            if not (overlay / target).is_file():
+                try:
+                    stock(target)
+                except Changed:
+                    raise Changed(f'shell/js/{file.relative_to(overlay / "ui/design")}: there is no {name}') from None
     result = subprocess.run(['gjs', '-c', SYNTAX, *sorted(overlay.rglob('*.js'))], capture_output=True, text=True, check=True)
     if mistakes := result.stdout.replace(f'{overlay}/ui/design/', 'shell/js/').replace(f'{overlay}/', 'after shell/patches.py, ').strip():
         raise Changed(mistakes)
@@ -122,8 +147,7 @@ def shell_files(overlay):
     for scheme in ('light', 'dark'):
         (sheets / f'gnome-shell-{scheme}.css').write_text(theme.shell_css(scheme))
     (overlay / 'theme/gdm.css').write_text(theme.shell_css('dark'))  # only for the pictures of the login screen: the real one is made by tools/login.py
-    # High contrast is an accessibility setting: it stays Ubuntu's.
-    (sheets / 'gnome-shell-high-contrast.css').write_text(theme.extract('Yaru/gnome-shell-high-contrast.css'))
+    (sheets / 'gnome-shell-high-contrast.css').write_text(theme.high_contrast())
 
 
 def shell_data(share):
@@ -131,7 +155,10 @@ def shell_data(share):
     remove = project()['shell']['remove_extensions']
     mode |= {'stylesheetName': f"{project()['id']}/gnome-shell.css", 'enabledExtensions': [e for e in mode['enabledExtensions'] if e not in remove]}
     if panel := project()['shell'].get('panel'):
-        mode['panel'] = panel
+        known = re.findall(r"^    '(\w+)': \w+,$", stock('ui/panel.js').split('PANEL_ITEM_IMPLEMENTATIONS = {')[1].split('}')[0], re.M)
+        if unknown := {item for side in panel.values() for item in side} - set(known) | set(panel) - {'left', 'center', 'right'}:
+            raise Changed(f'project.toml: panel has {", ".join(sorted(unknown))}. It takes left, center, right with: {", ".join(known)}')
+        mode['panel'] = {'left': [], 'center': [], 'right': [], **panel}
     (share / 'gnome-shell/modes').mkdir(parents=True)
     (share / f"gnome-shell/modes/{project()['id']}.json").write_text(json.dumps(mode, indent=4))
     for uuid, files in patches()['EXTENSIONS'].items():
@@ -156,6 +183,10 @@ def icons(share):
             place = share / 'icons/Yaru/scalable' / kind / file.name
             place.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(file, place)
+    # Each accent colour of Settings is an icon theme of its own, with its own folders: the redrawn icons win there too.
+    if (share / 'icons/Yaru').exists():
+        for variant in Path('/usr/share/icons').glob('Yaru-*'):
+            (share / 'icons' / variant.name).symlink_to('Yaru')
     # Ubuntu's dock asks for an icon named after the session.
     start = share / 'icons/hicolor/scalable/actions'
     start.mkdir(parents=True)
@@ -164,14 +195,20 @@ def icons(share):
 
 
 def gtk3(share):
-    """Ubuntu's own theme with the colours changed in tokens.json, for the light and the dark variant."""
+    """Ubuntu's own themes with the colours changed in tokens.json: light, dark, and the same for each accent colour of Settings."""
     rules = (ROOT / 'gtk/gtk-3.0.css').read_text()
     if not theme.changed() and not re.sub(r'/\*.*?\*/', '', rules, flags=re.S).strip():
         return
-    for index, name in enumerate(('Yaru', 'Yaru-dark')):
-        source = YARU3 / name / 'gtk-3.0'
-        folder = share / 'themes' / name / 'gtk-3.0'
-        folder.mkdir(parents=True)
+    own_accent = any(name.startswith('accent/') for name in theme.changed())  # then the design decides, as in GTK 4 apps
+    for source in sorted(YARU3.glob('Yaru*/gtk-3.0')):
+        name = source.parent.name
+        index, folder = int(name.endswith('-dark')), share / 'themes' / name / 'gtk-3.0'
+        folder.parent.mkdir(parents=True)
+        plain = 'Yaru-dark' if index else 'Yaru'
+        if own_accent and name != plain:
+            folder.symlink_to(f'../{plain}/gtk-3.0')
+            continue
+        folder.mkdir()
         shutil.copy(source / 'gtk.gresource', folder)
         css = subprocess.run(['gresource', 'extract', source / 'gtk.gresource', f'/com/ubuntu/themes/{name}/3.0/gtk.css'], capture_output=True, text=True, check=True).stdout
         (folder / 'gtk.css').write_text(theme.gtk3_css(css, rules, index))
@@ -184,6 +221,9 @@ def fonts():
 
 def build(out):
     out = Path(out).resolve()
+    if ROOT.is_relative_to(out) or out.is_dir() and any(out.iterdir()) and not (out / 'overlay').is_dir():
+        raise SystemExit(f'{out} has files that are not a build: choose an empty folder')
+    check_tokens()
     shutil.rmtree(out, ignore_errors=True)
     overlay, share = out / 'overlay', out / 'share'
     shell_files(overlay)

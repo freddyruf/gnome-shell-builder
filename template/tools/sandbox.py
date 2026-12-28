@@ -1,7 +1,8 @@
 """A cage for running a desktop nobody can see.
 
-Everything started here gets its own home, buses, fake hardware and fake user name. It cannot reach your files,
-your network, your audio or your real session, and nothing survives when it closes."""
+Everything started here gets its own home, buses, fake hardware and fake user name. It cannot reach /home, /media, /mnt,
+the network, the audio or the services of your real session. It reads the rest of the system and can change none of it,
+and nothing survives when it closes. It is for trying your own design, not for running programs you do not trust."""
 import os
 import shutil
 import subprocess
@@ -84,8 +85,9 @@ def command(base, inner, env=(), read_only=(), binds=(), usr_layers=()):
     if usr_layers:
         args += ['--overlay-src', '/usr', *(x for layer in usr_layers for x in ('--overlay-src', str(layer))), '--ro-overlay', '/usr']
     # Without /sys/kernel/security the private bus does not ask AppArmor, which refuses it in the cage.
-    for hidden in ('/home', '/tmp', '/run/user', '/run/dbus', '/media', '/mnt', '/sys/kernel/security', '/sys/class/sound'):
+    for hidden in ('/home', '/tmp', '/run', '/media', '/mnt', '/sys/kernel/security', '/sys/class/sound'):
         args += ['--tmpfs', hidden]
+    args += ['--dir', '/run/systemd/seats']  # without it the Shell believes that nothing can lock the screen
     args += ['--bind', str(base / 'home'), HOME, '--bind', str(base / 'run'), RUN, '--ro-bind', str(HERE), '/tmp/harness']
     for name in ('passwd', 'group', 'hostname'):
         args += ['--ro-bind', str(base / name), f'/etc/{name}']
